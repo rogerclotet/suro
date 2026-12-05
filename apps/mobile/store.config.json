@@ -1,7 +1,7 @@
 {
   "configVersion": 0,
   "apple": {
-    "version": "1.37.0",
+    "version": "1.37.1",
     "copyright": "2026 Roger Clotet",
     "categories": ["PRODUCTIVITY", "LIFESTYLE"],
     "advisory": {
@@ -53,7 +53,7 @@
           "trip",
           "roommate"
         ],
-        "releaseNotes": "• Every section shows which group you're in. Tap its name for the group's settings, or go back to switch groups. The mobile app opens in the last group you used.\n• Home shows your day: your next tasks and what you owe or are owed in open pots. The counts open today's calendar and your tasks.\n• On the web, the bottom bar has the app's four tabs, every page has a Back button, and the two groups pages are now one.",
+        "releaseNotes": "• The Android home screen widget has been removed.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/en/privacy"
@@ -73,7 +73,7 @@
           "hogar",
           "notas"
         ],
-        "releaseNotes": "• Cada sección muestra en qué grupo estás. Toca su nombre para abrir sus ajustes, o vuelve atrás para cambiar de grupo. La app móvil se abre en el último grupo que has usado.\n• Inicio muestra tu día: las próximas tareas y cuánto debes o te deben en los botes abiertos. Los contadores abren el calendario de hoy y tus tareas.\n• En la web, la barra inferior tiene las cuatro pestañas de la app, cada página tiene un botón para volver atrás, y las dos páginas de grupos ahora son una.",
+        "releaseNotes": "• Hemos retirado el widget de la pantalla de inicio de Android.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/es/privacidad"
@@ -93,7 +93,7 @@
           "llar",
           "notes"
         ],
-        "releaseNotes": "• Cada secció mostra en quin grup ets. Toca'n el nom per obrir-ne els ajustos, o torna enrere per canviar de grup. L'app mòbil s'obre a l'últim grup que has fet servir.\n• Inici mostra el teu dia: les properes tasques i quant deus o et deuen als pots oberts. Els comptadors obren el calendari d'avui i les teves tasques.\n• Al web, la barra inferior té les quatre pestanyes de l'app, cada pàgina té un botó per tornar enrere, i les dues pàgines de grups ara són una.",
+        "releaseNotes": "• Hem retirat el giny de la pantalla d'inici d'Android.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/ca/privacitat"

@@ -150,7 +150,7 @@
     "diffFamilyAppsBody": "Les apps familiars cobreixen calendaris i tasques però deixen fora despeses, fitxers i casos d'ús d'amics o pisos compartits. Suro és un sol producte que encaixa amb els tres.",
     "roadmapEyebrow": "Plans de futur",
     "roadmapTitle": "PWA avui, aplicacions natives més endavant",
-    "roadmapBody": "El producte actual és una Progressive Web App amb notificacions push, suport per al mode sense connexió i instal·lació a la pantalla d'inici. La següent fase són clients natius per a iOS i Android per millorar la descoberta a les botigues d'aplicacions, aprofitar el rendiment natiu i integrar-se amb funcions del sistema com els widgets i els contactes.",
+    "roadmapBody": "El producte actual és una Progressive Web App amb notificacions push, suport per al mode sense connexió i instal·lació a la pantalla d'inici. La següent fase són clients natius per a iOS i Android per millorar la descoberta a les botigues d'aplicacions, aprofitar el rendiment natiu i integrar-se amb funcions del sistema com els contactes.",
     "privacyEyebrow": "Privacitat",
     "privacyTitle": "Les dades del grup només les veu el grup",
     "privacyBody": "Suro no ven dades, no fa servir el contingut dels grups per a publicitat i no té cap feed algorítmic. L'app només guarda el que necessita per funcionar, i el compte i el seu contingut es poden eliminar completament en qualsevol moment.",
@@ -837,18 +837,6 @@
       "balanceOwe": "Deus {amount} en {count, plural, one {# pot} other {# pots}}",
       "balanceOwed": "Et deuen {amount} en {count, plural, one {# pot} other {# pots}}",
       "balanceSettled": "Ho tens tot saldat"
-    },
-    "widget": {
-      "label": "Suro",
-      "description": "Propers esdeveniments i les teves tasques assignades",
-      "signIn": "Obre Suro per iniciar sessió",
-      "noGroup": "Obre Suro per triar un grup",
-      "configurePrompt": "Obre Suro per configurar aquest widget",
-      "chooseGroup": "Tria un grup",
-      "chooseGroupHint": "Cada widget pot mostrar un grup diferent. Tria'n un per a aquest widget.",
-      "save": "Desa",
-      "cancel": "Cancel·la",
-      "signInToConfigure": "Inicia sessió a Suro per configurar aquest widget."
     },
     "onboarding": {
       "welcomeTitle": "Benvingut a Suro!",

@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { AppState } from "react-native";
 import { eventWindowBounds } from "@/lib/event-dates";
-import { UPCOMING_WINDOW_MS } from "@/widgets/constants";
 
 /** Recomputes calendar-day bounds when the app returns to the foreground. */
-export function useTodayAnchor(windowMs = UPCOMING_WINDOW_MS) {
+export function useTodayAnchor(windowMs: number) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {

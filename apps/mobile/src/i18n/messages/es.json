@@ -150,7 +150,7 @@
     "diffFamilyAppsBody": "Las apps familiares cubren calendarios y tareas pero dejan fuera los gastos, los archivos y los casos de uso de amigos o pisos compartidos. Suro es un solo producto que encaja con los tres.",
     "roadmapEyebrow": "Planes de futuro",
     "roadmapTitle": "PWA hoy, aplicaciones nativas más adelante",
-    "roadmapBody": "El producto actual es una Progressive Web App con notificaciones push, soporte sin conexión e instalación en la pantalla de inicio. La siguiente fase son clientes nativos para iOS y Android para mejorar la visibilidad en las tiendas de aplicaciones, aprovechar el rendimiento nativo e integrarse con funciones del sistema como los widgets y los contactos.",
+    "roadmapBody": "El producto actual es una Progressive Web App con notificaciones push, soporte sin conexión e instalación en la pantalla de inicio. La siguiente fase son clientes nativos para iOS y Android para mejorar la visibilidad en las tiendas de aplicaciones, aprovechar el rendimiento nativo e integrarse con funciones del sistema como los contactos.",
     "privacyEyebrow": "Privacidad",
     "privacyTitle": "Los datos del grupo solo los ve el grupo",
     "privacyBody": "Suro no vende datos, no usa el contenido de los grupos para publicidad y no tiene ningún feed algorítmico. La app solo guarda lo que necesita para funcionar, y la cuenta y su contenido se pueden eliminar por completo en cualquier momento.",
@@ -837,18 +837,6 @@
       "balanceOwe": "Debes {amount} en {count, plural, one {# bote} other {# botes}}",
       "balanceOwed": "Te deben {amount} en {count, plural, one {# bote} other {# botes}}",
       "balanceSettled": "Lo tienes todo saldado"
-    },
-    "widget": {
-      "label": "Suro",
-      "description": "Próximos eventos y tus tareas asignadas",
-      "signIn": "Abre Suro para iniciar sesión",
-      "noGroup": "Abre Suro para elegir un grupo",
-      "configurePrompt": "Abre Suro para configurar este widget",
-      "chooseGroup": "Elige un grupo",
-      "chooseGroupHint": "Cada widget puede mostrar un grupo distinto. Elige uno para este widget.",
-      "save": "Guardar",
-      "cancel": "Cancelar",
-      "signInToConfigure": "Inicia sesión en Suro para configurar este widget."
     },
     "onboarding": {
       "welcomeTitle": "¡Bienvenido a Suro!",

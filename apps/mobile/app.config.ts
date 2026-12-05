@@ -103,7 +103,6 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     extra: { ...config.extra, sentryRelease: release },
     plugins: [
       ...(config.plugins ?? []),
-      "./plugins/widget-configure-on-add.js",
       ["./plugins/native-error-reporting.js", { enabled: reporting }],
       [
         "@sentry/react-native/expo",

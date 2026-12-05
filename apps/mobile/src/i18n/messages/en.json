@@ -150,7 +150,7 @@
     "diffFamilyAppsBody": "Family apps cover calendars and chores but leave out expenses, files and friend or flatmate use cases. Suro is one product that fits all three.",
     "roadmapEyebrow": "Roadmap",
     "roadmapTitle": "PWA today, native apps next",
-    "roadmapBody": "The current product is a Progressive Web App with push notifications, offline support and home-screen install. The next stage is native iOS and Android clients to improve discovery in the app stores, take advantage of platform performance, and integrate with system features such as widgets and contacts.",
+    "roadmapBody": "The current product is a Progressive Web App with push notifications, offline support and home-screen install. The next stage is native iOS and Android clients to improve discovery in the app stores, take advantage of platform performance, and integrate with system features such as contacts.",
     "privacyEyebrow": "Privacy",
     "privacyTitle": "Group data stays inside the group",
     "privacyBody": "Suro doesn't sell data, doesn't use group content for advertising, and runs no algorithmic feeds. The app only stores what it needs to operate, and any account and its contents can be deleted in full at any time.",
@@ -837,18 +837,6 @@
       "balanceOwe": "You owe {amount} in {count, plural, one {# pot} other {# pots}}",
       "balanceOwed": "You're owed {amount} in {count, plural, one {# pot} other {# pots}}",
       "balanceSettled": "You're all settled up"
-    },
-    "widget": {
-      "label": "Suro",
-      "description": "Upcoming events and your assigned tasks",
-      "signIn": "Open Suro to sign in",
-      "noGroup": "Open Suro to choose a group",
-      "configurePrompt": "Open Suro to set up this widget",
-      "chooseGroup": "Choose group",
-      "chooseGroupHint": "Each widget can show a different group. Pick one for this widget.",
-      "save": "Save",
-      "cancel": "Cancel",
-      "signInToConfigure": "Sign in to Suro to configure this widget."
     },
     "onboarding": {
       "welcomeTitle": "Welcome to Suro!",
