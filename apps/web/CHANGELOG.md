@@ -6,6 +6,20 @@ important changes and fixes, not an exhaustive history.
 Each version lists its changes per language (`ca`, `es`, `en`). Every change is tagged
 with a type: `feature`, `fix`, or `improvement`.
 
+## [1.37.1] — 2026-12-05
+
+### ca
+
+- [improvement] Hem retirat el giny de la pantalla d'inici d'Android.
+
+### es
+
+- [improvement] Hemos retirado el widget de la pantalla de inicio de Android.
+
+### en
+
+- [improvement] The Android home screen widget has been removed.
+
 ## [1.37.0] — 2026-10-31
 
 ### ca

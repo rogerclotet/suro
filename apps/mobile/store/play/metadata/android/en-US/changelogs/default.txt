@@ -1,3 +1,1 @@
-• Every section shows which group you're in. Tap its name for the group's settings, or go back to switch groups. The mobile app opens in the last group you used.
-• Home shows your day: your next tasks and what you owe or are owed in open pots. The counts open today's calendar and your tasks.
-• On the web, the bottom bar has the app's four tabs, every page has a Back button, and the two groups pages are now one.
+• The Android home screen widget has been removed.
