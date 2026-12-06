@@ -3,8 +3,6 @@ import { useRouter } from "expo-router";
 import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { Avatar } from "@/components/avatar";
 import { useTranslations } from "@/i18n";
-import { unreadCount } from "@/lib/notification-routing";
-import { useUnreadNotifications } from "@/lib/notifications";
 import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { useTheme } from "@/theme";
@@ -25,10 +23,8 @@ function useGroup() {
 export function GroupTitle() {
   const pid = useProjectId();
   const router = useRouter();
-  const t = useTheme();
   const tr = useTranslations("mobile.groups");
   const group = useGroup();
-  const memberChanges = unreadCount(useUnreadNotifications(), pid, "members");
   return (
     <Pressable
       onPress={() => router.push(`/group-settings?projectId=${pid}`)}
@@ -38,25 +34,13 @@ export function GroupTitle() {
       hitSlop={6}
       style={({ pressed }) => [styles.title, { opacity: pressed ? 0.6 : 1 }]}
     >
-      <View>
-        <Avatar
-          kind="group"
-          name={group?.name}
-          image={group?.image}
-          color={group?.color}
-          size={28}
-        />
-        {memberChanges ? (
-          <View
-            accessible
-            accessibilityLabel={tr("unreadCount", { count: memberChanges })}
-            style={[
-              styles.avatarBadge,
-              { backgroundColor: t.primary, borderColor: t.bg },
-            ]}
-          />
-        ) : null}
-      </View>
+      <Avatar
+        kind="group"
+        name={group?.name}
+        image={group?.image}
+        color={group?.color}
+        size={28}
+      />
       <Txt
         weight="700"
         size={17}
@@ -96,14 +80,5 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-  },
-  avatarBadge: {
-    position: "absolute",
-    top: -2,
-    right: -2,
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    borderWidth: 1.5,
   },
 });

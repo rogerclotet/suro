@@ -5,7 +5,7 @@ import {
   exchangeHasPassed,
   MIN_PARTICIPANTS_FOR_EXCLUSIONS,
 } from "domain/secret-santa";
-import { Stack, useRouter } from "expo-router";
+import { Stack, useIsFocused, useRouter } from "expo-router";
 import {
   Archive,
   Ellipsis,
@@ -14,7 +14,7 @@ import {
   type LucideIcon,
   Pencil,
 } from "lucide-react-native";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Alert, Pressable, ScrollView, View } from "react-native";
 import { SectionTitle } from "@/components/group-header";
 import {
@@ -49,6 +49,11 @@ import {
 import { RevealCard } from "@/features/secret-santa/reveal-card";
 import type { Person, SecretSanta } from "@/features/secret-santa/types";
 import { useTranslations } from "@/i18n";
+import {
+  useAppActive,
+  useMarkNotificationsSeen,
+  useNotificationDetails,
+} from "@/lib/notifications";
 import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { eventRoute } from "@/lib/tab-routes";
@@ -280,6 +285,9 @@ function SecretSantaDetail({
       />
       <Divider hairline />
 
+      {secretSanta.isParticipant && (
+        <ExchangeNotification key={secretSanta._id} secretSanta={secretSanta} />
+      )}
       {status ? <StatusLine icon={status.icon} text={status.text} /> : null}
       {canOrganize && drawn && exchangeHasPassed(secretSanta, Date.now()) ? (
         <StatusLine icon={Archive} text={tSanta("exchangePassedHint")} />
@@ -366,6 +374,45 @@ function SecretSantaDetail({
 }
 
 /** The face-down card, then who the participant drew and their wishes. */
+function ExchangeNotification({ secretSanta }: { secretSanta: SecretSanta }) {
+  const t = useTranslations("notifications");
+  const theme = useTheme();
+  const projectId = useProjectId();
+  const active = useAppActive();
+  const focused = useIsFocused();
+  const visible = active && focused;
+  const markSeen = useMarkNotificationsSeen(projectId);
+  const receipts = useNotificationDetails(projectId, "secretSanta").filter(
+    (entry) =>
+      entry.itemId === secretSanta._id &&
+      (entry.reason === "invited" ||
+        (entry.reason === "drawn" && secretSanta.assignment)),
+  );
+  const requested = useRef(new Set<Id<"notifications">>());
+  const [shown, setShown] = useState<"invited" | "drawn">();
+  const status =
+    shown === "drawn" || receipts.some((entry) => entry.reason === "drawn")
+      ? "drawn"
+      : (shown ?? (receipts.length > 0 ? "invited" : undefined));
+
+  useEffect(() => {
+    if (!visible || !status) return;
+    const ids = receipts
+      .map((entry) => entry.id)
+      .filter((id) => !requested.current.has(id));
+    if (ids.length === 0) return;
+    for (const id of ids) requested.current.add(id);
+    setShown(status);
+    void markSeen(ids);
+  }, [markSeen, receipts, status, visible]);
+
+  return status ? (
+    <Txt size={14} weight="700" style={{ color: theme.primary }}>
+      {status === "drawn" ? t("santaDrawn") : t("santaInvited")}
+    </Txt>
+  ) : null;
+}
+
 function Match({
   assignment,
 }: {

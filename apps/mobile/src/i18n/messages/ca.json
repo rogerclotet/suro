@@ -766,6 +766,17 @@
     "backHome": "Tornar a l'inici"
   },
   "notifications": {
+    "taskUpdates": "{count, plural, one {# novetat en tasques} other {# novetats en tasques}}",
+    "newItem": "Nou",
+    "newEventsCount": "Esdeveniments nous ({count})",
+    "newExpenses": "{count, plural, one {# despesa nova} other {# despeses noves}}",
+    "markAllSeen": "Marca-ho tot com a vist",
+    "reviewed": "Vist",
+    "seenFailed": "No s’han pogut marcar les notificacions com a vistes. Torna-ho a provar.",
+    "taskAssigned": "Assignada a tu",
+    "taskDue": "Tasca vençuda",
+    "santaInvited": "T’han afegit a l’intercanvi",
+    "santaDrawn": "Ja tens l’assignació",
     "list_items_completed": "{actorName} ha marcat {count, plural, =1 {1 element} other {# elements}} com a completats a la llista {listName}",
     "list_items_added": "{actorName} ha afegit {count, plural, =1 {1 element} other {# elements}} a la llista {listName}",
     "event_created": "Nou esdeveniment: {name} ({timeRange})",

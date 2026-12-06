@@ -19,7 +19,7 @@ import { sectionHeaderBadges } from "@/components/header-badges";
 import { HomeSectionChips } from "@/components/home-section-chips";
 import { useFormatDue } from "@/components/task-fields";
 import { TaskRow } from "@/components/task-row";
-import { UnreadDot } from "@/components/unread-badge";
+import { NewItemLabel, UnreadDot } from "@/components/unread-badge";
 import { useLocale, useTranslations } from "@/i18n";
 import {
   useFormatEventRange,
@@ -404,7 +404,7 @@ function EventCard({
 
 function FeaturedListCard({ list }: { list: ActiveList }) {
   const router = useRouter();
-  const changes = useUnreadItemCount(list.projectId, list._id);
+  const changes = useUnreadItemCount(list.projectId, list._id, true);
   const total = list.items.length;
   const done = list.items.filter((item) => item.completed).length;
   const complete = total > 0 && done === total;
@@ -436,7 +436,7 @@ function FeaturedListCard({ list }: { list: ActiveList }) {
           >
             {list.name}
           </Txt>
-          <UnreadDot count={changes} />
+          <NewItemLabel count={changes} />
         </View>
         {list.description ? (
           <Txt muted size={13} numberOfLines={1}>

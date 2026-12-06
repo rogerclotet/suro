@@ -64,7 +64,11 @@ export const create = mutation({
         projectId: list.projectId,
         bodyKey: "task_assigned",
         bodyParams: { name },
-        target: { kind: "lists", listId: list._id },
+        target: {
+          kind: "lists",
+          listId: list._id,
+          task: { itemId, reason: "assigned" },
+        },
       });
     }
     await track(ctx, userId, "list_item_created", {
@@ -152,7 +156,11 @@ export const update = mutation({
         projectId: list.projectId,
         bodyKey: "task_assigned",
         bodyParams: { name },
-        target: { kind: "lists", listId: list._id },
+        target: {
+          kind: "lists",
+          listId: list._id,
+          task: { itemId, reason: "assigned" },
+        },
       });
     }
     // Only the false->true transition is a meaningful "completed" action; plain

@@ -5,11 +5,8 @@ import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { Project } from "@/app/_data/project";
 import ProjectAvatar from "@/components/project-avatar";
-import { UnreadDot } from "@/components/unread-badge";
 import type { NavKey } from "@/i18n/message-keys";
 import { Link } from "@/i18n/navigation";
-import { unreadCount } from "@/lib/notifications";
-import { useUnreadNotifications } from "@/lib/queries/use-notifications";
 
 const BACK_CLASSES =
   "-ml-2 flex min-h-11 min-w-11 shrink-0 items-center text-primary transition-opacity active:opacity-60";
@@ -17,10 +14,9 @@ const BACK_CLASSES =
 /**
  * A bottom-bar section's header: Back to the groups list, where other groups'
  * unread counts show, then the group's avatar and name, which open its
- * settings. Member changes put a dot on the avatar.
+ * settings.
  */
 export function GroupTabHeader({ project }: { project: Project }) {
-  const unread = useUnreadNotifications();
   const tGroups = useTranslations("groups");
   return (
     <div className="flex w-full min-w-0 items-center gap-1">
@@ -39,13 +35,7 @@ export function GroupTabHeader({ project }: { project: Project }) {
         className="flex min-h-11 min-w-0 items-center gap-2 transition-opacity active:opacity-60"
         aria-label={`${project.name}, ${tGroups("manageTitle")}`}
       >
-        <span className="relative shrink-0">
-          <ProjectAvatar project={project} className="size-7 text-xs" />
-          <UnreadDot
-            count={unreadCount(unread, project.id, "members")}
-            className="absolute -top-0.5 -right-0.5 size-2.5 ring-2 ring-background"
-          />
-        </span>
+        <ProjectAvatar project={project} className="size-7 shrink-0 text-xs" />
         <span className="min-w-0 truncate text-lg leading-tight font-semibold">
           {project.name}
         </span>

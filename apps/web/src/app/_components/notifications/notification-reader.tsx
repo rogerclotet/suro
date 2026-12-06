@@ -10,7 +10,7 @@ import { usePathname } from "@/i18n/navigation";
 import { notificationVisit } from "@/lib/notifications";
 import { useUnreadNotifications } from "@/lib/queries/use-notifications";
 
-function useDocumentVisible() {
+export function useDocumentVisible() {
   const [visible, setVisible] = useState(
     () =>
       typeof document === "undefined" || document.visibilityState === "visible",

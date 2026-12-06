@@ -1,8 +1,10 @@
 "use client";
 
+import type { Id } from "backend/convex/_generated/dataModel";
 import { Folders, Gift, ListTodo, NotebookText, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useDocumentVisible } from "@/app/_components/notifications/notification-reader";
 import { useProjects } from "@/app/_state/project-state";
 import DownloadFilesButton from "@/app/[locale]/groups/[projectId]/files/_components/download-files-button";
 import { ClientOnly } from "@/components/client-only";
@@ -10,6 +12,7 @@ import ShareButton from "@/components/ui/share-button";
 import { Link } from "@/i18n/navigation";
 import { useEvent } from "@/lib/queries/use-events";
 import { useEventFiles } from "@/lib/queries/use-files";
+import { useMarkNotificationsSeen } from "@/lib/queries/use-notifications";
 import { textToHtml } from "@/lib/utils";
 import Files from "../../../files/_components/files";
 import UploadButton from "../../../files/_components/upload-button";
@@ -23,9 +26,11 @@ import { useHasLinkCandidates } from "./use-link-candidates";
 export default function EventDetail({
   projectId,
   eventId,
+  seenReceiptIds,
 }: {
   projectId: string;
   eventId: string;
+  seenReceiptIds?: Id<"notifications">[];
 }) {
   const tCommon = useTranslations("common");
   const tCal = useTranslations("calendar");
@@ -33,6 +38,20 @@ export default function EventDetail({
   const { project } = useProjects();
   const data = useEvent(eventId);
   const files = useEventFiles(eventId);
+  const markSeen = useMarkNotificationsSeen(projectId);
+  const visible = useDocumentVisible();
+  const acknowledged = useRef<Id<"notifications">[] | undefined>(undefined);
+  useEffect(() => {
+    if (
+      visible &&
+      data &&
+      seenReceiptIds &&
+      acknowledged.current !== seenReceiptIds
+    ) {
+      acknowledged.current = seenReceiptIds;
+      void markSeen(seenReceiptIds);
+    }
+  }, [data, markSeen, seenReceiptIds, visible]);
   const [uploading, setUploading] = useState(false);
   const hasLinkCandidates = useHasLinkCandidates(projectId, {
     list: Boolean(data?.list),
@@ -44,7 +63,12 @@ export default function EventDetail({
   // flow navigates to the calendar, so render nothing rather than a deleted
   // event while that happens.
   if (data === undefined || data === null) {
-    return null;
+    if (!seenReceiptIds) return null;
+    return (
+      <p className="text-sm text-muted-foreground" role="status">
+        {data === undefined ? tCommon("loading") : tCal("eventUnavailable")}
+      </p>
+    );
   }
 
   const { event, list, note, pot, secretSanta } = data;

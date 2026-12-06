@@ -3,15 +3,30 @@ import type { Id } from "../_generated/dataModel";
 
 export const notificationTarget = v.union(
   v.object({ kind: v.literal("calendar"), eventId: v.id("events") }),
-  v.object({ kind: v.literal("lists"), listId: v.id("lists") }),
+  v.object({
+    kind: v.literal("lists"),
+    listId: v.id("lists"),
+    task: v.optional(
+      v.object({
+        itemId: v.id("listItems"),
+        reason: v.union(v.literal("assigned"), v.literal("due")),
+        dueAt: v.optional(v.number()),
+      }),
+    ),
+  }),
   v.object({ kind: v.literal("templates"), templateId: v.id("listTemplates") }),
-  v.object({ kind: v.literal("expenses"), potId: v.id("pots") }),
+  v.object({
+    kind: v.literal("expenses"),
+    potId: v.id("pots"),
+    spendingId: v.optional(v.id("spendings")),
+  }),
   v.object({ kind: v.literal("notes"), noteId: v.id("notes") }),
-  v.object({ kind: v.literal("files") }),
+  v.object({ kind: v.literal("files"), fileId: v.optional(v.id("files")) }),
   v.object({ kind: v.literal("members") }),
   v.object({
     kind: v.literal("secretSanta"),
     secretSantaId: v.id("secretSantas"),
+    reason: v.optional(v.union(v.literal("invited"), v.literal("drawn"))),
   }),
 );
 export type NotificationTarget = Infer<typeof notificationTarget>;
@@ -35,7 +50,7 @@ export function sectionForTarget(
 
 /**
  * The document a receipt is about, for targets that have their own screen.
- * Files, members and Secret Santa are read as a whole page, so they have none.
+ * File and exchange details are read on their own rows within the section.
  */
 export function targetItem(target: NotificationTarget) {
   switch (target.kind) {

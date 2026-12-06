@@ -247,7 +247,6 @@ export default function Calendar({
 
   return (
     <div className="space-y-4">
-      {project ? <NewEvents projectId={project.id} /> : null}
       <div className="flex flex-col items-stretch gap-4 md:flex-row md:items-start md:gap-8">
         <div className="flex w-full flex-col items-stretch md:w-auto md:max-w-sm md:min-w-[20rem]">
           <CalendarDayEventsContext value={dayEvents}>
@@ -269,15 +268,20 @@ export default function Calendar({
               }}
             />
           </CalendarDayEventsContext>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={copyCalendarExportURL}
-            className="mt-2 w-full gap-2"
-          >
-            <CalendarArrowDown className="size-4" />
-            {t("exportCalendar")}
-          </Button>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {project ? (
+              <NewEvents key={project.id} projectId={project.id} />
+            ) : null}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={copyCalendarExportURL}
+              className="gap-2"
+            >
+              <CalendarArrowDown className="size-4" />
+              {t("exportCalendar")}
+            </Button>
+          </div>
         </div>
 
         {date && (

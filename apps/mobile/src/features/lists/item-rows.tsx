@@ -26,6 +26,8 @@ import {
 import { Avatar } from "@/components/avatar";
 import { priorityColor, useFormatDue } from "@/components/task-fields";
 import { useTranslations } from "@/i18n";
+import { useTaskNotification } from "@/lib/notifications";
+import { useProjectId } from "@/lib/project-id";
 import { presetForRecurrence } from "@/lib/recurrence";
 import { useTheme } from "@/theme";
 import { Txt } from "@/ui";
@@ -47,6 +49,7 @@ export function DraggableItemRow({
   onEdit: (item: Item) => void;
 }) {
   const t = useTheme();
+  const notification = useTaskNotification(useProjectId(), item._id);
   const [dragging, setDragging] = useState(false);
   const lift = useSharedValue(0);
   const liftStyle = useAnimatedStyle(() => ({
@@ -147,7 +150,13 @@ export function DraggableItemRow({
               </Animated.View>
             ) : null}
           </Pressable>
-          <Pressable style={{ flex: 1 }} onPress={() => onEdit(item)}>
+          <Pressable
+            style={{ flex: 1 }}
+            onPress={() => {
+              notification.markSeen();
+              onEdit(item);
+            }}
+          >
             <Txt size={16} muted={item.completed} strike={item.completed}>
               {item.name}
             </Txt>
@@ -156,6 +165,16 @@ export function DraggableItemRow({
                 {item.details}
               </Txt>
             ) : null}
+            {notification.labels.map((label) => (
+              <Txt
+                key={label}
+                size={12}
+                weight="700"
+                style={{ color: t.primary }}
+              >
+                {label}
+              </Txt>
+            ))}
             <TaskRowMeta item={item} memberById={memberById} />
           </Pressable>
           <Draggable.Handle

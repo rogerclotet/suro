@@ -9,15 +9,25 @@ import {
 } from "@/components/header-badges";
 import { chooseAndUpload } from "@/components/upload-button";
 import { useTranslations } from "@/i18n";
+import {
+  useMarkNotificationsSeen,
+  useUnreadNotifications,
+} from "@/lib/notifications";
 import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { useUploadFile } from "@/lib/use-upload-file";
-import { Fab, Loading, Screen, Txt, useFabScroll } from "@/ui";
+import { Button, Fab, Loading, Screen, Txt, useFabScroll } from "@/ui";
 
 export default function Files() {
   const pid = useProjectId();
   const router = useRouter();
   const files = usePersistentQuery(api.files.listByProject, { projectId: pid });
+  const tn = useTranslations("notifications");
+  const markSeen = useMarkNotificationsSeen(pid);
+  const ids =
+    useUnreadNotifications().find(
+      (section) => section.projectId === pid && section.section === "files",
+    )?.ids ?? [];
   const { pickImage, pickDocument, pending } = useUploadFile(pid);
   const tFiles = useTranslations("mobile.files");
   const tc = useTranslations("mobile.common");
@@ -55,6 +65,13 @@ export default function Files() {
           onScroll={fab.onScroll}
           scrollEventThrottle={16}
         >
+          {ids.length > 0 && (
+            <Button
+              title={tn("markAllSeen")}
+              variant="ghost"
+              onPress={() => void markSeen(ids)}
+            />
+          )}
           {files.length === 0 && !pending ? (
             <View style={{ paddingVertical: 24, alignItems: "center" }}>
               <Txt muted>{tFiles("empty")}</Txt>

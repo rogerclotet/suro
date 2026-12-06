@@ -268,7 +268,7 @@ describe("unread activity", () => {
     const storageId = await ctx.t.run((c) =>
       c.storage.store(new Blob(["hello"])),
     );
-    await ctx.alice.mutation(api.files.saveFile, {
+    const fileId = await ctx.alice.mutation(api.files.saveFile, {
       projectId,
       storageId,
       name: "Readme",
@@ -285,14 +285,28 @@ describe("unread activity", () => {
       amount: 500,
       from: ctx.ids.alice,
     });
-    await ctx.alice.mutation(api.expenses.createSpending, {
+    const spendingId = await ctx.alice.mutation(api.expenses.createSpending, {
       potId,
       amount: 200,
       from: ctx.ids.alice,
       description: "Coffee",
     });
     const unread = await ctx.bob.query(api.notifications.unread);
-    expect(unread.find((r) => r.section === "expenses")?.count).toBe(3);
+    expect(unread.find((r) => r.section === "expenses")).toMatchObject({
+      count: 3,
+      details: [
+        {
+          itemId: spendingId,
+          parentId: potId,
+          reason: "spending",
+          gone: false,
+        },
+        { parentId: potId, reason: "spending", gone: false },
+      ],
+    });
+    expect(unread.find((r) => r.section === "files")?.details).toMatchObject([
+      { itemId: fileId, reason: "file", gone: false },
+    ]);
     expect(unread.find((r) => r.section === "notes")?.destination).toEqual({
       kind: "path",
       path: `/${projectId}/notes/${noteId}`,
@@ -311,6 +325,31 @@ describe("unread activity", () => {
     });
   });
 
+  it("only sends spending alerts to other members whose balances changed", async () => {
+    await ctx.outsider.mutation(api.projects.acceptInvite, {
+      projectId: ctx.ids.group,
+      inviteToken: "invite",
+    });
+    const potId = await ctx.alice.mutation(api.expenses.createPot, {
+      projectId: ctx.ids.group,
+      name: "Shared pot",
+      memberIds: [ctx.ids.alice, ctx.ids.bob, ctx.ids.outsider],
+    });
+    const itemId = await ctx.alice.mutation(api.expenses.createSpending, {
+      potId,
+      amount: 100,
+      from: ctx.ids.alice,
+      to: ctx.ids.bob,
+    });
+    expect((await ctx.outsider.query(api.notifications.unread))[0]?.count).toBe(
+      1,
+    );
+    expect(
+      (await ctx.bob.query(api.notifications.unread))[0]?.details,
+    ).toMatchObject([{ itemId, parentId: potId, reason: "spending" }]);
+    expect(await ctx.alice.query(api.notifications.unread)).toEqual([]);
+  });
+
   it("notifies only the task assignee, with no new receipt for ordinary edits or completion", async () => {
     const listId = await newList();
     const receipt = (await ctx.bob.query(api.notifications.unread))[0];
@@ -324,7 +363,10 @@ describe("unread activity", () => {
       name: "Milk",
       assigneeId: ctx.ids.bob,
     });
-    expect((await ctx.bob.query(api.notifications.unread))[0]?.count).toBe(1);
+    expect((await ctx.bob.query(api.notifications.unread))[0]).toMatchObject({
+      count: 1,
+      details: [{ itemId, parentId: listId, reason: "assigned", gone: false }],
+    });
     await ctx.alice.mutation(api.listItems.update, {
       itemId,
       name: "Milk",
@@ -355,19 +397,20 @@ describe("unread activity", () => {
     await ctx.t.mutation(internal.tasks.remind, { itemId, dueAt: 1 });
     await ctx.t.mutation(internal.tasks.remind, { itemId, dueAt: 1 });
     await ctx.t.finishAllScheduledFunctions(vi.runAllTimers);
-    expect((await ctx.alice.query(api.notifications.unread))[0]?.count).toBe(1);
+    expect((await ctx.alice.query(api.notifications.unread))[0]).toMatchObject({
+      count: 1,
+      details: [{ itemId, parentId: listId, reason: "due", gone: false }],
+    });
     expect(
       (await ctx.t.run((c) => c.db.get(itemId)))?.reminderSentForDueAt,
     ).toBe(1);
   });
 
-  it("removes unread state on leaving, and notifies the remaining members", async () => {
+  it("removes unread state on leaving without creating a membership badge", async () => {
     await newList();
     await ctx.bob.mutation(api.projects.leave, { projectId: ctx.ids.group });
     expect(await ctx.bob.query(api.notifications.unread)).toEqual([]);
-    expect(await ctx.alice.query(api.notifications.unread)).toMatchObject([
-      { section: "members", count: 1 },
-    ]);
+    expect(await ctx.alice.query(api.notifications.unread)).toEqual([]);
     const stored = await ctx.t.run((c) =>
       c.db
         .query("notifications")
@@ -377,21 +420,19 @@ describe("unread activity", () => {
     expect(stored).toHaveLength(0);
   });
 
-  it("notifies existing members on join without giving the joiner old activity", async () => {
+  it("joins without creating badge activity or giving the joiner old activity", async () => {
     await newList();
     await ctx.outsider.mutation(api.projects.acceptInvite, {
       projectId: ctx.ids.group,
       inviteToken: "invite",
     });
     expect(await ctx.outsider.query(api.notifications.unread)).toEqual([]);
-    expect(await ctx.alice.query(api.notifications.unread)).toMatchObject([
-      { section: "members", count: 1 },
-    ]);
+    expect(await ctx.alice.query(api.notifications.unread)).toEqual([]);
     await ctx.outsider.mutation(api.projects.acceptInvite, {
       projectId: ctx.ids.group,
       inviteToken: "invite",
     });
-    expect((await ctx.alice.query(api.notifications.unread))[0]?.count).toBe(1);
+    expect(await ctx.alice.query(api.notifications.unread)).toEqual([]);
   });
 
   it("deletes receipts with a group or recipient account", async () => {

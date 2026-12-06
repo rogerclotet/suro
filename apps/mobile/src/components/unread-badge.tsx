@@ -46,3 +46,13 @@ export function UnreadDot({ count }: { count: number }) {
     />
   );
 }
+
+export function NewItemLabel({ count }: { count: number }) {
+  const t = useTheme();
+  const tr = useTranslations("notifications");
+  return count > 0 ? (
+    <Txt size={12} weight="700" style={{ color: t.primary, flexShrink: 0 }}>
+      {tr("newItem")}
+    </Txt>
+  ) : null;
+}

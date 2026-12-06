@@ -1,1 +1,1 @@
-• The Android home screen widget has been removed.
+• Catch up on all new events from the calendar toolbar. Group notifications now point to the exact file, expense, or task, and Secret Santa alerts tell you what changed.

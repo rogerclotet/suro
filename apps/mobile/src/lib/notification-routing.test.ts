@@ -80,17 +80,18 @@ describe("notification visits", () => {
     }
   });
 
-  it("reads files, Secret Santa and members as whole pages", () => {
+  it("keeps live uploads and exchange updates unread until shown", () => {
     expect(notificationVisit("/group/home/files")).toEqual({
       projectId: "group",
-      scope: "page",
+      scope: "index",
       section: "files",
     });
-    expect(notificationVisit("/group/home/secret-santa/ideas")).toEqual({
+    expect(notificationVisit("/group/home/secret-santa")).toEqual({
       projectId: "group",
-      scope: "page",
+      scope: "index",
       section: "secretSanta",
     });
+    expect(notificationVisit("/group/home/secret-santa/ideas")).toBeNull();
     expect(notificationVisit("/group-settings", "group")).toEqual({
       projectId: "group",
       scope: "page",
@@ -112,7 +113,7 @@ describe("unread aggregation", () => {
       receipt("expenses", 6),
     ];
     expect(unreadCount(rows, projectId, "home")).toBe(12);
-    expect(unreadCount(rows, projectId)).toBe(28);
+    expect(unreadCount(rows, projectId)).toBe(27);
     expect(unreadCount(rows, projectId, "calendar")).toBe(4);
     expect(unreadCount(rows, "other-group")).toBe(0);
   });

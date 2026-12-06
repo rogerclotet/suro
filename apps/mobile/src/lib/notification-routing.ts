@@ -1,6 +1,9 @@
 import type { api } from "backend/convex/_generated/api";
 import type { FunctionReturnType } from "convex/server";
-import type { NotificationVisit } from "domain/notifications";
+import {
+  type NotificationVisit,
+  navigationUnreadCount,
+} from "domain/notifications";
 
 export type UnreadSection = FunctionReturnType<
   typeof api.notifications.unread
@@ -39,12 +42,6 @@ export function notificationVisit(
     scope: "index",
     section,
   });
-  const page = (section: NotificationSection): NotificationVisit => ({
-    projectId,
-    scope: "page",
-    section,
-  });
-
   if (first && ATTACHED_SCREENS[tab]?.has(first)) return item(second);
   switch (tab) {
     case "lists":
@@ -61,9 +58,9 @@ export function notificationVisit(
         case "notes":
           return second ? item(second) : index("notes");
         case "files":
-          return page("files");
+          return index("files");
         case "secret-santa":
-          return page("secretSanta");
+          return second ? null : index("secretSanta");
         default:
           return null;
       }
@@ -88,7 +85,7 @@ export function unreadItems(
 
 /**
  * Unread receipts in a group, optionally for one section. `home` adds up the
- * sections opened from Home's chips; member changes show on the group title.
+ * sections opened from Home's chips.
  */
 export function unreadCount(
   receipts: readonly UnreadSection[],
@@ -102,6 +99,6 @@ export function unreadCount(
       section === receipt.section ||
       (section === "home" &&
         ["notes", "files", "secretSanta"].includes(receipt.section));
-    return count + (matches ? receipt.count : 0);
+    return count + (matches ? navigationUnreadCount(receipt) : 0);
   }, 0);
 }

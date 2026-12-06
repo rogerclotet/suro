@@ -3,7 +3,12 @@
 import { InfoIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Alert, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { useProjectFiles } from "@/lib/queries/use-files";
+import {
+  useMarkNotificationsSeen,
+  useUnreadNotifications,
+} from "@/lib/queries/use-notifications";
 import DownloadFilesButton from "./download-files-button";
 import Files from "./files";
 import UploadButton from "./upload-button";
@@ -11,7 +16,14 @@ import ViewSelector from "./view-selector";
 
 export default function FilesView({ projectId }: { projectId: string }) {
   const t = useTranslations("files");
+  const tn = useTranslations("notifications");
   const files = useProjectFiles(projectId);
+  const markSeen = useMarkNotificationsSeen(projectId);
+  const ids =
+    useUnreadNotifications().find(
+      (section) =>
+        section.projectId === projectId && section.section === "files",
+    )?.ids ?? [];
 
   return (
     <div>
@@ -22,6 +34,11 @@ export default function FilesView({ projectId }: { projectId: string }) {
             files={files}
             archiveName={`suro-${projectId}`}
           />
+        )}
+        {files !== undefined && ids.length > 0 && (
+          <Button variant="outline" onClick={() => void markSeen(ids)}>
+            {tn("markAllSeen")}
+          </Button>
         )}
         <UploadButton projectId={projectId} />
       </div>

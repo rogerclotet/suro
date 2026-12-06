@@ -518,6 +518,7 @@
   },
   "calendar": {
     "newEvents": "Eventos nuevos",
+    "eventUnavailable": "Este evento ya no está disponible.",
     "createTitle": "Crear evento",
     "createDescription": "Crear un evento nuevo",
     "createSuccess": "Evento {name} creado",
@@ -843,6 +844,18 @@
     "unexpectedDescription": "No hemos podido cargar esta página. Inténtalo de nuevo o vuelve al inicio."
   },
   "notifications": {
+    "taskUpdates": "{count, plural, one {# novedad en tareas} other {# novedades en tareas}}",
+    "noTransactions": "No hay transacciones",
+    "newItem": "Nuevo",
+    "newEventsCount": "Eventos nuevos ({count})",
+    "newExpenses": "{count, plural, one {# gasto nuevo} other {# gastos nuevos}}",
+    "markAllSeen": "Marcar todo como visto",
+    "reviewed": "Visto",
+    "seenFailed": "No se han podido marcar las notificaciones como vistas. Inténtalo de nuevo.",
+    "taskAssigned": "Asignada a ti",
+    "taskDue": "Tarea vencida",
+    "santaInvited": "Te han añadido al intercambio",
+    "santaDrawn": "Ya tienes tu asignación",
     "unreadCount": "{count, plural, one {# notificación no leída} other {# notificaciones no leídas}}",
     "list_items_completed": "{actorName} ha marcado {count, plural, =1 {1 elemento} other {# elementos}} como completados en la lista {listName}",
     "list_items_added": "{actorName} ha añadido {count, plural, =1 {1 elemento} other {# elementos}} a la lista {listName}",

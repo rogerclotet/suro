@@ -2,58 +2,129 @@
 
 import { eventLocalStart } from "domain/events";
 import { useLocale, useTranslations } from "next-intl";
+import { useLayoutEffect, useRef, useState } from "react";
+import EventDetail from "@/app/[locale]/groups/[projectId]/calendar/[eventId]/_components/event-detail";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { UnreadDot } from "@/components/unread-badge";
-import { Link } from "@/i18n/navigation";
 import { unreadItems } from "@/lib/notifications";
-import { useUnreadNotifications } from "@/lib/queries/use-notifications";
+import {
+  useMarkNotificationsSeen,
+  useUnreadNotifications,
+} from "@/lib/queries/use-notifications";
 
-type NewEvent = { id: string; name: string; startAt: number; allDay: boolean };
-
-/**
- * Events other members added since the user last opened them. They can fall in
- * any month, so the grid's dots alone wouldn't lead the user to them.
- */
 export default function NewEvents({ projectId }: { projectId: string }) {
   const unread = useUnreadNotifications();
+  const markSeen = useMarkNotificationsSeen(projectId);
   const t = useTranslations("calendar");
+  const tn = useTranslations("notifications");
+  const nav = useTranslations("nav");
   const locale = useLocale();
-  const events = unreadItems(unread, projectId, "calendar")
-    .flatMap((item): NewEvent[] =>
-      item.event && !item.gone ? [{ id: item.id, ...item.event }] : [],
-    )
-    .sort((a, b) => a.startAt - b.startAt);
-  if (events.length === 0) return null;
+  const events = unreadItems(unread, projectId, "calendar").flatMap(
+    ({ id, ids, event, gone }) =>
+      event && !gone ? [{ id, ids, ...event }] : [],
+  );
+  const [batch, setBatch] = useState<typeof events | null>(null);
+  const [selected, setSelected] = useState<(typeof events)[number] | null>(
+    null,
+  );
+  const selectedRowRef = useRef<HTMLButtonElement>(null);
+  const backRef = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (selected) {
+      backRef.current?.focus();
+    } else {
+      selectedRowRef.current?.focus({ preventScroll: true });
+    }
+  }, [selected]);
+
+  const pending = new Set(events.flatMap((event) => event.ids));
+  const batchIds = (batch ?? []).flatMap((event) =>
+    event.ids.filter((id) => pending.has(id)),
+  );
+
+  if (!events.length && !batch) return null;
 
   return (
-    <section className="space-y-1">
-      <h2 className="text-xs tracking-wider text-muted-foreground uppercase">
-        {t("newEvents")}
-      </h2>
-      <ul className="divide-y divide-border">
-        {events.map((event) => (
-          <li key={event.id}>
-            <Link
-              href={{
-                pathname: "/groups/[projectId]/calendar/[eventId]",
-                params: { projectId, eventId: event.id },
-              }}
-              className="flex items-center gap-2.5 px-1 py-2.5 transition-colors hover:bg-accent"
+    <Dialog
+      open={batch !== null}
+      onOpenChange={(open) => {
+        setBatch(open ? events : null);
+        setSelected(null);
+      }}
+    >
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">
+          {tn("newEventsCount", { count: events.length })}
+        </Button>
+      </DialogTrigger>
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-h-[85dvh] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden sm:max-w-2xl"
+      >
+        <DialogTitle className="pr-8">{t("newEvents")}</DialogTitle>
+        <div hidden={selected !== null} className="min-h-0 overflow-y-auto">
+          <ul className="divide-y divide-border">
+            {batch?.map((event) => {
+              const isNew = event.ids.some((id) => pending.has(id));
+              return (
+                <li key={event.id}>
+                  <button
+                    type="button"
+                    className="flex w-full items-center gap-2.5 px-1 py-3 text-left hover:bg-accent"
+                    onClick={(eventClick) => {
+                      selectedRowRef.current = eventClick.currentTarget;
+                      setSelected(event);
+                    }}
+                  >
+                    <UnreadDot count={isNew ? 1 : 0} />
+                    <span className="min-w-0 flex-1 font-semibold">
+                      {event.name}
+                    </span>
+                    <span className="shrink-0 text-sm text-muted-foreground">
+                      {new Intl.DateTimeFormat(locale, {
+                        dateStyle: "medium",
+                        ...(event.allDay ? {} : { timeStyle: "short" }),
+                      }).format(eventLocalStart(event))}
+                    </span>
+                    {!isNew && (
+                      <span className="text-xs text-muted-foreground">
+                        {tn("reviewed")}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        {selected ? (
+          <div className="overflow-y-auto">
+            <Button
+              ref={backRef}
+              variant="ghost"
+              size="sm"
+              onClick={() => setSelected(null)}
             >
-              <UnreadDot count={1} />
-              <span className="min-w-0 flex-1 truncate font-semibold">
-                {event.name}
-              </span>
-              <span className="shrink-0 text-[13px] text-muted-foreground">
-                {eventLocalStart(event).toLocaleDateString(locale, {
-                  weekday: "short",
-                  day: "numeric",
-                  month: "short",
-                })}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+              {nav("back")}
+            </Button>
+            <EventDetail
+              projectId={projectId}
+              eventId={selected.id}
+              seenReceiptIds={selected.ids}
+            />
+          </div>
+        ) : batchIds.length > 0 ? (
+          <Button variant="outline" onClick={() => void markSeen(batchIds)}>
+            {tn("markAllSeen")}
+          </Button>
+        ) : null}
+      </DialogContent>
+    </Dialog>
   );
 }

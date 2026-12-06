@@ -1,18 +1,25 @@
 import { api } from "backend/convex/_generated/api";
 import type { Id } from "backend/convex/_generated/dataModel";
 import { useMutation } from "convex/react";
-import { unreadItemCount, visitedReceiptIds } from "domain/notifications";
+import {
+  notificationDetails,
+  unreadItemCount,
+  visitedReceiptIds,
+} from "domain/notifications";
 import { useGlobalSearchParams, usePathname } from "expo-router";
 import {
   createContext,
   type ReactNode,
+  useCallback,
   useContext,
   useEffect,
   useRef,
   useState,
 } from "react";
-import { AppState } from "react-native";
+import { Alert, AppState } from "react-native";
+import { useTranslations } from "@/i18n";
 import {
+  type NotificationSection,
   notificationVisit,
   type UnreadSection,
 } from "@/lib/notification-routing";
@@ -20,7 +27,7 @@ import { useAuthGate, usePersistentQuery } from "@/lib/offline";
 
 const NotificationsContext = createContext<readonly UnreadSection[]>([]);
 
-function useAppActive() {
+export function useAppActive() {
   const [active, setActive] = useState(AppState.currentState === "active");
   useEffect(() => {
     const subscription = AppState.addEventListener("change", (state) =>
@@ -83,6 +90,52 @@ export function useUnreadNotifications() {
 }
 
 /** Unread receipts about one list, template, event, pot or note. */
-export function useUnreadItemCount(projectId: string, id: string) {
-  return unreadItemCount(useUnreadNotifications(), projectId, id);
+export function useUnreadItemCount(
+  projectId: string,
+  id: string,
+  directOnly = false,
+) {
+  return unreadItemCount(useUnreadNotifications(), projectId, id, directOnly);
+}
+
+export function useNotificationDetails(
+  projectId: string,
+  section: NotificationSection,
+) {
+  return notificationDetails(useUnreadNotifications(), projectId, section);
+}
+
+export function useMarkNotificationsSeen(projectId: string) {
+  const update = useMutation(api.notifications.markRead);
+  const t = useTranslations("notifications");
+  return useCallback(
+    async (ids: Id<"notifications">[]) => {
+      if (!ids.length) return;
+      try {
+        await update({ projectId: projectId as Id<"projects">, ids });
+      } catch (error) {
+        console.error("[notifications] markRead failed", error);
+        Alert.alert(t("seenFailed"));
+      }
+    },
+    [projectId, t, update],
+  );
+}
+
+export function useTaskNotification(projectId: string, itemId: string) {
+  const entries = useNotificationDetails(projectId, "lists").filter(
+    (entry) => entry.itemId === itemId,
+  );
+  const markSeen = useMarkNotificationsSeen(projectId);
+  const t = useTranslations("notifications");
+  const labels = [
+    ...(entries.some((entry) => entry.reason === "assigned")
+      ? [t("taskAssigned")]
+      : []),
+    ...(entries.some((entry) => entry.reason === "due") ? [t("taskDue")] : []),
+  ];
+  return {
+    labels,
+    markSeen: () => void markSeen(entries.map((entry) => entry.id)),
+  };
 }
