@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { Note } from "@/app/_data/note";
 import { htmlToPreview } from "@/components/ui/rich-text-content";
 import { Skeleton } from "@/components/ui/skeleton";
-import { UnreadDot } from "@/components/unread-badge";
+import { NewItemLabel } from "@/components/unread-badge";
 import { Link } from "@/i18n/navigation";
 import { formatRelative } from "@/lib/format-relative";
 import { useUnreadItemCount } from "@/lib/queries/use-notifications";
@@ -30,7 +30,7 @@ export default function NotePreview({ note }: { note: Note }) {
     >
       <h3 className="flex items-center gap-1.5 font-semibold text-foreground">
         <span className="line-clamp-1">{note.name}</span>
-        <UnreadDot count={changes} />
+        <NewItemLabel count={changes} />
       </h3>
       <div className="mt-2 line-clamp-5 flex-1 text-xs leading-relaxed whitespace-pre-line text-muted-foreground">
         {preview || (

@@ -223,7 +223,7 @@ export const create = mutation({
       userIds: participantIds.filter((id) => id !== userId),
       bodyKey: "secret_santa_created",
       bodyParams: { name },
-      target: { kind: "secretSanta", secretSantaId },
+      target: { kind: "secretSanta", secretSantaId, reason: "invited" },
     });
     await track(ctx, userId, "secret_santa_created", {
       projectId: args.projectId,
@@ -293,7 +293,11 @@ export const update = mutation({
       userIds: added.filter((id) => id !== userId),
       bodyKey: "secret_santa_created",
       bodyParams: { name },
-      target: { kind: "secretSanta", secretSantaId: secretSanta._id },
+      target: {
+        kind: "secretSanta",
+        secretSantaId: secretSanta._id,
+        reason: "invited",
+      },
     });
     return null;
   },
@@ -428,7 +432,11 @@ export const draw = mutation({
       userIds: rows.map((row) => row.userId).filter((id) => id !== userId),
       bodyKey: "secret_santa_started",
       bodyParams: { name: secretSanta.name },
-      target: { kind: "secretSanta", secretSantaId: secretSanta._id },
+      target: {
+        kind: "secretSanta",
+        secretSantaId: secretSanta._id,
+        reason: "drawn",
+      },
     });
     await track(ctx, userId, "secret_santa_drawn", {
       projectId: secretSanta.projectId,

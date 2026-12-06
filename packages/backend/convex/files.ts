@@ -91,7 +91,7 @@ export const saveFile = mutation({
       actorId: userId,
       bodyKey: "file_uploaded",
       bodyParams: { name },
-      target: { kind: "files" },
+      target: { kind: "files", fileId },
     });
     await track(ctx, userId, "file_uploaded", {
       projectId: args.projectId,

@@ -19,9 +19,15 @@ import {
   StyleSheet,
   View,
 } from "react-native";
+import { NewItemLabel } from "@/components/unread-badge";
 import { useTranslations } from "@/i18n";
 import { isImage, isPdf, readableSize } from "@/lib/files";
+import {
+  useMarkNotificationsSeen,
+  useNotificationDetails,
+} from "@/lib/notifications";
 import { usePersistentQuery } from "@/lib/offline";
+import { useProjectId } from "@/lib/project-id";
 import type { PendingUpload } from "@/lib/use-upload-file";
 import { useTheme } from "@/theme";
 import { Button, Field, Sheet, Txt } from "@/ui";
@@ -55,6 +61,9 @@ export function FileGallery({
   showEventBadge?: boolean;
 }) {
   const t = useTheme();
+  const projectId = useProjectId();
+  const uploads = useNotificationDetails(projectId, "files");
+  const markSeen = useMarkNotificationsSeen(projectId);
   const tFiles = useTranslations("mobile.files");
   const tc = useTranslations("mobile.common");
   const me = usePersistentQuery(api.users.me);
@@ -75,9 +84,17 @@ export function FileGallery({
     setWidth(e.nativeEvent.layout.width);
   }
 
-  function openFile(file: ProjectFile) {
-    if (file.url) {
-      void Linking.openURL(file.url);
+  async function openFile(file: ProjectFile) {
+    if (!file.url) return;
+    try {
+      await Linking.openURL(file.url);
+      await markSeen(
+        uploads
+          .filter((entry) => entry.itemId === file._id)
+          .map((entry) => entry.id),
+      );
+    } catch (error) {
+      console.error("[files] preview failed", error);
     }
   }
 
@@ -130,7 +147,10 @@ export function FileGallery({
               size={tile}
               owned={me?._id === file.uploadedBy}
               showEventBadge={showEventBadge}
-              onPress={() => openFile(file)}
+              newCount={
+                uploads.filter((entry) => entry.itemId === file._id).length
+              }
+              onPress={() => void openFile(file)}
               onActions={() => openActions(file)}
             />
           ))}
@@ -160,6 +180,7 @@ function GalleryTile({
   file,
   size,
   owned,
+  newCount,
   showEventBadge,
   onPress,
   onActions,
@@ -167,6 +188,7 @@ function GalleryTile({
   file: ProjectFile;
   size: number;
   owned: boolean;
+  newCount: number;
   showEventBadge: boolean;
   onPress: () => void;
   onActions: () => void;
@@ -223,6 +245,7 @@ function GalleryTile({
       <Txt size={12} weight="700" numberOfLines={1} style={{ marginTop: 6 }}>
         {file.name}
       </Txt>
+      <NewItemLabel count={newCount} />
       <Txt muted size={11} numberOfLines={1}>
         {readableSize(file.size)}
       </Txt>

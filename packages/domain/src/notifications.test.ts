@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  navigationUnreadCount,
+  notificationDetails,
   type UnreadReceipts,
   unreadItemCount,
   visitedReceiptIds,
@@ -64,6 +66,53 @@ describe("notification visits", () => {
   it("counts an item's receipts within its group", () => {
     expect(unreadItemCount(receipts, "group", "groceries")).toBe(2);
     expect(unreadItemCount(receipts, "group", "missing")).toBe(0);
-    expect(unreadItemCount(receipts, "other", "groceries")).toBe(1);
+    expect(unreadItemCount(receipts, "other", "groceries")).toBe(0);
   });
+});
+
+it("keeps exact task updates unread when opening their list, and templates out of its badge", () => {
+  const section = {
+    projectId: "group",
+    section: "lists",
+    count: 4,
+    ids: ["new-list", "new-task", "old-task", "new-template"],
+    targets: [
+      {
+        id: "list",
+        kind: "lists",
+        ids: ["new-list", "new-task", "old-task"],
+        gone: false,
+      },
+      { id: "template", kind: "templates", ids: ["new-template"], gone: false },
+    ],
+    details: [
+      {
+        id: "new-task",
+        itemId: "task",
+        parentId: "list",
+        reason: "assigned",
+        gone: false,
+      },
+      {
+        id: "old-task",
+        itemId: "deleted-task",
+        parentId: "list",
+        reason: "due",
+        gone: true,
+      },
+    ],
+  } satisfies UnreadReceipts & { count: number };
+  expect(
+    visitedReceiptIds([section], {
+      projectId: "group",
+      scope: "item",
+      id: "list",
+    }),
+  ).toEqual(["new-list", "old-task"]);
+  expect(navigationUnreadCount(section)).toBe(2);
+  expect(unreadItemCount([section], "group", "list", true)).toBe(1);
+  expect(unreadItemCount([section], "group", "template")).toBe(1);
+  expect(
+    notificationDetails([section], "group", "lists").map((entry) => entry.id),
+  ).toEqual(["new-task"]);
 });

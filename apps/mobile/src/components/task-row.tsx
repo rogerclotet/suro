@@ -6,6 +6,8 @@ import { Pressable, View } from "react-native";
 import { Avatar } from "@/components/avatar";
 import { priorityColor } from "@/components/task-fields";
 import { useTranslations } from "@/i18n";
+import { useTaskNotification } from "@/lib/notifications";
+import { useProjectId } from "@/lib/project-id";
 import { useTheme } from "@/theme";
 import { Txt } from "@/ui";
 
@@ -31,10 +33,14 @@ export function TaskRow({
 }) {
   const t = useTheme();
   const tl = useTranslations("mobile.lists");
+  const notification = useTaskNotification(useProjectId(), task._id);
   const priority = task.priority ?? "normal";
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => {
+        notification.markSeen();
+        onPress();
+      }}
       accessibilityRole="button"
       style={({ pressed }) => ({
         flexDirection: "row",
@@ -47,6 +53,11 @@ export function TaskRow({
     >
       <View style={{ flex: 1, gap: 2 }}>
         <Txt size={16}>{task.name}</Txt>
+        {notification.labels.map((label) => (
+          <Txt key={label} size={12} weight="700" style={{ color: t.primary }}>
+            {label}
+          </Txt>
+        ))}
         <View
           style={{
             flexDirection: "row",

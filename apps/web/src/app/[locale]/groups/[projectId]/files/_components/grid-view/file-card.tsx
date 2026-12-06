@@ -4,7 +4,12 @@ import { CalendarFold } from "lucide-react";
 import Image from "next/image";
 import NextLink from "next/link";
 import type { File } from "@/app/_data/file";
+import { NewItemLabel } from "@/components/unread-badge";
 import { Link } from "@/i18n/navigation";
+import {
+  useMarkNotificationsSeen,
+  useNotificationDetails,
+} from "@/lib/queries/use-notifications";
 import { useSession } from "@/lib/session";
 import { readableSize } from "../../readable-size";
 import DeleteFileButton from "../delete-file/delete-file-button";
@@ -13,12 +18,23 @@ import { FileTypeTile, PdfBadge } from "../file-type-tile";
 
 export default function FileCard({ file }: { file: File }) {
   const session = useSession();
+  const uploads = useNotificationDetails(file.projectId, "files").filter(
+    (entry) => entry.itemId === file.id,
+  );
+  const markSeen = useMarkNotificationsSeen(file.projectId);
+  const onOpen = () => {
+    if (file.url) void markSeen(uploads.map((entry) => entry.id));
+  };
   const isOwner = file.uploadedBy.id === session?.data?.user.id;
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-2">
       <NextLink
         href={file.url}
+        onClick={onOpen}
+        onAuxClick={(event) => {
+          if (event.button === 1) onOpen();
+        }}
         target="_blank"
         rel="noopener noreferrer"
         className="block aspect-square w-full overflow-hidden rounded-lg bg-card"
@@ -30,12 +46,17 @@ export default function FileCard({ file }: { file: File }) {
         <div className="flex min-w-0 flex-row items-center justify-between gap-2">
           <NextLink
             href={file.url}
+            onClick={onOpen}
+            onAuxClick={(event) => {
+              if (event.button === 1) onOpen();
+            }}
             target="_blank"
             rel="noopener noreferrer"
             className="text-md min-w-0 flex-1 truncate font-medium"
           >
             {file.name}
           </NextLink>
+          <NewItemLabel count={uploads.length} />
           {isOwner && (
             <span className="flex shrink-0 items-center gap-2">
               <EditFileButton file={file} />

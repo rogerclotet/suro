@@ -33,12 +33,14 @@ export async function notifyUsers(
       .unique();
     if (!membership) continue;
     userIds.push(userId);
-    await ctx.db.insert("notifications", {
-      userId,
-      projectId,
-      section: sectionForTarget(target),
-      target,
-    });
+    if (target.kind !== "members") {
+      await ctx.db.insert("notifications", {
+        userId,
+        projectId,
+        section: sectionForTarget(target),
+        target,
+      });
+    }
   }
   await recordProjectActivity(ctx, projectId);
   if (userIds.length) {

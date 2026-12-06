@@ -3,9 +3,14 @@ import type { Id } from "backend/convex/_generated/dataModel";
 import { useMutation } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
 import { calendarQueryBounds, eventLocalStart } from "domain/events";
-import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import {
+  Stack,
+  useFocusEffect,
+  useLocalSearchParams,
+  useRouter,
+} from "expo-router";
 import { CalendarSync } from "lucide-react-native";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import type { EventFormValues } from "@/components/event-form";
 import { EventForm } from "@/components/event-form";
@@ -18,13 +23,14 @@ import { useFormatEventTime, useLongDate } from "@/lib/datetime";
 import { isEventOnDay, startOfDay } from "@/lib/event-dates";
 import { unreadItems } from "@/lib/notification-routing";
 import {
+  useMarkNotificationsSeen,
   useUnreadItemCount,
   useUnreadNotifications,
 } from "@/lib/notifications";
 import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { useTheme } from "@/theme";
-import { Fab, Loading, Screen, Txt, useFabScroll } from "@/ui";
+import { Button, Fab, Loading, Screen, Sheet, Txt, useFabScroll } from "@/ui";
 
 type CalendarEvent = FunctionReturnType<typeof api.events.listByRange>[number];
 
@@ -148,9 +154,6 @@ export default function CalendarScreen() {
         onScroll={fab.onScroll}
         scrollEventThrottle={16}
       >
-        <NewEvents
-          onOpen={(eventId) => router.push(`/${pid}/calendar/${eventId}`)}
-        />
         <MonthGrid
           month={month}
           onChangeMonth={setMonth}
@@ -159,10 +162,24 @@ export default function CalendarScreen() {
           dotsForDay={dotsForDay}
           swipeToChangeMonth
         />
-
-        <Txt size={17} weight="700" style={{ marginTop: 20, marginBottom: 8 }}>
-          {longDate(selectedDay)}
-        </Txt>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            gap: 8,
+            marginTop: 16,
+            marginBottom: 8,
+          }}
+        >
+          <Txt size={17} weight="700" style={{ flexShrink: 1 }}>
+            {longDate(selectedDay)}
+          </Txt>
+          <NewEvents
+            onOpen={(eventId) => router.push(`/${pid}/calendar/${eventId}`)}
+          />
+        </View>
 
         {events === undefined ? (
           <Loading />
@@ -207,59 +224,127 @@ export default function CalendarScreen() {
   );
 }
 
-type NewEvent = { id: string; name: string; startAt: number; allDay: boolean };
-
-/**
- * Events other members added since the user last opened them. They can fall in
- * any month, so the grid's dots alone wouldn't lead the user to them.
- */
 function NewEvents({ onOpen }: { onOpen: (eventId: string) => void }) {
   const pid = useProjectId();
-  const unread = useUnreadNotifications();
   const t = useTheme();
   const locale = useLocale();
+  const tn = useTranslations("notifications");
   const tCal = useTranslations("mobile.calendar");
-  const events = unreadItems(unread, pid, "calendar")
-    .flatMap((item): NewEvent[] =>
-      item.event && !item.gone ? [{ id: item.id, ...item.event }] : [],
-    )
-    .sort((a, b) => a.startAt - b.startAt);
-  if (events.length === 0) return null;
+  const unread = useUnreadNotifications();
+  const markSeen = useMarkNotificationsSeen(pid);
+  const events = unreadItems(unread, pid, "calendar").flatMap(
+    ({ id, ids, event, gone }) =>
+      event && !gone ? [{ id, ids, ...event }] : [],
+  );
+  const [batch, setBatch] = useState<typeof events | null>(null);
+  const [visible, setVisible] = useState(false);
+  const offset = useRef(0);
+  const [restoreOffset, setRestoreOffset] = useState(0);
+  const opening = useRef<string | null>(null);
+  const returning = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (returning.current) {
+        returning.current = false;
+        setVisible(true);
+      }
+    }, []),
+  );
+  const pending = new Set(events.flatMap((event) => event.ids));
+  const batchIds = (batch ?? []).flatMap((event) =>
+    event.ids.filter((id) => pending.has(id)),
+  );
 
   return (
-    <View style={{ gap: 4, marginBottom: 16, paddingHorizontal: 2 }}>
-      <Txt muted size={12} style={{ letterSpacing: 1 }}>
-        {tCal("newEvents").toUpperCase()}
-      </Txt>
-      {events.map((event) => (
+    <>
+      {events.length > 0 && (
         <Pressable
-          key={event.id}
-          onPress={() => onOpen(event.id)}
           accessibilityRole="button"
-          style={({ pressed }) => ({
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 10,
-            paddingVertical: 10,
-            borderBottomWidth: 1,
-            borderBottomColor: t.border,
-            opacity: pressed ? 0.7 : 1,
-          })}
+          style={{ paddingVertical: 8 }}
+          onPress={() => {
+            setRestoreOffset(0);
+            setBatch(events);
+            setVisible(true);
+          }}
         >
-          <UnreadDot count={1} />
-          <Txt weight="700" numberOfLines={1} style={{ flex: 1 }}>
-            {event.name}
-          </Txt>
-          <Txt muted size={13}>
-            {eventLocalStart(event).toLocaleDateString(locale, {
-              weekday: "short",
-              day: "numeric",
-              month: "short",
-            })}
+          <Txt weight="700" style={{ color: t.primary }}>
+            {tn("newEventsCount", { count: events.length })}
           </Txt>
         </Pressable>
-      ))}
-    </View>
+      )}
+      <Sheet
+        visible={visible}
+        onClose={() => {
+          setVisible(false);
+          setBatch(null);
+          opening.current = null;
+        }}
+        onClosed={() => {
+          if (!opening.current) return;
+          const eventId = opening.current;
+          opening.current = null;
+          returning.current = true;
+          onOpen(eventId);
+        }}
+      >
+        <Txt size={18} weight="700">
+          {tCal("newEvents")}
+        </Txt>
+        <ScrollView
+          style={{ flexShrink: 1, maxHeight: 420 }}
+          contentOffset={{ x: 0, y: restoreOffset }}
+          scrollEventThrottle={16}
+          onScroll={(event) => {
+            offset.current = event.nativeEvent.contentOffset.y;
+          }}
+        >
+          {batch?.map((event) => {
+            const isNew = event.ids.some((id) => pending.has(id));
+            return (
+              <Pressable
+                key={event.id}
+                onPress={() => {
+                  opening.current = event.id;
+                  setRestoreOffset(offset.current);
+                  setVisible(false);
+                }}
+                accessibilityRole="button"
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 8,
+                  paddingVertical: 12,
+                  borderBottomWidth: 1,
+                  borderBottomColor: t.border,
+                }}
+              >
+                <UnreadDot count={isNew ? 1 : 0} />
+                <View style={{ flex: 1 }}>
+                  <Txt weight="700">{event.name}</Txt>
+                  <Txt muted size={13}>
+                    {new Intl.DateTimeFormat(locale, {
+                      dateStyle: "medium",
+                      ...(event.allDay ? {} : { timeStyle: "short" }),
+                    }).format(eventLocalStart(event))}
+                  </Txt>
+                </View>
+                {!isNew && (
+                  <Txt muted size={12}>
+                    {tn("reviewed")}
+                  </Txt>
+                )}
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+        {batchIds.length > 0 && (
+          <Button
+            title={tn("markAllSeen")}
+            onPress={() => void markSeen(batchIds)}
+          />
+        )}
+      </Sheet>
+    </>
   );
 }
 

@@ -9,7 +9,12 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/touch-tooltip";
+import { NewItemLabel } from "@/components/unread-badge";
 import { Link } from "@/i18n/navigation";
+import {
+  useMarkNotificationsSeen,
+  useNotificationDetails,
+} from "@/lib/queries/use-notifications";
 import { useSession } from "@/lib/session";
 import { readableSize } from "../../readable-size";
 import DeleteFileButton from "../delete-file/delete-file-button";
@@ -18,10 +23,25 @@ import { FileTypeTile } from "../file-type-tile";
 
 export default function FileListItem({ file }: { file: File }) {
   const session = useSession();
+  const uploads = useNotificationDetails(file.projectId, "files").filter(
+    (entry) => entry.itemId === file.id,
+  );
+  const markSeen = useMarkNotificationsSeen(file.projectId);
+  const onOpen = () => {
+    if (file.url) void markSeen(uploads.map((entry) => entry.id));
+  };
 
   return (
     <li className="flex h-16 items-center gap-4 border-background not-last:border-b-2 hover:bg-accent">
-      <NextLink href={file.url} target="_blank" rel="noopener noreferrer">
+      <NextLink
+        href={file.url}
+        onClick={onOpen}
+        onAuxClick={(event) => {
+          if (event.button === 1) onOpen();
+        }}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <div className="flex w-16 shrink-0 items-center justify-center overflow-hidden">
           {file.type.includes("image") ? (
             <Image src={file.url} alt={file.name} width={42} height={42} />
@@ -45,6 +65,10 @@ export default function FileListItem({ file }: { file: File }) {
         <div className="flex min-w-0 flex-row items-center gap-2">
           <NextLink
             href={file.url}
+            onClick={onOpen}
+            onAuxClick={(event) => {
+              if (event.button === 1) onOpen();
+            }}
             target="_blank"
             rel="noopener noreferrer"
             className="min-w-0 truncate"
@@ -52,6 +76,7 @@ export default function FileListItem({ file }: { file: File }) {
             <span className="truncate">{file.name}</span>
           </NextLink>
 
+          <NewItemLabel count={uploads.length} />
           {file.uploadedBy.id === session?.data?.user.id && (
             <>
               <EditFileButton file={file} />

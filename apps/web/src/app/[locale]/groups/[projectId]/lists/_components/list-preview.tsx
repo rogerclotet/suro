@@ -2,13 +2,16 @@
 
 import { eventLocalStart } from "domain/events";
 import { CalendarFold } from "lucide-react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { List, ListPreviewData } from "@/app/_data/list";
 import { Skeleton } from "@/components/ui/skeleton";
-import { UnreadDot } from "@/components/unread-badge";
+import { NewItemLabel } from "@/components/unread-badge";
 import { Link } from "@/i18n/navigation";
 import { eventTimes } from "@/lib/event-day";
-import { useUnreadItemCount } from "@/lib/queries/use-notifications";
+import {
+  useNotificationDetails,
+  useUnreadItemCount,
+} from "@/lib/queries/use-notifications";
 import { cn } from "@/lib/utils";
 import ProgressRing from "./progress-ring";
 
@@ -31,7 +34,11 @@ export default function ListPreview({ list }: { list: List }) {
 
 export function ListPreviewRow({ list }: { list: ListPreviewData }) {
   const locale = useLocale();
-  const changes = useUnreadItemCount(list.projectId, list.id);
+  const tn = useTranslations("notifications");
+  const changes = useUnreadItemCount(list.projectId, list.id, true);
+  const taskUpdates = useNotificationDetails(list.projectId, "lists").filter(
+    (entry) => entry.parentId === list.id,
+  ).length;
   const { total, done } = list;
   const pending = total - done;
   const completed = total > 0 && pending === 0;
@@ -56,9 +63,14 @@ export function ListPreviewRow({ list }: { list: ListPreviewData }) {
           >
             {list.name}
           </span>
-          <UnreadDot count={changes} />
+          <NewItemLabel count={changes} />
         </div>
 
+        {taskUpdates > 0 && (
+          <span className="text-xs font-semibold text-primary">
+            {tn("taskUpdates", { count: taskUpdates })}
+          </span>
+        )}
         {list.description && (
           <div className="mt-0.5 truncate text-[13px] text-muted-foreground">
             {list.description}

@@ -151,7 +151,11 @@ export const remind = internalMutation({
       userIds: [item.assigneeId],
       bodyKey: "task_due",
       bodyParams: { name: item.name },
-      target: { kind: "lists", listId: list._id },
+      target: {
+        kind: "lists",
+        listId: list._id,
+        task: { itemId, reason: "due", dueAt },
+      },
     });
     await ctx.db.patch(itemId, { reminderSentForDueAt: dueAt });
   },

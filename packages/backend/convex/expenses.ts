@@ -17,7 +17,7 @@ import {
   generateProposals,
   totalSpent,
 } from "./model/expenses";
-import { notifyProject } from "./model/notify";
+import { notifyProject, notifyUsers } from "./model/notify";
 import { requirePotAccess, requireProjectMember } from "./model/permissions";
 import { recordProjectActivity } from "./model/projectActivity";
 
@@ -533,18 +533,19 @@ export const createSpending = mutation({
       await ctx.db.patch(pot._id, { settledAt: undefined });
     }
     const cleanDescription = description?.trim();
-    await notifyProject(ctx, {
+    const balanceChanges = calculateBalances(memberIds, [{ amount, from, to }]);
+    await notifyUsers(ctx, {
       projectId: pot.projectId,
-      actorId: userId,
+      userIds: memberIds.filter(
+        (id) => id !== userId && balanceChanges.get(id) !== 0,
+      ),
       bodyKey: cleanDescription
         ? "spending_created_with_description"
         : "spending_created",
       bodyParams: cleanDescription
         ? { amount: (amount / 100).toFixed(2), description: cleanDescription }
         : { amount: (amount / 100).toFixed(2) },
-      // A spending has no screen of its own; open the pot it belongs to, where
-      // the expense list lives.
-      target: { kind: "expenses", potId },
+      target: { kind: "expenses", potId, spendingId },
     });
     await track(ctx, userId, "spending_created", {
       projectId: pot.projectId,

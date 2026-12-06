@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { List } from "@/app/_data/list";
 import { Alert, AlertTitle } from "@/components/ui/alert";
+import { Link } from "@/i18n/navigation";
+import { useNotificationDetails } from "@/lib/queries/use-notifications";
 import { useProjectLists } from "@/lib/queries/use-project-lists";
 import CreateListButton from "./create-list/create-list-button";
 import ListPreview, { ListPreviewSkeleton } from "./list-preview";
@@ -16,6 +18,8 @@ const COMPLETED_PAGE_SIZE = 5;
 export default function Lists({ projectId }: { projectId: string }) {
   const t = useTranslations("lists");
   const lists = useProjectLists(projectId);
+  const tn = useTranslations("notifications");
+  const taskUpdates = useNotificationDetails(projectId, "lists").length;
   const [completedLimit, setCompletedLimit] = useState(COMPLETED_PAGE_SIZE);
 
   if (lists === undefined) {
@@ -75,6 +79,20 @@ export default function Lists({ projectId }: { projectId: string }) {
   return (
     <>
       <div className="mx-auto w-full max-w-lg">
+        <Link
+          href={{
+            pathname: "/groups/[projectId]/lists/tasks",
+            params: { projectId },
+          }}
+          className="flex items-center justify-between gap-2 rounded-lg px-4 py-3 hover:bg-accent"
+        >
+          {t("myTasks")}
+          {taskUpdates > 0 && (
+            <span className="text-sm font-semibold text-primary">
+              {tn("taskUpdates", { count: taskUpdates })}
+            </span>
+          )}
+        </Link>
         {sections.map((section) => (
           <section key={section.key}>
             <h2 className="px-4 pt-4 pb-1 text-xs tracking-wider text-muted-foreground uppercase">

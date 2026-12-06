@@ -1,5 +1,6 @@
 "use client";
 
+import type { Id } from "backend/convex/_generated/dataModel";
 import {
   drawProblem,
   exchangeHasPassed,
@@ -15,6 +16,8 @@ import {
   TriangleAlertIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import { useDocumentVisible } from "@/app/_components/notifications/notification-reader";
 import type { Project } from "@/app/_data/project";
 import type { SecretSanta } from "@/app/_data/secret-santa";
 import { useProjects } from "@/app/_state/project-state";
@@ -29,6 +32,10 @@ import {
 import LoadingPage from "@/components/ui/loading-page";
 import { Separator } from "@/components/ui/separator";
 import { Link } from "@/i18n/navigation";
+import {
+  useMarkNotificationsSeen,
+  useNotificationDetails,
+} from "@/lib/queries/use-notifications";
 import {
   useCurrentSecretSanta,
   useMyGiftIdeas,
@@ -63,9 +70,48 @@ export default function SecretSantaView({ projectId }: { projectId: string }) {
     <div className="mb-8 max-w-3xl space-y-6">
       <SecretSantaInfo secretSanta={secretSanta} members={project.users} />
       <Separator />
+      {secretSanta.isParticipant && (
+        <ExchangeNotification key={secretSanta.id} secretSanta={secretSanta} />
+      )}
       <ParticipationStatus secretSanta={secretSanta} project={project} />
     </div>
   );
+}
+
+function ExchangeNotification({ secretSanta }: { secretSanta: SecretSanta }) {
+  const t = useTranslations("notifications");
+  const projectId = secretSanta.projectId;
+  const visible = useDocumentVisible();
+  const markSeen = useMarkNotificationsSeen(projectId);
+  const receipts = useNotificationDetails(projectId, "secretSanta").filter(
+    (entry) =>
+      entry.itemId === secretSanta.id &&
+      (entry.reason === "invited" ||
+        (entry.reason === "drawn" && secretSanta.assignment)),
+  );
+  const requested = useRef(new Set<Id<"notifications">>());
+  const [shown, setShown] = useState<"invited" | "drawn">();
+  const status =
+    shown === "drawn" || receipts.some((entry) => entry.reason === "drawn")
+      ? "drawn"
+      : (shown ?? (receipts.length > 0 ? "invited" : undefined));
+
+  useEffect(() => {
+    if (!visible || !status) return;
+    const ids = receipts
+      .map((entry) => entry.id)
+      .filter((id) => !requested.current.has(id));
+    if (ids.length === 0) return;
+    for (const id of ids) requested.current.add(id);
+    setShown(status);
+    void markSeen(ids);
+  }, [markSeen, receipts, status, visible]);
+
+  return status ? (
+    <p className="text-sm font-semibold text-primary">
+      {status === "drawn" ? t("santaDrawn") : t("santaInvited")}
+    </p>
+  ) : null;
 }
 
 /** What a Secret Santa is and how one runs, before the group has one. */

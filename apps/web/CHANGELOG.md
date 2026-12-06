@@ -6,6 +6,20 @@ important changes and fixes, not an exhaustive history.
 Each version lists its changes per language (`ca`, `es`, `en`). Every change is tagged
 with a type: `feature`, `fix`, or `improvement`.
 
+## [1.38.0] — 2026-12-06
+
+### ca
+
+- [improvement] Revisa tots els esdeveniments nous des del calendari. Les notificacions dels grups ara indiquen quin fitxer, despesa o tasca és nou, i els avisos de l'amic invisible t'expliquen què ha canviat.
+
+### es
+
+- [improvement] Revisa todos los eventos nuevos desde el calendario. Las notificaciones de grupo ahora señalan el archivo, gasto o tarea que requiere tu atención, y los avisos del amigo invisible te explican qué ha cambiado.
+
+### en
+
+- [improvement] Catch up on all new events from the calendar toolbar. Group notifications now point to the exact file, expense, or task, and Secret Santa alerts tell you what changed.
+
 ## [1.37.1] — 2026-12-05
 
 ### ca

@@ -112,7 +112,11 @@ export default function PotDetailView({
       />
 
       <h2 className="text-lg font-semibold">{t("lastTransactions")}</h2>
-      <SpendingsList spendings={pot.spendings} />
+      <SpendingsList
+        projectId={pot.projectId}
+        potId={pot.id}
+        spendings={pot.spendings}
+      />
     </div>
   );
 }

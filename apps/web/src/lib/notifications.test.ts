@@ -5,7 +5,6 @@ import {
   type UnreadSection,
   unreadCount,
   unreadElsewhere,
-  unreadInSection,
 } from "./notifications";
 
 const GROUP = "/groups/[projectId]";
@@ -30,13 +29,19 @@ describe("notification visits", () => {
     }
   });
 
-  it("treats indexes as indexes and whole-section pages as pages", () => {
+  it("keeps live uploads and exchange updates unread until shown", () => {
     expect(notificationVisit(`${GROUP}/lists`, { projectId: "group" })).toEqual(
       { projectId: "group", scope: "index", section: "lists" },
     );
     expect(
+      notificationVisit(`${GROUP}/secret-santa`, { projectId: "group" }),
+    ).toEqual({ projectId: "group", scope: "index", section: "secretSanta" });
+    expect(
+      notificationVisit(`${GROUP}/files`, { projectId: "group" })?.scope,
+    ).toBe("index");
+    expect(
       notificationVisit(`${GROUP}/secret-santa/ideas`, { projectId: "group" }),
-    ).toEqual({ projectId: "group", scope: "page", section: "secretSanta" });
+    ).toBeNull();
     expect(
       notificationVisit(`${GROUP}/settings`, { projectId: "group" }),
     ).toEqual({ projectId: "group", scope: "page", section: "members" });
@@ -80,13 +85,11 @@ describe("unread counts", () => {
   it("aggregates Home from the sections its chips link to", () => {
     expect(unreadCount(rows, "group", "home")).toBe(2);
     expect(unreadCount(rows, "group", "lists")).toBe(5);
-    expect(unreadCount(rows, "group")).toBe(8);
+    expect(unreadCount(rows, "group")).toBe(7);
   });
 
-  it("counts other groups and members for the group switcher", () => {
+  it("counts group activity without membership alerts", () => {
     expect(unreadElsewhere(rows, "group")).toBe(3);
-    expect(unreadElsewhere(rows, undefined)).toBe(11);
-    expect(unreadInSection(rows, "members")).toBe(1);
-    expect(unreadInSection(rows, "lists")).toBe(8);
+    expect(unreadElsewhere(rows, undefined)).toBe(10);
   });
 });

@@ -11,9 +11,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { UnreadDot } from "@/components/unread-badge";
+import { NewItemLabel } from "@/components/unread-badge";
 import { Link } from "@/i18n/navigation";
-import { useUnreadItemCount } from "@/lib/queries/use-notifications";
+import {
+  useNotificationDetails,
+  useUnreadItemCount,
+} from "@/lib/queries/use-notifications";
 import { cn } from "@/lib/utils";
 import MonetaryAmount from "./monetary-amount";
 
@@ -25,7 +28,11 @@ export default function PotPreview({
   projectId: string;
 }) {
   const t = useTranslations("expenses");
-  const changes = useUnreadItemCount(projectId, pot.id);
+  const tn = useTranslations("notifications");
+  const changes = useUnreadItemCount(projectId, pot.id, true);
+  const spendings = useNotificationDetails(projectId, "expenses").filter(
+    (entry) => entry.parentId === pot.id,
+  ).length;
   const isSettled = pot.settledAt !== null;
   const average =
     pot.users.length > 0 ? Math.round(pot.totalSpent / pot.users.length) : 0;
@@ -45,8 +52,13 @@ export default function PotPreview({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <span className="min-w-0 truncate">{pot.name}</span>
-            <UnreadDot count={changes} />
+            <NewItemLabel count={changes} />
           </CardTitle>
+          {spendings > 0 && (
+            <p className="text-sm font-semibold text-primary">
+              {tn("newExpenses", { count: spendings })}
+            </p>
+          )}
 
           <CardAction>
             {isSettled ? (

@@ -766,6 +766,17 @@
     "backHome": "Back to home"
   },
   "notifications": {
+    "taskUpdates": "{count, plural, one {# task update} other {# task updates}}",
+    "newItem": "New",
+    "newEventsCount": "New events ({count})",
+    "newExpenses": "{count, plural, one {# new expense} other {# new expenses}}",
+    "markAllSeen": "Mark all as seen",
+    "reviewed": "Seen",
+    "seenFailed": "Could not mark notifications as seen. Try again.",
+    "taskAssigned": "Assigned to you",
+    "taskDue": "Due",
+    "santaInvited": "You were added to this exchange",
+    "santaDrawn": "Your match is ready",
     "list_items_completed": "{actorName} marked {count, plural, =1 {1 item} other {# items}} as completed in the list {listName}",
     "list_items_added": "{actorName} added {count, plural, =1 {1 item} other {# items}} to the list {listName}",
     "event_created": "New event: {name} ({timeRange})",

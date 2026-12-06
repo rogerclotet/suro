@@ -1,6 +1,9 @@
 import type { api } from "backend/convex/_generated/api";
 import type { FunctionReturnType } from "convex/server";
-import type { NotificationVisit } from "domain/notifications";
+import {
+  type NotificationVisit,
+  navigationUnreadCount,
+} from "domain/notifications";
 
 export type UnreadSection = FunctionReturnType<
   typeof api.notifications.unread
@@ -34,13 +37,12 @@ const INDEX_ROUTES: Record<string, NotificationSection> = {
   [`${GROUP}/calendar`]: "calendar",
   [`${GROUP}/expenses`]: "expenses",
   [`${GROUP}/notes`]: "notes",
-};
-
-// Pages that show their whole section at once.
-const PAGE_ROUTES: Record<string, NotificationSection> = {
   [`${GROUP}/files`]: "files",
   [`${GROUP}/secret-santa`]: "secretSanta",
-  [`${GROUP}/secret-santa/ideas`]: "secretSanta",
+};
+
+// Settings can clear membership receipts left by earlier releases.
+const PAGE_ROUTES: Record<string, NotificationSection> = {
   [`${GROUP}/settings`]: "members",
 };
 
@@ -119,7 +121,7 @@ export function unreadCount(
       section === undefined ||
       section === receipt.section ||
       (section === "home" && HOME_CHIP_SECTIONS.includes(receipt.section));
-    return count + (matches ? receipt.count : 0);
+    return count + (matches ? navigationUnreadCount(receipt) : 0);
   }, 0);
 }
 
@@ -130,19 +132,9 @@ export function unreadElsewhere(
 ) {
   return receipts.reduce(
     (count, receipt) =>
-      receipt.projectId === projectId ? count : count + receipt.count,
-    0,
-  );
-}
-
-/** Unread receipts of one section across every group. */
-export function unreadInSection(
-  receipts: readonly UnreadSection[],
-  section: NotificationSection,
-) {
-  return receipts.reduce(
-    (count, receipt) =>
-      receipt.section === section ? count + receipt.count : count,
+      receipt.projectId === projectId
+        ? count
+        : count + navigationUnreadCount(receipt),
     0,
   );
 }

@@ -45,3 +45,12 @@ export function UnreadDot({
     />
   );
 }
+
+export function NewItemLabel({ count }: { count: number }) {
+  const t = useTranslations("notifications");
+  return count > 0 ? (
+    <span className="shrink-0 rounded-sm bg-primary/10 px-1.5 py-0.5 text-xs font-semibold text-primary">
+      {t("newItem")}
+    </span>
+  ) : null;
+}

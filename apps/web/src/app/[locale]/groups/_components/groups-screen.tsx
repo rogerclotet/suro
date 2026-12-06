@@ -6,7 +6,7 @@ import type { Project } from "@/app/_data/project";
 import { useProjects } from "@/app/_state/project-state";
 import CreateProjectForm from "@/app/[locale]/groups/_components/create-project/create-project-form";
 import ProjectAvatar from "@/components/project-avatar";
-import { UnreadBadge, UnreadDot } from "@/components/unread-badge";
+import { UnreadBadge } from "@/components/unread-badge";
 import { CURRENT_VERSION } from "@/data/changelog.generated";
 import { Link, useRouter } from "@/i18n/navigation";
 import { unreadCount } from "@/lib/notifications";
@@ -93,10 +93,6 @@ export default function GroupsScreen() {
                 aria-label={tGroups("manageTitle")}
               >
                 <Settings2Icon className="size-5" />
-                <UnreadDot
-                  count={unreadCount(unread, p.id, "members")}
-                  className="absolute top-1.5 right-1.5"
-                />
               </Link>
             </div>
           );

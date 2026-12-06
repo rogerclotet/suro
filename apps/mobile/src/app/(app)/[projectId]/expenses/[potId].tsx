@@ -14,14 +14,20 @@ import { useEffect, useMemo, useState } from "react";
 import { Alert, Dimensions, Pressable, ScrollView, View } from "react-native";
 import { Avatar } from "@/components/avatar";
 import { headerCreateAction } from "@/components/header-badges";
+import { NewItemLabel } from "@/components/unread-badge";
 import { useLocale, useTranslations } from "@/i18n";
 import { useTimeAgo } from "@/lib/datetime";
 import { formatMoney, parseMoney } from "@/lib/money";
+import {
+  useMarkNotificationsSeen,
+  useNotificationDetails,
+} from "@/lib/notifications";
 import {
   useOfflineGetPot,
   usePersistentQuery,
   useQueuedMutation,
 } from "@/lib/offline";
+import { useProjectId } from "@/lib/project-id";
 import { useTheme } from "@/theme";
 import {
   Button,
@@ -143,7 +149,13 @@ function BalanceBar({ amount, maxAbs }: { amount: number; maxAbs: number }) {
  * One spending rendered as a sentence ("**Bob** paid **30€** for Dinner …"),
  * mirroring the web app's bulleted transaction log.
  */
-function SpendingLine({ spending }: { spending: Spending }) {
+function SpendingLine({
+  spending,
+  isNew,
+}: {
+  spending: Spending;
+  isNew: boolean;
+}) {
   const tc = useTranslations("mobile.common");
   const te = useTranslations("expenses");
   const when = useSpendingWhen();
@@ -177,6 +189,7 @@ function SpendingLine({ spending }: { spending: Spending }) {
         ) : null}{" "}
         {when(spending.createdAt ?? spending._creationTime)}
       </Txt>
+      <NewItemLabel count={isNew ? 1 : 0} />
     </View>
   );
 }
@@ -185,6 +198,13 @@ export default function PotDetail() {
   const { potId } = useLocalSearchParams<{ potId: string }>();
   const id = potId as Id<"pots">;
   const pot = useOfflineGetPot(id);
+  const projectId = useProjectId();
+  const tn = useTranslations("notifications");
+  const markSeen = useMarkNotificationsSeen(projectId);
+  const pending = useNotificationDetails(projectId, "expenses").filter(
+    (entry) => entry.parentId === potId,
+  );
+  const newItems = new Set(pending.map((entry) => entry.itemId));
   const deletePot = useQueuedMutation("expenses:deletePot");
   const router = useRouter();
   const t = useTheme();
@@ -379,6 +399,13 @@ export default function PotDetail() {
         >
           {tExp("spendings")}
         </Txt>
+        {pending.length > 0 && (
+          <Button
+            title={tn("markAllSeen")}
+            variant="ghost"
+            onPress={() => void markSeen(pending.map((entry) => entry.id))}
+          />
+        )}
         {pot.spendings.length === 0 ? (
           <Txt muted style={{ fontStyle: "italic", paddingVertical: 8 }}>
             {tExp("noSpendings")}
@@ -386,7 +413,11 @@ export default function PotDetail() {
         ) : (
           <View style={{ gap: 10 }}>
             {pot.spendings.map((spending) => (
-              <SpendingLine key={spending._id} spending={spending} />
+              <SpendingLine
+                key={spending._id}
+                spending={spending}
+                isNew={newItems.has(spending._id)}
+              />
             ))}
           </View>
         )}

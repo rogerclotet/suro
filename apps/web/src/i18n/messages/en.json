@@ -518,6 +518,7 @@
   },
   "calendar": {
     "newEvents": "New events",
+    "eventUnavailable": "This event is no longer available.",
     "createTitle": "Create event",
     "createDescription": "Create a new event",
     "createSuccess": "Event {name} created",
@@ -843,6 +844,18 @@
     "unexpectedDescription": "We couldn't load this page. Try again, or head back home."
   },
   "notifications": {
+    "taskUpdates": "{count, plural, one {# task update} other {# task updates}}",
+    "noTransactions": "No transactions",
+    "newItem": "New",
+    "newEventsCount": "New events ({count})",
+    "newExpenses": "{count, plural, one {# new expense} other {# new expenses}}",
+    "markAllSeen": "Mark all as seen",
+    "reviewed": "Seen",
+    "seenFailed": "Could not mark notifications as seen. Try again.",
+    "taskAssigned": "Assigned to you",
+    "taskDue": "Due",
+    "santaInvited": "You were added to this exchange",
+    "santaDrawn": "Your match is ready",
     "unreadCount": "{count, plural, one {# unread notification} other {# unread notifications}}",
     "list_items_completed": "{actorName} marked {count, plural, =1 {1 item} other {# items}} as completed in the list {listName}",
     "list_items_added": "{actorName} added {count, plural, =1 {1 item} other {# items}} to the list {listName}",

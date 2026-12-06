@@ -10,6 +10,7 @@ import { useProjects } from "@/app/_state/project-state";
 import { draggableRowPresence } from "@/components/motion/list-transitions";
 import { Checkbox } from "@/components/ui/checkbox";
 import UserAvatar from "@/components/user-avatar";
+import { useTaskNotification } from "@/lib/queries/use-notifications";
 import { cn } from "@/lib/utils";
 import { presetFromRecurrence, type TaskMutationArgs } from "./data";
 import { DueChip } from "./due-chip";
@@ -33,6 +34,7 @@ export default function ListItem(props: {
   ref?: Ref<HTMLLIElement>;
 }) {
   const { list, item } = props;
+  const notification = useTaskNotification(list.projectId, item.id);
   const t = useTranslations("lists");
   const { project } = useProjects();
   const { attributes, listeners, setNodeRef, transform, isDragging } =
@@ -99,6 +101,7 @@ export default function ListItem(props: {
             trigger={
               <button
                 type="button"
+                onClick={notification.markSeen}
                 // The strike-through is always present and fades in/out via
                 // text-decoration-color (covered by transition-colors), which
                 // animates per line box so wrapped names stay struck correctly.
@@ -118,6 +121,11 @@ export default function ListItem(props: {
               </button>
             }
           />
+          {notification.labels.map((label) => (
+            <p key={label} className="mt-1 text-xs font-semibold text-primary">
+              {label}
+            </p>
+          ))}
           {assignee || item.priority || item.dueAt || repeat !== "none" ? (
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
               {assignee && (

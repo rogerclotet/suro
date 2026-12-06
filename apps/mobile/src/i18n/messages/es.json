@@ -766,6 +766,17 @@
     "backHome": "Volver al inicio"
   },
   "notifications": {
+    "taskUpdates": "{count, plural, one {# novedad en tareas} other {# novedades en tareas}}",
+    "newItem": "Nuevo",
+    "newEventsCount": "Eventos nuevos ({count})",
+    "newExpenses": "{count, plural, one {# gasto nuevo} other {# gastos nuevos}}",
+    "markAllSeen": "Marcar todo como visto",
+    "reviewed": "Visto",
+    "seenFailed": "No se han podido marcar las notificaciones como vistas. Inténtalo de nuevo.",
+    "taskAssigned": "Asignada a ti",
+    "taskDue": "Tarea vencida",
+    "santaInvited": "Te han añadido al intercambio",
+    "santaDrawn": "Ya tienes tu asignación",
     "list_items_completed": "{actorName} ha marcado {count, plural, =1 {1 elemento} other {# elementos}} como completados en la lista {listName}",
     "list_items_added": "{actorName} ha añadido {count, plural, =1 {1 elemento} other {# elementos}} a la lista {listName}",
     "event_created": "Nuevo evento: {name} ({timeRange})",

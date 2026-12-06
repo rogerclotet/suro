@@ -7,10 +7,13 @@ import { useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { Avatar } from "@/components/avatar";
 import { sectionHeaderBadges } from "@/components/header-badges";
-import { UnreadDot } from "@/components/unread-badge";
+import { NewItemLabel } from "@/components/unread-badge";
 import { useTranslations } from "@/i18n";
 import { formatMoney } from "@/lib/money";
-import { useUnreadItemCount } from "@/lib/notifications";
+import {
+  useNotificationDetails,
+  useUnreadItemCount,
+} from "@/lib/notifications";
 import {
   useOfflineListPotsOverview,
   usePersistentQuery,
@@ -162,7 +165,13 @@ function PotCard({
 }) {
   const tc = useTranslations("mobile.common");
   const tExp = useTranslations("mobile.expenses");
-  const changes = useUnreadItemCount(useProjectId(), pot._id);
+  const projectId = useProjectId();
+  const tn = useTranslations("notifications");
+  const t = useTheme();
+  const changes = useUnreadItemCount(projectId, pot._id, true);
+  const spendings = useNotificationDetails(projectId, "expenses").filter(
+    (entry) => entry.parentId === pot._id,
+  ).length;
   const average =
     pot.members.length > 0
       ? Math.round(pot.totalSpent / pot.members.length)
@@ -173,8 +182,13 @@ function PotCard({
         <Txt size={17} weight="700" numberOfLines={1} style={{ flexShrink: 1 }}>
           {pot.name}
         </Txt>
-        <UnreadDot count={changes} />
+        <NewItemLabel count={changes} />
       </View>
+      {spendings > 0 && (
+        <Txt size={13} weight="700" style={{ color: t.primary }}>
+          {tn("newExpenses", { count: spendings })}
+        </Txt>
+      )}
       <View
         style={{
           flexDirection: "row",
