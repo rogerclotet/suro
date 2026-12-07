@@ -1207,6 +1207,7 @@
       "soloThisMonth": "This month",
       "soloLastMonth": "Last month",
       "soloRecentSpendings": "Recent expenses",
+      "soloSetupFailed": "Could not set up personal expenses.",
       "soloNoSpendings": "No expenses yet. Tap + to add one.",
       "soloUntitledSpending": "Expense",
       "settlementChanged": "The proposed payments have changed. Review the latest amounts before confirming.",

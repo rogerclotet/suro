@@ -23,7 +23,7 @@ export default function PotsList({ projectId }: { projectId: string }) {
   const overview = useStable(useProjectPotsOverview(projectId, settledLimit));
 
   if (project && project.users.length === 1) {
-    return <SoloExpensesView projectId={projectId} />;
+    return <SoloExpensesView key={projectId} projectId={projectId} />;
   }
 
   if (overview === undefined) {

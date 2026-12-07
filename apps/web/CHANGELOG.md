@@ -6,6 +6,20 @@ important changes and fixes, not an exhaustive history.
 Each version lists its changes per language (`ca`, `es`, `en`). Every change is tagged
 with a type: `feature`, `fix`, or `improvement`.
 
+## [1.38.1] — 2026-12-07
+
+### ca
+
+- [fix] Si falla la configuració de les despeses personals, ara ho pots tornar a provar des de la mateixa pantalla.
+
+### es
+
+- [fix] Si falla la configuración de los gastos personales, ahora puedes volver a intentarlo desde la misma pantalla.
+
+### en
+
+- [fix] If personal expense setup fails, you can now retry from the same screen.
+
 ## [1.38.0] — 2026-12-06
 
 ### ca

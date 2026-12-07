@@ -1,1 +1,1 @@
-• Catch up on all new events from the calendar toolbar. Group notifications now point to the exact file, expense, or task, and Secret Santa alerts tell you what changed.
+• If personal expense setup fails, you can now retry from the same screen.

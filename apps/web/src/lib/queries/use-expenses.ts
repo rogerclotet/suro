@@ -2,7 +2,7 @@
 
 import { api } from "backend/convex/_generated/api";
 import type { Id } from "backend/convex/_generated/dataModel";
-import { useQuery } from "convex/react";
+import { useConvexAuth, useQuery } from "convex/react";
 import {
   adaptPot,
   adaptPotDetail,
@@ -41,9 +41,11 @@ export function useProjectPotsOverview(
 
 /** Solo-group expense tracker with monthly totals. */
 export function useSoloExpenses(projectId: string) {
-  return useQuery(api.expenses.getSoloExpenses, {
-    projectId: projectId as Id<"projects">,
-  });
+  const { isAuthenticated } = useConvexAuth();
+  return useQuery(
+    api.expenses.getSoloExpenses,
+    isAuthenticated ? { projectId: projectId as Id<"projects"> } : "skip",
+  );
 }
 
 /** A single pot with members + spendings. `null` if it's gone. */

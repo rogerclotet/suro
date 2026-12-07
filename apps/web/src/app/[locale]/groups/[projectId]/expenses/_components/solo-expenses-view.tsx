@@ -2,10 +2,11 @@
 
 import { api } from "backend/convex/_generated/api";
 import type { Id } from "backend/convex/_generated/dataModel";
-import { useMutation } from "convex/react";
+import { useConvexAuth, useMutation } from "convex/react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { adaptSpending } from "@/app/_data/spending";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -13,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { captureException } from "@/lib/error-reporting";
 import {
   monthDailyAmounts,
   monthSpendingTotal,
@@ -44,13 +46,29 @@ function MonthCardHeading({
 
 export default function SoloExpensesView({ projectId }: { projectId: string }) {
   const t = useTranslations("expenses");
+  const tCommon = useTranslations("common");
   const locale = useLocale();
+  const { isAuthenticated } = useConvexAuth();
   const solo = useSoloExpenses(projectId);
   const ensureSoloPot = useMutation(api.expenses.ensureSoloPot);
+  const needsPot = solo?.potId === null;
+  const [attempt, setAttempt] = useState(0);
+  const [failedAttempt, setFailedAttempt] = useState<number>();
 
   useEffect(() => {
-    void ensureSoloPot({ projectId: projectId as Id<"projects"> });
-  }, [ensureSoloPot, projectId]);
+    if (!isAuthenticated || !needsPot) return;
+    let active = true;
+    void ensureSoloPot({ projectId: projectId as Id<"projects"> }).catch(
+      (error: unknown) => {
+        if (!active) return;
+        captureException(error, { action: "ensure_solo_pot" });
+        setFailedAttempt(attempt);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [attempt, ensureSoloPot, isAuthenticated, needsPot, projectId]);
 
   const spendings = useMemo(
     () => solo?.spendings.map(adaptSpending) ?? [],
@@ -152,7 +170,22 @@ export default function SoloExpensesView({ projectId }: { projectId: string }) {
           ) : null}
         </div>
 
-        {spendings.length === 0 ? (
+        {potId === null ? (
+          failedAttempt === attempt && (
+            <div className="space-y-3 py-8 text-center">
+              <p role="status" className="text-muted-foreground">
+                {t("soloSetupFailed")}
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setAttempt((previous) => previous + 1)}
+              >
+                {tCommon("tryAgain")}
+              </Button>
+            </div>
+          )
+        ) : spendings.length === 0 ? (
           <p className="py-8 text-center text-muted-foreground">
             {t("soloNoSpendings")}
           </p>

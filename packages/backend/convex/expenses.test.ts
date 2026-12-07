@@ -284,9 +284,9 @@ describe("expenses: solo groups", () => {
     const { alice: aliceId, solo } = await seedSolo();
     const soloAlice = t.withIdentity({ subject: `${aliceId}|session` });
 
-    const potId = await soloAlice.mutation(api.expenses.ensureSoloPot, {
-      projectId: solo,
-    });
+    const potId = present(
+      await soloAlice.mutation(api.expenses.ensureSoloPot, { projectId: solo }),
+    );
     const overview = await soloAlice.query(api.expenses.getSoloExpenses, {
       projectId: solo,
     });
@@ -305,6 +305,9 @@ describe("expenses: solo groups", () => {
     expect(after?.spendings).toHaveLength(1);
     expect(after?.spendings[0]?.amount).toBe(2500);
     expect(after?.spendings[0]?.description).toBe("Groceries");
+    expect(
+      await soloAlice.mutation(api.expenses.ensureSoloPot, { projectId: solo }),
+    ).toBe(potId);
   });
 
   it("returns null for multi-member groups", async () => {
@@ -312,6 +315,26 @@ describe("expenses: solo groups", () => {
       projectId: ids.family,
     });
     expect(result).toBeNull();
+  });
+
+  it("skips solo setup if another member joins before the request runs", async () => {
+    const { alice: aliceId, solo: projectId } = await seedSolo();
+    const soloAlice = t.withIdentity({ subject: `${aliceId}|session` });
+    const before = await soloAlice.query(api.expenses.getSoloExpenses, {
+      projectId,
+    });
+    expect(before?.potId).toBeNull();
+
+    await t.run((ctx) =>
+      ctx.db.insert("projectMembers", { projectId, userId: ids.bob }),
+    );
+
+    await expect(
+      soloAlice.mutation(api.expenses.ensureSoloPot, { projectId }),
+    ).resolves.toBeNull();
+    expect(await soloAlice.query(api.expenses.listPots, { projectId })).toEqual(
+      [],
+    );
   });
 
   it("allows a one-member pot only in solo groups", async () => {

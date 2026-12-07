@@ -1,12 +1,13 @@
 import { api } from "backend/convex/_generated/api";
 import type { Id } from "backend/convex/_generated/dataModel";
-import { useMutation } from "convex/react";
+import { useConvexAuth, useMutation } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
 import { useEffect, useMemo, useState } from "react";
 import { Dimensions, ScrollView, View } from "react-native";
 import SoloMonthChart from "@/components/solo-month-chart";
 import { useLocale, useTranslations } from "@/i18n";
 import { useTimeAgo } from "@/lib/datetime";
+import { captureException } from "@/lib/error-reporting";
 import {
   monthDailyAmounts,
   monthSpendingTotal,
@@ -159,16 +160,30 @@ export default function SoloExpensesView({
   projectId: Id<"projects">;
 }) {
   const solo = useOfflineSoloExpenses(projectId);
+  const { isAuthenticated } = useConvexAuth();
   const ensureSoloPot = useMutation(api.expenses.ensureSoloPot);
   const locale = useLocale();
   const tExp = useTranslations("mobile.expenses");
+  const tCommon = useTranslations("common");
   const t = useTheme();
   const fab = useFabScroll();
   const [adding, setAdding] = useState(false);
+  const needsPot = solo?.potId === null;
+  const [attempt, setAttempt] = useState(0);
+  const [failedAttempt, setFailedAttempt] = useState<number>();
 
   useEffect(() => {
-    void ensureSoloPot({ projectId });
-  }, [ensureSoloPot, projectId]);
+    if (!isAuthenticated || !needsPot) return;
+    let active = true;
+    void ensureSoloPot({ projectId }).catch((error: unknown) => {
+      if (!active) return;
+      captureException(error, { action: "ensure_solo_pot" });
+      setFailedAttempt(attempt);
+    });
+    return () => {
+      active = false;
+    };
+  }, [attempt, ensureSoloPot, isAuthenticated, needsPot, projectId]);
 
   const spendings = useMemo(
     () =>
@@ -290,7 +305,22 @@ export default function SoloExpensesView({
           {tExp("soloRecentSpendings")}
         </Txt>
 
-        {spendings.length === 0 ? (
+        {potId === null ? (
+          failedAttempt === attempt && (
+            <View
+              style={{ alignItems: "center", gap: 12, paddingVertical: 24 }}
+            >
+              <Txt muted style={{ textAlign: "center" }}>
+                {tExp("soloSetupFailed")}
+              </Txt>
+              <Button
+                variant="ghost"
+                title={tCommon("tryAgain")}
+                onPress={() => setAttempt((previous) => previous + 1)}
+              />
+            </View>
+          )
+        ) : spendings.length === 0 ? (
           <Txt muted style={{ textAlign: "center", paddingVertical: 24 }}>
             {tExp("soloNoSpendings")}
           </Txt>

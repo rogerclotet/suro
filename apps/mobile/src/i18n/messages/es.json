@@ -1207,6 +1207,7 @@
       "soloThisMonth": "Este mes",
       "soloLastMonth": "Mes pasado",
       "soloRecentSpendings": "Gastos recientes",
+      "soloSetupFailed": "No se han podido configurar los gastos personales.",
       "soloNoSpendings": "Aún no hay gastos. Toca + para añadir uno.",
       "soloUntitledSpending": "Gasto",
       "settlementChanged": "Las propuestas de pago han cambiado. Revisa los importes actuales antes de confirmar.",
