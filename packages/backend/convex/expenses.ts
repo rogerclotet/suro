@@ -327,23 +327,14 @@ export const getSoloExpenses = query({
   },
 });
 
-/** Create the implicit solo expense pot when a single-user group opens Expenses. */
+/** Create the implicit expense pot if the group still has a single member. */
 export const ensureSoloPot = mutation({
   args: { projectId: v.id("projects") },
   handler: async (ctx, { projectId }) => {
     const userId = await requireProjectMember(ctx, projectId);
     const memberIds = await projectMemberIds(ctx, projectId);
     if (memberIds.length !== 1) {
-      throw new Error(
-        "Solo expenses are only available for single-user groups",
-      );
-    }
-
-    const soloUserId = memberIds[0];
-    if (soloUserId === undefined) {
-      throw new Error(
-        "Solo expenses are only available for single-user groups",
-      );
+      return null;
     }
 
     const existing = await findSoloPot(ctx, projectId);
@@ -356,7 +347,7 @@ export const ensureSoloPot = mutation({
       projectId,
       createdBy: userId,
     });
-    await ctx.db.insert("potMembers", { potId, userId: soloUserId });
+    await ctx.db.insert("potMembers", { potId, userId });
     await track(ctx, userId, "pot_created", {
       projectId,
       memberCount: 1,

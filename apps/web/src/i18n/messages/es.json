@@ -722,6 +722,7 @@
     "soloThisMonth": "Este mes",
     "soloLastMonth": "Mes pasado",
     "soloRecentSpendings": "Gastos recientes",
+    "soloSetupFailed": "No se han podido configurar los gastos personales.",
     "soloNoSpendings": "Aún no hay gastos. Añade uno para empezar a registrar.",
     "soloUntitledSpending": "Gasto",
     "soloCreateSpendingDescription": "Registra un gasto personal"

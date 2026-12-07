@@ -77,7 +77,7 @@ export default function ExpensesOverview() {
       {members === undefined ? (
         <Loading />
       ) : soloGroup ? (
-        <SoloExpensesView projectId={pid} />
+        <SoloExpensesView key={pid} projectId={pid} />
       ) : overview === undefined ? (
         <Loading />
       ) : isEmpty ? (

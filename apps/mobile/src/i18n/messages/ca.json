@@ -1207,6 +1207,7 @@
       "soloThisMonth": "Aquest mes",
       "soloLastMonth": "Mes passat",
       "soloRecentSpendings": "Despeses recents",
+      "soloSetupFailed": "No s’han pogut configurar les despeses personals.",
       "soloNoSpendings": "Encara no hi ha despeses. Toca + per afegir-ne una.",
       "soloUntitledSpending": "Despesa",
       "settlementChanged": "Les propostes de pagament han canviat. Revisa els imports actuals abans de confirmar.",

@@ -1,1 +1,1 @@
-• Revisa tots els esdeveniments nous des del calendari. Les notificacions dels grups ara indiquen quin fitxer, despesa o tasca és nou, i els avisos de l'amic invisible t'expliquen què ha canviat.
+• Si falla la configuració de les despeses personals, ara ho pots tornar a provar des de la mateixa pantalla.
