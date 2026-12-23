@@ -1,3 +1,4 @@
+import type { EventTimes } from "domain/events";
 import { internal } from "../_generated/api";
 import type { Id } from "../_generated/dataModel";
 import type { MutationCtx } from "../_generated/server";
@@ -11,6 +12,7 @@ import { recordProjectActivity } from "./projectActivity";
 type Activity = {
   projectId: Id<"projects">;
   bodyKey: string;
+  eventTimes?: EventTimes;
   bodyParams: Record<string, string>;
   target: NotificationTarget;
 };
@@ -49,6 +51,7 @@ export async function notifyUsers(
       projectId,
       bodyKey,
       bodyParams,
+      eventTimes: activity.eventTimes,
       path: notificationPath(projectId, target),
     });
   }

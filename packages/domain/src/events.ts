@@ -225,6 +225,80 @@ export function changeEventEnd(dates: EventDates, to: Date): EventDates {
   };
 }
 
+export const EVENT_DURATIONS = [30, 60, 120] as const;
+export type EventDuration = (typeof EVENT_DURATIONS)[number];
+
+export function eventDurationMinutes({ from, to }: EventDates) {
+  return (to.getTime() - from.getTime()) / MINUTE_MS;
+}
+
+export function setEventDuration(
+  { from }: EventDates,
+  minutes: EventDuration,
+): EventDates {
+  return { from, to: new Date(from.getTime() + minutes * MINUTE_MS) };
+}
+
+/** A clock edit keeps the selected day. An earlier end clock means overnight. */
+export function changeEventTime(
+  dates: EventDates,
+  endpoint: keyof EventDates,
+  hour: number,
+  minute: number,
+): EventDates {
+  const next = new Date(dates[endpoint]);
+  next.setHours(hour, minute, 0, 0);
+  if (endpoint === "from") return changeEventStart(dates, next);
+  if (next <= dates.from) next.setDate(next.getDate() + 1);
+  return changeEventEnd(dates, next);
+}
+
+/** Shared by the new-events inbox and push delivery. Older offline inboxes only have a start. */
+export function formatEventSchedule(
+  {
+    startAt,
+    endAt,
+    allDay,
+  }: Pick<EventTimes, "startAt" | "allDay"> & { endAt?: number },
+  locale: string,
+  allDayLabel: string,
+  timeZone?: string,
+): string {
+  const zone = allDay ? "UTC" : timeZone;
+  const end = endAt === undefined ? startAt : allDay ? endAt - DAY_MS : endAt;
+  const year = new Intl.DateTimeFormat(locale, {
+    timeZone: zone,
+    year: "numeric",
+  });
+  const currentYear = year.format(Date.now());
+  const date = new Intl.DateTimeFormat(locale, {
+    timeZone: zone,
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year:
+      year.format(startAt) !== currentYear || year.format(end) !== currentYear
+        ? "numeric"
+        : undefined,
+  });
+  const first = date.format(startAt);
+  const last = date.format(end);
+  if (allDay)
+    return first === last ? `${first} · ${allDayLabel}` : `${first} - ${last}`;
+  const time = new Intl.DateTimeFormat(locale, {
+    timeZone: zone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+  const start = time.format(startAt);
+  if (endAt === undefined) return `${first} · ${start}`;
+  const finish = time.format(endAt);
+  return first === last
+    ? `${first} · ${start} - ${finish}`
+    : `${first} ${start} - ${last} ${finish}`;
+}
+
 export type TimeRemaining =
   | { kind: "days"; days: number }
   | { kind: "daysHours"; days: number; hours: number }

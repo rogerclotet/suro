@@ -115,12 +115,11 @@ export const create = mutation({
     if (trimmed === "") {
       throw new Error("Event name is required");
     }
+    const times = { startAt, endAt: normalizeEventEnd(endAt, allDay), allDay };
     const eventId = await ctx.db.insert("events", {
       name: trimmed,
       description: (description ?? "").trim() || undefined,
-      startAt,
-      endAt: normalizeEventEnd(endAt, allDay),
-      allDay,
+      ...times,
       projectId,
       createdBy: userId,
       updatedAt: Date.now(),
@@ -129,6 +128,7 @@ export const create = mutation({
       projectId,
       actorId: userId,
       bodyKey: "event_created",
+      eventTimes: times,
       bodyParams: { name: trimmed },
       target: { kind: "calendar", eventId },
     });

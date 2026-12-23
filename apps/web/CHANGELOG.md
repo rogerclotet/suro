@@ -6,6 +6,23 @@ important changes and fixes, not an exhaustive history.
 Each version lists its changes per language (`ca`, `es`, `en`). Every change is tagged
 with a type: `feature`, `fix`, or `improvement`.
 
+## [1.39.0] — 2026-12-23
+
+### ca
+
+- [improvement] Tria si l’esdeveniment dura tot el dia o té un horari concret. Pots fixar-ne la durada amb un toc o triar l’hora de fi.
+- [improvement] Els avisos d’esdeveniments nous ara mostren la data i, si escau, les hores d’inici i de fi.
+
+### es
+
+- [improvement] Elige si el evento dura todo el día o tiene un horario concreto. Puedes fijar la duración con un toque o elegir la hora de fin.
+- [improvement] Los avisos de eventos nuevos ahora muestran la fecha y, cuando corresponde, las horas de inicio y fin.
+
+### en
+
+- [improvement] Choose between an all-day event and a specific time. Set the duration with one tap or pick your own end time.
+- [improvement] New event notifications now show the date and, for timed events, the start and end times.
+
 ## [1.38.1] — 2026-12-07
 
 ### ca

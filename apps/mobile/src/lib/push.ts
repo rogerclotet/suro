@@ -7,7 +7,7 @@ import type * as Notifications from "expo-notifications";
 import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { AppState, Platform } from "react-native";
-import { useTranslations } from "@/i18n";
+import { deviceTimeZone, useTranslations } from "@/i18n";
 import { withHomeTabPrefix } from "@/lib/group-paths";
 
 // expo-notifications eagerly registers a device-push-token listener at *import*
@@ -183,10 +183,22 @@ export function usePushNotifications(): void {
     let cancelled = false;
     // Per auth session: stop re-fetching the token once we've registered it, so
     // the foreground listener below doesn't hit Expo's servers on every resume.
-    let registered = false;
+    let registered: { token: string; timeZone?: string } | undefined;
+    function saveToken(token: string) {
+      const timeZone = deviceTimeZone();
+      if (registered?.token === token && registered.timeZone === timeZone)
+        return;
+      const next = { token, timeZone };
+      registered = next;
+      void register({ ...next, platform: Platform.OS }).catch(() => {
+        if (registered === next) registered = undefined;
+      });
+    }
     let warned = false;
     function syncToken(): void {
       if (registered) {
+        // Refresh the zone after travel without requesting a new Expo token.
+        saveToken(registered.token);
         return;
       }
       void getDeviceToken().then((result) => {
@@ -194,8 +206,7 @@ export function usePushNotifications(): void {
           return;
         }
         if (result.token !== null) {
-          registered = true;
-          void register({ token: result.token, platform: Platform.OS });
+          saveToken(result.token);
           return;
         }
         // Log only genuine defects (a failed FCM/APNs registration, missing

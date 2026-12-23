@@ -1,6 +1,6 @@
 "use client";
 
-import { eventLocalStart } from "domain/events";
+import { formatEventSchedule } from "domain/events";
 import { useLocale, useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState } from "react";
 import EventDetail from "@/app/[locale]/groups/[projectId]/calendar/[eventId]/_components/event-detail";
@@ -83,14 +83,11 @@ export default function NewEvents({ projectId }: { projectId: string }) {
                     }}
                   >
                     <UnreadDot count={isNew ? 1 : 0} />
-                    <span className="min-w-0 flex-1 font-semibold">
-                      {event.name}
-                    </span>
-                    <span className="shrink-0 text-sm text-muted-foreground">
-                      {new Intl.DateTimeFormat(locale, {
-                        dateStyle: "medium",
-                        ...(event.allDay ? {} : { timeStyle: "short" }),
-                      }).format(eventLocalStart(event))}
+                    <span className="min-w-0 flex-1 wrap-anywhere">
+                      <span className="block font-semibold">{event.name}</span>
+                      <span className="block text-sm text-muted-foreground">
+                        {formatEventSchedule(event, locale, t("allDay"))}
+                      </span>
                     </span>
                     {!isNew && (
                       <span className="text-xs text-muted-foreground">

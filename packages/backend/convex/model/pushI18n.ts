@@ -1,11 +1,11 @@
+import { type EventTimes, formatEventSchedule } from "domain/events";
+
 /**
  * Server-rendered push copy. The OS shows a push notification while the app is
  * backgrounded, so the body must be localized here (per the recipient's stored
  * `locale`) rather than on the client. This is a small embedded subset of the
  * mobile `notifications` namespace — keep these keys in sync with
- * apps/mobile/src/i18n/messages/*.json. Only simple `{placeholder}`
- * interpolation is supported (no plurals or dates), so the event copy omits the
- * client's `{timeRange}`.
+ * apps/mobile/src/i18n/messages/*.json.
  */
 type Locale = "ca" | "es" | "en";
 
@@ -96,4 +96,41 @@ export function localizeNotification(
     return params.name ?? params.description ?? params.userName ?? "";
   }
   return template.replace(/\{(\w+)\}/g, (_, name) => params[name] ?? "");
+}
+
+const EVENT_COPY = {
+  ca: { title: "Nou esdeveniment", allDay: "Tot el dia" },
+  es: { title: "Nuevo evento", allDay: "Todo el día" },
+  en: { title: "New event", allDay: "All day" },
+};
+
+export function eventNotification(
+  group: string,
+  name: string,
+  event: EventTimes,
+  locale: string,
+  timeZone?: string,
+) {
+  const language = normalizeLocale(locale);
+  const copy = EVENT_COPY[language];
+  // A legacy token or an unsupported device zone must not spoil the whole batch.
+  let zone: string | undefined;
+  if (timeZone && !event.allDay) {
+    try {
+      zone = new Intl.DateTimeFormat(language, { timeZone }).resolvedOptions()
+        .timeZone;
+    } catch {
+      // Label the UTC fallback explicitly so it can't be mistaken for local time.
+    }
+  }
+  const schedule = formatEventSchedule(
+    event,
+    language,
+    copy.allDay,
+    zone ?? "UTC",
+  );
+  return {
+    title: `${copy.title} · ${group}`,
+    body: `${name}\n${schedule}${!event.allDay && !zone ? " UTC" : ""}`,
+  };
 }

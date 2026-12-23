@@ -21,7 +21,6 @@ import { captureException } from "@/lib/error-reporting";
 import { eventSchema } from "./data";
 import { eventDatesForMutation } from "./date-values";
 import EventFormFields from "./event-form-fields";
-import { useEventDates } from "./use-event-dates";
 
 export default function CreateEventButton({
   defaultDate,
@@ -66,12 +65,6 @@ function CreateEventFormContent({
     },
     resolver: valibotResolver(eventSchema),
   });
-  const {
-    handleDatesChange,
-    handleStartTimeChange,
-    handleEndTimeChange,
-    handleAllDayChange,
-  } = useEventDates({ form });
   const { close } = useModalForm();
   const t = useTranslations("calendar");
   const tCommon = useTranslations("common");
@@ -117,14 +110,11 @@ function CreateEventFormContent({
 
   return (
     <Form {...form}>
-      <form onSubmit={handleFormSubmit} className="space-y-6">
-        <EventFormFields
-          form={form}
-          handleDatesChange={handleDatesChange}
-          handleStartTimeChange={handleStartTimeChange}
-          handleEndTimeChange={handleEndTimeChange}
-          handleAllDayChange={handleAllDayChange}
-        />
+      <form
+        onSubmit={handleFormSubmit}
+        className="space-y-4 md:max-h-[calc(90dvh-8rem)] md:overflow-y-auto md:p-1"
+      >
+        <EventFormFields form={form} />
 
         <SubmitButton
           icon={<PlusIcon />}

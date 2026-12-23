@@ -2,7 +2,7 @@ import { api } from "backend/convex/_generated/api";
 import type { Id } from "backend/convex/_generated/dataModel";
 import { useMutation } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
-import { calendarQueryBounds, eventLocalStart } from "domain/events";
+import { calendarQueryBounds, formatEventSchedule } from "domain/events";
 import {
   Stack,
   useFocusEffect,
@@ -322,10 +322,7 @@ function NewEvents({ onOpen }: { onOpen: (eventId: string) => void }) {
                 <View style={{ flex: 1 }}>
                   <Txt weight="700">{event.name}</Txt>
                   <Txt muted size={13}>
-                    {new Intl.DateTimeFormat(locale, {
-                      dateStyle: "medium",
-                      ...(event.allDay ? {} : { timeStyle: "short" }),
-                    }).format(eventLocalStart(event))}
+                    {formatEventSchedule(event, locale, tCal("allDay"))}
                   </Txt>
                 </View>
                 {!isNew && (

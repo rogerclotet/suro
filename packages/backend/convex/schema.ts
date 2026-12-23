@@ -362,6 +362,7 @@ export default defineSchema({
     userId: v.id("users"),
     token: v.string(),
     platform: v.optional(v.string()),
+    timeZone: v.optional(v.string()),
   })
     .index("by_user", ["userId"])
     .index("by_token", ["token"]),

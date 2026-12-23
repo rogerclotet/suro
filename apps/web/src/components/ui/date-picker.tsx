@@ -1,8 +1,8 @@
 "use client";
 
 import { format } from "date-fns";
-import { ca } from "date-fns/locale";
 import { Calendar as CalendarIcon } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import type { HTMLAttributes } from "react";
 import type { DateRange } from "react-day-picker";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import type { routing } from "@/i18n/routing";
+import { getDateFnsLocaleForUi } from "@/lib/date-locale";
 import { cn } from "@/lib/utils";
 
 type Props = HTMLAttributes<HTMLDivElement> & {
@@ -20,6 +22,10 @@ type Props = HTMLAttributes<HTMLDivElement> & {
 };
 
 export function DatePicker({ dates, onDatesChange, className }: Props) {
+  const locale = getDateFnsLocaleForUi(
+    useLocale() as (typeof routing.locales)[number],
+  );
+  const t = useTranslations("lists");
   function handleSelect(range: DateRange | undefined) {
     if (range?.from && !range.to) {
       // Single click: normalize to same-day range immediately
@@ -34,7 +40,7 @@ export function DatePicker({ dates, onDatesChange, className }: Props) {
       <Popover>
         <PopoverTrigger asChild>
           <Button
-            id="date"
+            type="button"
             variant={"outline"}
             className={cn(
               "font-normal text-ellipsis",
@@ -45,14 +51,14 @@ export function DatePicker({ dates, onDatesChange, className }: Props) {
             {dates?.from ? (
               dates.to !== undefined && !isSameDay(dates.from, dates.to) ? (
                 <>
-                  {format(dates.from, "dd LLL", { locale: ca })} -{" "}
-                  {format(dates.to, "dd LLL", { locale: ca })}
+                  {format(dates.from, "dd LLL", { locale })} -{" "}
+                  {format(dates.to, "dd LLL", { locale })}
                 </>
               ) : (
-                format(dates.from, "dd LLL, y", { locale: ca })
+                format(dates.from, "dd LLL, y", { locale })
               )
             ) : (
-              <span>Tria una data</span>
+              <span>{t("dueDatePlaceholder")}</span>
             )}
           </Button>
         </PopoverTrigger>
@@ -64,7 +70,7 @@ export function DatePicker({ dates, onDatesChange, className }: Props) {
             defaultMonth={dates?.from}
             selected={dates}
             onSelect={handleSelect}
-            locale={ca}
+            locale={locale}
           />
         </PopoverContent>
       </Popover>

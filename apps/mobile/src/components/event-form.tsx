@@ -1,22 +1,36 @@
+import DateTimePicker, {
+  DateTimePickerAndroid,
+} from "@react-native-community/datetimepicker";
 import {
   changeEventDays,
-  changeEventEnd,
-  changeEventStart,
+  changeEventTime,
   createEventDateDraft,
+  EVENT_DURATIONS,
   type EventDateDraft,
+  type EventDates,
   editEventDateDraft,
   eventDatesForMutation,
+  eventDurationMinutes,
+  setEventDuration,
   toggleEventAllDay,
 } from "domain/events";
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Dimensions, Pressable, ScrollView, Switch, View } from "react-native";
+import { Clock, Sun } from "lucide-react-native";
+import { useEffect, useRef, useState } from "react";
+import {
+  Dimensions,
+  Keyboard,
+  Platform,
+  Pressable,
+  ScrollView,
+  View,
+} from "react-native";
 import { MonthGrid } from "@/components/month-grid";
-import { type Time, TimeStepper, timeOf } from "@/components/time-stepper";
-import { useTranslations } from "@/i18n";
+import { TimeStepper, timeOf } from "@/components/time-stepper";
+import { useLocale, useTranslations } from "@/i18n";
 import { useMediumDate } from "@/lib/datetime";
 import { inclusiveDayCount, sameDay, startOfDay } from "@/lib/event-dates";
-import { useTheme } from "@/theme";
-import { Button, Field, Sheet, Txt } from "@/ui";
+import { useTheme, useThemePreference } from "@/theme";
+import { Button, Field, Segmented, Sheet, Txt } from "@/ui";
 
 const SCREEN_HEIGHT = Dimensions.get("window").height;
 
@@ -47,6 +61,9 @@ export function EventForm({
   onClose: () => void;
 }) {
   const t = useTheme();
+  const { preference } = useThemePreference();
+  const tCalendar = useTranslations("calendar");
+  const tCommon = useTranslations("common");
   const tForm = useTranslations("mobile.eventForm");
   const mediumDate = useMediumDate();
   const [name, setName] = useState("");
@@ -57,8 +74,11 @@ export function EventForm({
   const { allDay } = draft;
   const fromDay = startOfDay(draft.dates.from);
   const toDay = startOfDay(draft.dates.to);
-  const startTime = timeOf(draft.dates.from.getTime());
-  const endTime = timeOf(draft.dates.to.getTime());
+  const [picker, setPicker] = useState<{
+    endpoint: keyof EventDates;
+    value: Date;
+  } | null>(null);
+  const duration = eventDurationMinutes(draft.dates);
   const [pickerMonth, setPickerMonth] = useState(() => startOfDay(new Date()));
   // Which endpoint the next calendar tap sets. Surfaced in the UI (the active
   // row is highlighted) so the two-tap "pick start, pick end" flow is visible.
@@ -76,6 +96,7 @@ export function EventForm({
       return;
     }
     setTarget("start");
+    setPicker(null);
     const init = initialRef.current;
     const next = init
       ? editEventDateDraft(init)
@@ -101,16 +122,31 @@ export function EventForm({
     setTarget(target === "start" ? "end" : "start");
   }
 
-  function handleStartTimeChange(value: Time) {
-    const from = new Date(draft.dates.from);
-    from.setHours(value.hour, value.minute, 0, 0);
-    setDraft({ allDay: false, dates: changeEventStart(draft.dates, from) });
+  function changeTime(endpoint: keyof EventDates, value: Date) {
+    setDraft({
+      allDay: false,
+      dates: changeEventTime(
+        draft.dates,
+        endpoint,
+        value.getHours(),
+        value.getMinutes(),
+      ),
+    });
+    setPicker(null);
   }
 
-  function handleEndTimeChange(value: Time) {
-    const to = new Date(draft.dates.to);
-    to.setHours(value.hour, value.minute, 0, 0);
-    setDraft({ allDay: false, dates: changeEventEnd(draft.dates, to) });
+  function pickTime(endpoint: keyof EventDates) {
+    Keyboard.dismiss();
+    const value = draft.dates[endpoint];
+    if (Platform.OS === "android") {
+      DateTimePickerAndroid.open({
+        mode: "time",
+        value,
+        onValueChange: (_, next) => changeTime(endpoint, next),
+      });
+    } else {
+      setPicker({ endpoint, value });
+    }
   }
 
   function submit() {
@@ -119,170 +155,251 @@ export function EventForm({
     onSubmit({ name: trimmed, description, ...eventDatesForMutation(draft) });
   }
 
-  const multiDay = !sameDay(fromDay, toDay);
   const dayCount = inclusiveDayCount(fromDay, toDay);
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <ScrollView
-        // Fill the sheet when it has an explicit height (keyboard open) so the
-        // month grid and save button stay reachable by scrolling.
-        style={{ flex: 1, maxHeight: SCREEN_HEIGHT * 0.85 }}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive"
-        contentContainerStyle={{ gap: 12, paddingBottom: 8 }}
-        showsVerticalScrollIndicator={false}
-      >
-        <Txt size={18} weight="700">
-          {title}
-        </Txt>
-        <Field
-          placeholder={tForm("namePlaceholder")}
-          value={name}
-          onChangeText={setName}
-          autoFocus={!initial}
-        />
-        <Field
-          placeholder={tForm("descriptionPlaceholder")}
-          value={description}
-          onChangeText={setDescription}
-        />
-
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <Txt size={15}>{tForm("allDay")}</Txt>
-          <Switch
-            value={allDay}
-            onValueChange={(checked) =>
-              setDraft(toggleEventAllDay(draft, checked))
-            }
-            trackColor={{ true: t.primary, false: t.border }}
+      {picker ? (
+        <View style={{ gap: 12 }}>
+          <Txt size={18} weight="700">
+            {tCalendar(picker.endpoint === "from" ? "startTime" : "endTime")} ·{" "}
+            {mediumDate(draft.dates[picker.endpoint])}
+          </Txt>
+          <DateTimePicker
+            display="spinner"
+            mode="time"
+            style={{ alignSelf: "center" }}
+            value={picker.value}
+            themeVariant={preference === "system" ? undefined : preference}
+            textColor={t.text}
+            onValueChange={(_, value) => setPicker({ ...picker, value })}
           />
-        </View>
-
-        {/* Date + time and the picker live in one card so the highlighted row
-            and the matching calendar range read as a single connected control. */}
-        <View
-          style={{
-            borderWidth: 1,
-            borderColor: t.border,
-            borderRadius: 12,
-            overflow: "hidden",
-          }}
-        >
-          <EndpointRow
-            label={tForm("starts")}
-            dateText={mediumDate(fromDay)}
-            active={target === "start"}
-            allDay={allDay}
-            time={startTime}
-            onChangeTime={handleStartTimeChange}
-            onPress={() => setTarget("start")}
-          />
-          <View style={{ height: 1, backgroundColor: t.border }} />
-          <EndpointRow
-            label={tForm("ends")}
-            dateText={mediumDate(toDay)}
-            active={target === "end"}
-            allDay={allDay}
-            time={endTime}
-            onChangeTime={handleEndTimeChange}
-            onPress={() => setTarget("end")}
-            trailing={
-              multiDay ? (
-                <View
-                  style={{
-                    backgroundColor: `${t.primary}1f`,
-                    borderRadius: 999,
-                    paddingHorizontal: 8,
-                    paddingVertical: 2,
-                  }}
-                >
-                  <Txt size={11} weight="700" style={{ color: t.primary }}>
-                    {tForm("daysCount", { days: dayCount })}
-                  </Txt>
-                </View>
-              ) : null
-            }
-          />
-          <View style={{ height: 1, backgroundColor: t.border }} />
-          <View style={{ padding: 8 }}>
-            <Txt
-              muted
-              size={12}
-              style={{ paddingHorizontal: 4, paddingBottom: 6 }}
-            >
-              {tForm("pickHint")}
-            </Txt>
-            <MonthGrid
-              month={pickerMonth}
-              onChangeMonth={setPickerMonth}
-              onSelectDay={handleSelectDay}
-              selectedStart={fromDay}
-              selectedEnd={toDay}
+          <View
+            style={{ flexDirection: "row", justifyContent: "space-between" }}
+          >
+            <Button
+              title={tCommon("cancel")}
+              variant="ghost"
+              onPress={() => setPicker(null)}
+            />
+            <Button
+              title={tCommon("confirm")}
+              onPress={() => changeTime(picker.endpoint, picker.value)}
             />
           </View>
         </View>
+      ) : (
+        <ScrollView
+          // Fill the sheet when it has an explicit height (keyboard open) so the
+          // month grid and save button stay reachable by scrolling.
+          style={{ flex: 1, maxHeight: SCREEN_HEIGHT * 0.85 }}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+          contentContainerStyle={{ gap: 12, paddingBottom: 8 }}
+          showsVerticalScrollIndicator={false}
+        >
+          <Txt size={18} weight="700">
+            {title}
+          </Txt>
+          <Field
+            placeholder={tForm("namePlaceholder")}
+            value={name}
+            onChangeText={setName}
+            autoFocus={!initial && !name}
+          />
+          <Segmented
+            options={[
+              {
+                key: "allDay",
+                icon: Sun,
+                label: tForm("allDay"),
+                active: allDay,
+                onPress: () => setDraft(toggleEventAllDay(draft, true)),
+              },
+              {
+                key: "timed",
+                icon: Clock,
+                label: tCalendar("setTime"),
+                active: !allDay,
+                onPress: () => {
+                  Keyboard.dismiss();
+                  setDraft(toggleEventAllDay(draft, false));
+                },
+              },
+            ]}
+          />
 
-        <Button
-          title={busy ? tForm("saving") : tForm("save")}
-          disabled={busy || name.trim().length === 0}
-          onPress={submit}
-        />
-      </ScrollView>
+          {/* Date + time and the picker live in one card so the highlighted row
+            and the matching calendar range read as a single connected control. */}
+          <View
+            style={{
+              borderWidth: 1,
+              borderColor: t.border,
+              borderRadius: 12,
+              overflow: "hidden",
+            }}
+          >
+            <EndpointRow
+              label={tForm("starts")}
+              dateText={mediumDate(fromDay)}
+              active={target === "start"}
+              onPress={() => setTarget("start")}
+              time={allDay ? undefined : draft.dates.from}
+              onPick={() => pickTime("from")}
+              onChange={(value) => changeTime("from", value)}
+            />
+            <View style={{ height: 1, backgroundColor: t.border }} />
+            <EndpointRow
+              label={tForm("ends")}
+              dateText={mediumDate(toDay)}
+              active={target === "end"}
+              onPress={() => setTarget("end")}
+              time={allDay ? undefined : draft.dates.to}
+              onPick={() => pickTime("to")}
+              onChange={(value) => changeTime("to", value)}
+              span={
+                allDay && dayCount > 1
+                  ? tForm("daysCount", { days: dayCount })
+                  : undefined
+              }
+            />
+            <View style={{ height: 1, backgroundColor: t.border }} />
+            {!allDay && (
+              <View
+                style={{
+                  padding: 12,
+                  gap: 6,
+                  borderBottomWidth: 1,
+                  borderColor: t.border,
+                }}
+              >
+                <Txt size={13} weight="700" muted>
+                  {tCalendar("duration")}
+                </Txt>
+                <View style={{ flexDirection: "row", gap: 8 }}>
+                  {EVENT_DURATIONS.map((minutes) => {
+                    const selected = duration === minutes;
+                    return (
+                      <Pressable
+                        key={minutes}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected }}
+                        onPress={() =>
+                          setDraft({
+                            allDay: false,
+                            dates: setEventDuration(draft.dates, minutes),
+                          })
+                        }
+                        style={{
+                          flex: 1,
+                          minHeight: 44,
+                          alignItems: "center",
+                          justifyContent: "center",
+                          borderRadius: 24,
+                          borderWidth: 1,
+                          borderColor: selected ? t.primary : t.border,
+                          backgroundColor: selected
+                            ? t.primaryLight
+                            : "transparent",
+                        }}
+                      >
+                        <Txt
+                          weight="700"
+                          size={14}
+                          style={{ color: selected ? t.primary : t.text }}
+                        >
+                          {tCalendar(`duration${minutes}`)}
+                        </Txt>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+            )}
+            <View style={{ padding: 8 }}>
+              <Txt
+                muted
+                size={12}
+                style={{ paddingHorizontal: 4, paddingBottom: 6 }}
+              >
+                {tForm("pickHint")}
+              </Txt>
+              <MonthGrid
+                month={pickerMonth}
+                onChangeMonth={setPickerMonth}
+                onSelectDay={handleSelectDay}
+                selectedStart={fromDay}
+                selectedEnd={toDay}
+              />
+            </View>
+          </View>
+
+          <Field
+            placeholder={tForm("descriptionPlaceholder")}
+            value={description}
+            onChangeText={setDescription}
+          />
+
+          <Button
+            title={busy ? tForm("saving") : tForm("save")}
+            disabled={busy || name.trim().length === 0}
+            onPress={submit}
+          />
+        </ScrollView>
+      )}
     </Sheet>
   );
 }
 
-// A start/end endpoint: a tappable row that targets the calendar at this
-// endpoint, shows its selected date, an optional trailing chip (the span
-// length), and — for timed events — the hour:minute steppers right beside it.
+// Keep date and time as sibling controls so tapping a clock never retargets the calendar.
 function EndpointRow({
   label,
   dateText,
   active,
-  allDay,
   time,
-  onChangeTime,
+  span,
+  onPick,
+  onChange,
   onPress,
-  trailing,
 }: {
   label: string;
   dateText: string;
   active: boolean;
-  allDay: boolean;
-  time: Time;
-  onChangeTime: (value: Time) => void;
+  time?: Date;
+  span?: string;
+  onPick: () => void;
+  onChange: (value: Date) => void;
   onPress: () => void;
-  trailing?: ReactNode;
 }) {
   const t = useTheme();
+  const locale = useLocale();
+  const clock = time?.toLocaleTimeString(locale, {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
   return (
-    <Pressable
-      onPress={onPress}
+    <View
       style={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 12,
-        paddingVertical: 10,
         paddingRight: 12,
+        gap: 8,
         backgroundColor: active ? `${t.primary}14` : "transparent",
       }}
     >
-      {/* Accent rail flags the row the next calendar tap will set. */}
-      <View
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ selected: active }}
+        onPress={onPress}
         style={{
-          width: 3,
-          alignSelf: "stretch",
-          backgroundColor: active ? t.primary : "transparent",
+          flex: 1,
+          paddingVertical: 10,
+          paddingLeft: 12,
+          borderLeftWidth: 3,
+          borderLeftColor: active ? t.primary : "transparent",
         }}
-      />
-      <View style={{ flex: 1 }}>
+      >
         <Txt
           size={12}
           weight="700"
@@ -290,21 +407,52 @@ function EndpointRow({
         >
           {label.toUpperCase()}
         </Txt>
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 8,
-            marginTop: 1,
-          }}
-        >
-          <Txt size={16} weight="700">
-            {dateText}
-          </Txt>
-          {trailing}
-        </View>
-      </View>
-      {allDay ? null : <TimeStepper value={time} onChange={onChangeTime} />}
-    </Pressable>
+        <Txt size={16} weight="700">
+          {dateText}
+        </Txt>
+      </Pressable>
+      {span && (
+        <Txt size={13} weight="700" style={{ color: t.primary }}>
+          {span}
+        </Txt>
+      )}
+      {time &&
+        (Platform.OS === "web" ? (
+          <TimeStepper
+            value={timeOf(time.getTime())}
+            onChange={({ hour, minute }) => {
+              const next = new Date(time);
+              next.setHours(hour, minute);
+              onChange(next);
+            }}
+          />
+        ) : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${label} ${clock}`}
+            onPress={onPick}
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 8,
+              borderRadius: 10,
+              minHeight: 44,
+              paddingHorizontal: 12,
+              borderWidth: 1,
+              borderColor: t.border,
+              backgroundColor: t.inputBg,
+            }}
+          >
+            <Clock size={16} color={t.primary} />
+            <Txt
+              size={17}
+              weight="700"
+              style={{ fontVariant: ["tabular-nums"] }}
+            >
+              {clock}
+            </Txt>
+          </Pressable>
+        ))}
+    </View>
   );
 }

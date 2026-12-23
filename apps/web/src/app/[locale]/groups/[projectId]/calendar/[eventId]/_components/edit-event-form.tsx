@@ -17,7 +17,6 @@ import {
   eventDatesForMutation,
 } from "@/app/[locale]/groups/[projectId]/calendar/_components/event/date-values";
 import EventFormFields from "@/app/[locale]/groups/[projectId]/calendar/_components/event/event-form-fields";
-import { useEventDates } from "@/app/[locale]/groups/[projectId]/calendar/_components/event/use-event-dates";
 import { Form } from "@/components/ui/form";
 import ModalForm, { useModalForm } from "@/components/ui/modal-form";
 import SubmitButton from "@/components/ui/submit-button";
@@ -53,12 +52,6 @@ function EditEventFormContent({ event }: { event: Event }) {
     resolver: valibotResolver(eventSchema),
   });
 
-  const {
-    handleDatesChange,
-    handleStartTimeChange,
-    handleEndTimeChange,
-    handleAllDayChange,
-  } = useEventDates({ form });
   const { close } = useModalForm();
   const t = useTranslations("calendar");
   const tCommon = useTranslations("common");
@@ -102,14 +95,11 @@ function EditEventFormContent({ event }: { event: Event }) {
 
   return (
     <Form {...form}>
-      <form onSubmit={handleFormSubmit} className="space-y-6">
-        <EventFormFields
-          form={form}
-          handleDatesChange={handleDatesChange}
-          handleStartTimeChange={handleStartTimeChange}
-          handleEndTimeChange={handleEndTimeChange}
-          handleAllDayChange={handleAllDayChange}
-        />
+      <form
+        onSubmit={handleFormSubmit}
+        className="space-y-4 md:max-h-[calc(90dvh-8rem)] md:overflow-y-auto md:p-1"
+      >
+        <EventFormFields form={form} />
 
         <SubmitButton
           icon={<SaveIcon />}
