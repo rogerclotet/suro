@@ -60,7 +60,7 @@
           "correctness": {
             "noReactNativeRawText": {
               "level": "error",
-              "options": { "skip": ["Txt", "SelectableText"] }
+              "options": { "skip": ["NativeText", "SelectableText"] }
             }
           }
         }

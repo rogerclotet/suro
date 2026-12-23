@@ -37,7 +37,7 @@ import {
   Loading,
   Screen,
   Sheet,
-  Txt,
+  Text,
   useFabScroll,
 } from "@/ui";
 
@@ -137,9 +137,9 @@ function BalanceBar({ amount, maxAbs }: { amount: number; maxAbs: number }) {
           paddingVertical: 2,
         }}
       >
-        <Txt size={13} weight="700" style={{ color: t.bg }}>
+        <Text size={13} weight="700" style={{ color: t.bg }}>
           {formatMoney(maxAbs === 0 ? 0 : amount)}
-        </Txt>
+        </Text>
       </View>
     </View>
   );
@@ -161,34 +161,34 @@ function SpendingLine({
   const when = useSpendingWhen();
   return (
     <View style={{ flexDirection: "row", gap: 8 }}>
-      <Txt muted style={{ lineHeight: 21 }}>
+      <Text muted style={{ lineHeight: 21 }}>
         {"•"}
-      </Txt>
-      <Txt selectable muted size={14} style={{ flex: 1, lineHeight: 21 }}>
-        <Txt size={14} weight="700">
+      </Text>
+      <Text selectable muted size={14} style={{ flex: 1, lineHeight: 21 }}>
+        <Text size={14} weight="700">
           {spending.fromName ?? tc("someone")}
-        </Txt>{" "}
+        </Text>{" "}
         {te("spendingPaid")}{" "}
-        <Txt size={14} weight="700">
+        <Text size={14} weight="700">
           {formatMoney(spending.amount, spending.currency)}
-        </Txt>
+        </Text>
         {spending.to ? (
           <>
             {" "}
             {te("spendingTo")}{" "}
-            <Txt size={14} weight="700">
+            <Text size={14} weight="700">
               {spending.toName ?? tc("someone")}
-            </Txt>
+            </Text>
           </>
         ) : null}
         {spending.description ? (
           <>
             {" "}
-            {te("spendingFor")} <Txt size={14}>{spending.description}</Txt>
+            {te("spendingFor")} <Text size={14}>{spending.description}</Text>
           </>
         ) : null}{" "}
         {when(spending.createdAt ?? spending._creationTime)}
-      </Txt>
+      </Text>
       <NewItemLabel count={isNew ? 1 : 0} />
     </View>
   );
@@ -298,31 +298,31 @@ export default function PotDetail() {
           <View style={{ flex: 1 }}>
             <Card>
               <View style={{ gap: 8 }}>
-                <Txt muted size={12} style={{ letterSpacing: 1 }}>
+                <Text muted size={12} style={{ letterSpacing: 1 }}>
                   {tExp("totalSpent").toUpperCase()}
-                </Txt>
-                <Txt selectable size={28} weight="700">
+                </Text>
+                <Text selectable size={28} weight="700">
                   {formatMoney(totalSpent)}
-                </Txt>
+                </Text>
               </View>
             </Card>
           </View>
           <View style={{ flex: 1 }}>
             <Card>
               <View style={{ gap: 8 }}>
-                <Txt muted size={12} style={{ letterSpacing: 1 }}>
+                <Text muted size={12} style={{ letterSpacing: 1 }}>
                   {tExp("averagePerPerson").toUpperCase()}
-                </Txt>
-                <Txt selectable size={28} weight="700">
+                </Text>
+                <Text selectable size={28} weight="700">
                   {formatMoney(averagePerPerson)}
-                </Txt>
+                </Text>
               </View>
             </Card>
           </View>
         </View>
 
         {pot.settledAt ? (
-          <Txt
+          <Text
             size={13}
             weight="700"
             style={{
@@ -337,7 +337,7 @@ export default function PotDetail() {
             }}
           >
             {tExp("settledAgo", { time: timeAgo(pot.settledAt) })}
-          </Txt>
+          </Text>
         ) : null}
 
         {/* Two-sided balance bars: red left for debtors, green right for
@@ -351,12 +351,12 @@ export default function PotDetail() {
             borderBottomColor: t.border,
           }}
         >
-          <Txt muted size={12} style={{ flex: 1, letterSpacing: 1 }}>
+          <Text muted size={12} style={{ flex: 1, letterSpacing: 1 }}>
             {tc("member")}
-          </Txt>
-          <Txt muted size={12} style={{ letterSpacing: 1 }}>
+          </Text>
+          <Text muted size={12} style={{ letterSpacing: 1 }}>
             {tExp("balances")}
-          </Txt>
+          </Text>
         </View>
         {pot.balances.map((entry, index) => (
           <View
@@ -377,9 +377,9 @@ export default function PotDetail() {
               color={entry.user.avatarColor}
               size={28}
             />
-            <Txt style={{ flex: 1 }} numberOfLines={1}>
+            <Text style={{ flex: 1 }} numberOfLines={1}>
               {entry.user.name ?? tc("member")}
-            </Txt>
+            </Text>
             <BalanceBar amount={entry.amount} maxAbs={maxAbs} />
           </View>
         ))}
@@ -392,13 +392,13 @@ export default function PotDetail() {
           />
         ) : null}
 
-        <Txt
+        <Text
           muted
           size={12}
           style={{ letterSpacing: 1, marginTop: 20, marginBottom: 8 }}
         >
           {tExp("spendings")}
-        </Txt>
+        </Text>
         {pending.length > 0 && (
           <Button
             title={tn("markAllSeen")}
@@ -407,9 +407,9 @@ export default function PotDetail() {
           />
         )}
         {pot.spendings.length === 0 ? (
-          <Txt muted style={{ fontStyle: "italic", paddingVertical: 8 }}>
+          <Text muted style={{ fontStyle: "italic", paddingVertical: 8 }}>
             {tExp("noSpendings")}
-          </Txt>
+          </Text>
         ) : (
           <View style={{ gap: 10 }}>
             {pot.spendings.map((spending) => (
@@ -443,9 +443,9 @@ export default function PotDetail() {
       )}
 
       <Sheet visible={optionsOpen} onClose={() => setOptionsOpen(false)}>
-        <Txt size={18} weight="700">
+        <Text size={18} weight="700">
           {tExp("potOptions")}
-        </Txt>
+        </Text>
         <Pressable
           onPress={confirmDelete}
           disabled={!deletable}
@@ -461,15 +461,15 @@ export default function PotDetail() {
           })}
         >
           <Trash2 color={t.danger} size={20} />
-          <Txt size={16} style={{ color: t.danger }}>
+          <Text size={16} style={{ color: t.danger }}>
             {tExp("deletePot")}
-          </Txt>
+          </Text>
         </Pressable>
         {/* In-progress pots can't be deleted; explain why the action is off. */}
         {deletable ? null : (
-          <Txt muted size={13}>
+          <Text muted size={13}>
             {tExp("cantDeletePot")}
-          </Txt>
+          </Text>
         )}
       </Sheet>
     </Screen>
@@ -513,9 +513,9 @@ function MemberChip({
           size={20}
         />
       ) : null}
-      <Txt size={14} style={{ color: selected ? t.primary : t.text }}>
+      <Text size={14} style={{ color: selected ? t.primary : t.text }}>
         {member ? (member.name ?? tc("member")) : label}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }
@@ -579,9 +579,9 @@ function AddSpendingSheet({
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ gap: 12 }}
       >
-        <Txt size={18} weight="700">
+        <Text size={18} weight="700">
           {tExp("newSpending")}
-        </Txt>
+        </Text>
         <Field
           placeholder={tExp("amountPlaceholder")}
           value={amount}
@@ -595,9 +595,9 @@ function AddSpendingSheet({
           onChangeText={setDescription}
         />
 
-        <Txt muted size={13}>
+        <Text muted size={13}>
           {tExp("paidBy")}
-        </Txt>
+        </Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           {members.map((member) => (
             <MemberChip
@@ -609,9 +609,9 @@ function AddSpendingSheet({
           ))}
         </View>
 
-        <Txt muted size={13}>
+        <Text muted size={13}>
           {tExp("forLabel")}
-        </Txt>
+        </Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           <MemberChip
             label={tExp("everyoneSplit")}
@@ -691,12 +691,12 @@ function SettleSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tExp("settleUp")}
-      </Txt>
+      </Text>
       {stale && (
         <View style={{ gap: 8 }}>
-          <Txt>{tExp("settlementChanged")}</Txt>
+          <Text>{tExp("settlementChanged")}</Text>
           <Button
             title={tExp("reviewSettlement")}
             disabled={busy}
@@ -705,7 +705,7 @@ function SettleSheet({
         </View>
       )}
       {draft.reviewed.length === 0 ? (
-        <Txt muted>{tExp("everyoneSettled")}</Txt>
+        <Text muted>{tExp("everyoneSettled")}</Text>
       ) : (
         <>
           <ScrollView
@@ -731,14 +731,17 @@ function SettleSheet({
                     padding: 12,
                   }}
                 >
-                  <Txt style={{ flex: 1 }}>
+                  <Text style={{ flex: 1 }}>
                     {payment.fromName ?? tc("someone")} →{" "}
                     {payment.toName ?? tc("someone")}
-                  </Txt>
-                  <Txt weight="700">{formatMoney(payment.amount)}</Txt>
-                  <Txt weight="700" style={{ color: on ? t.primary : t.muted }}>
+                  </Text>
+                  <Text weight="700">{formatMoney(payment.amount)}</Text>
+                  <Text
+                    weight="700"
+                    style={{ color: on ? t.primary : t.muted }}
+                  >
                     {on ? "✓" : "○"}
-                  </Txt>
+                  </Text>
                 </Pressable>
               );
             })}

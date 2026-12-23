@@ -25,7 +25,7 @@ import { Pressable, ScrollView, View } from "react-native";
 import { useTranslations } from "@/i18n";
 import { richTextCss } from "@/lib/note-css";
 import { type Theme, useTheme } from "@/theme";
-import { Button, Field, Sheet, Txt } from "@/ui";
+import { Button, Field, Sheet, Text } from "@/ui";
 
 type BridgeState = ReturnType<typeof useBridgeState>;
 
@@ -312,9 +312,9 @@ function LinkSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tEditor("link")}
-      </Txt>
+      </Text>
       <Field
         placeholder={tEditor("linkPlaceholder")}
         value={url}

@@ -25,7 +25,7 @@ import {
   Loading,
   Screen,
   Sheet,
-  Txt,
+  Text,
   useFabScroll,
 } from "@/ui";
 
@@ -110,9 +110,9 @@ export default function NotesOverview() {
       {columns === null ? (
         <Loading />
       ) : columns.every((column) => column.length === 0) ? (
-        <Txt muted style={{ paddingVertical: 40, textAlign: "center" }}>
+        <Text muted style={{ paddingVertical: 40, textAlign: "center" }}>
           {tNotes("empty")}
-        </Txt>
+        </Text>
       ) : (
         // A masonry grid (variable-height paper cards) reads as notes far more
         // than uniform full-width rows. Note counts are modest, so a ScrollView
@@ -194,24 +194,29 @@ function NoteCard({
       })}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-        <Txt size={16} weight="700" numberOfLines={2} style={{ flexShrink: 1 }}>
+        <Text
+          size={16}
+          weight="700"
+          numberOfLines={2}
+          style={{ flexShrink: 1 }}
+        >
           {note.name}
-        </Txt>
+        </Text>
         <NewItemLabel count={changes} />
       </View>
       {preview ? (
-        <Txt
+        <Text
           muted
           size={13}
           numberOfLines={PREVIEW_LINES}
           style={{ lineHeight: 18 }}
         >
           {preview}
-        </Txt>
+        </Text>
       ) : null}
-      <Txt muted size={11} style={{ marginTop: 2 }}>
+      <Text muted size={11} style={{ marginTop: 2 }}>
         {timeAgo(note.updatedAt)}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }
@@ -253,9 +258,9 @@ function CreateNoteSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tNotes("newNote")}
-      </Txt>
+      </Text>
       <Field
         placeholder={tNotes("titlePlaceholder")}
         value={name}

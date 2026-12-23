@@ -15,7 +15,7 @@ import {
   type FeedbackType,
 } from "@/lib/feedback-survey";
 import { useTheme } from "@/theme";
-import { Button, Field, Section, Segmented, Sheet, Txt } from "@/ui";
+import { Button, Field, Section, Segmented, Sheet, Text } from "@/ui";
 
 const POSTHOG_KEY = process.env.EXPO_PUBLIC_POSTHOG_KEY;
 const MAX_MESSAGE_LENGTH = 1000;
@@ -116,12 +116,12 @@ function FeedbackSheetForm({
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tf("title")}
-      </Txt>
-      <Txt muted size={14} style={{ lineHeight: 20 }}>
+      </Text>
+      <Text muted size={14} style={{ lineHeight: 20 }}>
         {tf("description")}
-      </Txt>
+      </Text>
 
       <ScrollView
         keyboardShouldPersistTaps="handled"
@@ -165,13 +165,13 @@ function FeedbackSheetForm({
                     { opacity: pressed ? 0.7 : 1 },
                   ]}
                 >
-                  <Txt
+                  <Text
                     size={15}
                     weight={selected ? "700" : "400"}
                     style={{ flex: 1, color: selected ? t.primary : t.text }}
                   >
                     {sectionLabel(key)}
-                  </Txt>
+                  </Text>
                   {selected ? <Check color={t.primary} size={18} /> : null}
                 </Pressable>
               );

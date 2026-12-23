@@ -9,7 +9,7 @@ import { useTranslations } from "@/i18n";
 import { useTaskNotification } from "@/lib/notifications";
 import { useProjectId } from "@/lib/project-id";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 
 export type AssignedTask = Doc<"listItems"> & { listName: string };
 type Member = FunctionReturnType<typeof api.projects.members>[number];
@@ -52,11 +52,11 @@ export function TaskRow({
       })}
     >
       <View style={{ flex: 1, gap: 2 }}>
-        <Txt size={16}>{task.name}</Txt>
+        <Text size={16}>{task.name}</Text>
         {notification.labels.map((label) => (
-          <Txt key={label} size={12} weight="700" style={{ color: t.primary }}>
+          <Text key={label} size={12} weight="700" style={{ color: t.primary }}>
             {label}
-          </Txt>
+          </Text>
         ))}
         <View
           style={{
@@ -66,17 +66,17 @@ export function TaskRow({
             gap: 8,
           }}
         >
-          <Txt muted size={12}>
+          <Text muted size={12}>
             {task.listName}
-          </Txt>
+          </Text>
           {task.dueAt !== undefined ? (
             <View
               style={{ flexDirection: "row", alignItems: "center", gap: 3 }}
             >
               <CalendarClock color={overdue ? t.danger : t.muted} size={12} />
-              <Txt size={12} style={{ color: overdue ? t.danger : t.muted }}>
+              <Text size={12} style={{ color: overdue ? t.danger : t.muted }}>
                 {formatDue({ dueAt: task.dueAt, dueAllDay: task.dueAllDay })}
-              </Txt>
+              </Text>
             </View>
           ) : null}
           {priority !== "normal" ? (
@@ -88,9 +88,9 @@ export function TaskRow({
                 fill={priorityColor(t, priority)}
                 size={12}
               />
-              <Txt size={12} style={{ color: priorityColor(t, priority) }}>
+              <Text size={12} style={{ color: priorityColor(t, priority) }}>
                 {tl(`priority_${priority}`)}
-              </Txt>
+              </Text>
             </View>
           ) : null}
         </View>

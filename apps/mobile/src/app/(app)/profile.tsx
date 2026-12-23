@@ -18,7 +18,7 @@ import {
 import { usePersistentQuery } from "@/lib/offline";
 import { unregisterPushToken } from "@/lib/push";
 import { useTheme } from "@/theme";
-import { Button, Field, Loading, Screen, Section, Txt } from "@/ui";
+import { Button, Field, Loading, Screen, Section, Text } from "@/ui";
 
 export default function Profile() {
   const user = usePersistentQuery(api.users.me);
@@ -126,9 +126,9 @@ function ProfileForm({ user }: { user: Doc<"users"> }) {
       </Section>
 
       <Section label={t("email")}>
-        <Txt muted selectable={!!user.email}>
+        <Text muted selectable={!!user.email}>
           {user.email ?? "—"}
-        </Txt>
+        </Text>
       </Section>
 
       <Section label={t("backgroundColor")} hint={t("backgroundColorHint")}>
@@ -310,9 +310,9 @@ function AvatarAction({
       })}
     >
       <Icon color={t.primary} size={16} />
-      <Txt size={14} style={{ color: t.primary }}>
+      <Text size={14} style={{ color: t.primary }}>
         {label}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }

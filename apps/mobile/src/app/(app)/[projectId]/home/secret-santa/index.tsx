@@ -58,7 +58,7 @@ import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { eventRoute } from "@/lib/tab-routes";
 import { useTheme } from "@/theme";
-import { Loading, Screen, Sheet, Txt } from "@/ui";
+import { Loading, Screen, Sheet, Text } from "@/ui";
 
 type Member = Pick<Person, "userId" | "name" | "image" | "avatarColor">;
 
@@ -334,9 +334,9 @@ function SecretSantaDetail({
           setEditing(true);
         }}
       >
-        <Txt size={18} weight="700">
+        <Text size={18} weight="700">
           {secretSanta.name}
-        </Txt>
+        </Text>
         <OptionRow
           icon={Pencil}
           label={tSanta("settingsEditTitle")}
@@ -407,9 +407,9 @@ function ExchangeNotification({ secretSanta }: { secretSanta: SecretSanta }) {
   }, [markSeen, receipts, status, visible]);
 
   return status ? (
-    <Txt size={14} weight="700" style={{ color: theme.primary }}>
+    <Text size={14} weight="700" style={{ color: theme.primary }}>
       {status === "drawn" ? t("santaDrawn") : t("santaInvited")}
-    </Txt>
+    </Text>
   ) : null;
 }
 
@@ -426,9 +426,9 @@ function Match({
       <RevealCard person={assignment} onRevealChange={setRevealed} />
       {revealed ? (
         <View style={{ gap: 16 }}>
-          <Txt size={20} weight="700" style={{ textAlign: "center" }}>
+          <Text size={20} weight="700" style={{ textAlign: "center" }}>
             {tSanta("yourMatch", { name })}
-          </Txt>
+          </Text>
           <View style={{ gap: 4 }}>
             <SectionLabel
               title={tSanta("giftIdeas")}
@@ -439,9 +439,9 @@ function Match({
               }
             />
             {assignment.giftIdeas.length === 0 ? (
-              <Txt muted size={14} style={{ paddingVertical: 8 }}>
+              <Text muted size={14} style={{ paddingVertical: 8 }}>
                 {tSanta("matchIdeasIntro", { name })}
-              </Txt>
+              </Text>
             ) : (
               <GiftIdeaList giftIdeas={assignment.giftIdeas} />
             )}
@@ -477,9 +477,9 @@ function OptionRow({
       })}
     >
       <Icon color={color} size={20} />
-      <Txt size={16} style={{ color }}>
+      <Text size={16} style={{ color }}>
         {label}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }

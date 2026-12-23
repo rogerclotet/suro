@@ -12,7 +12,7 @@ import {
 } from "@/components/task-fields";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Field, Txt } from "@/ui";
+import { Field, Text } from "@/ui";
 
 /**
  * Confirm button sitting right of an add row's input, for users who don't
@@ -165,9 +165,9 @@ export function InlineAddItemRow({
         }}
       >
         <Plus color={t.muted} size={18} />
-        <Txt muted size={15}>
+        <Text muted size={15}>
           {tl("addItem")}
-        </Txt>
+        </Text>
       </Pressable>
     );
   }

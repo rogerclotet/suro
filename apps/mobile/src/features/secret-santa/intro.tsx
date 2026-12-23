@@ -2,7 +2,7 @@ import { Gift } from "lucide-react-native";
 import { View } from "react-native";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Button, Txt } from "@/ui";
+import { Button, Text } from "@/ui";
 import { Divider, SectionLabel } from "./layout";
 
 /**
@@ -37,12 +37,12 @@ export function SecretSantaIntro({
         >
           <Gift color={t.primary} size={34} />
         </View>
-        <Txt size={20} weight="700" style={{ textAlign: "center" }}>
+        <Text size={20} weight="700" style={{ textAlign: "center" }}>
           {onCreate ? tSanta("emptyTitle") : tSanta("infoDescription")}
-        </Txt>
-        <Txt muted size={15} style={{ textAlign: "center" }}>
+        </Text>
+        <Text muted size={15} style={{ textAlign: "center" }}>
           {tSanta("description")}
-        </Txt>
+        </Text>
       </View>
       <Divider hairline />
       <View style={{ gap: 14 }}>
@@ -52,16 +52,16 @@ export function SecretSantaIntro({
             key={step}
             style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}
           >
-            <Txt
+            <Text
               size={15}
               weight="700"
               style={{ color: t.primary, width: 16, textAlign: "center" }}
             >
               {String(index + 1)}
-            </Txt>
-            <Txt size={15} style={{ flex: 1 }}>
+            </Text>
+            <Text size={15} style={{ flex: 1 }}>
               {step}
-            </Txt>
+            </Text>
           </View>
         ))}
       </View>

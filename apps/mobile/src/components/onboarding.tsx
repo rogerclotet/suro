@@ -43,7 +43,7 @@ import {
 } from "@/lib/catppuccin-colors";
 import { useAuthGate, usePersistentQuery } from "@/lib/offline";
 import { useTheme } from "@/theme";
-import { Button, Field, Txt } from "@/ui";
+import { Button, Field, Text } from "@/ui";
 import { Avatar } from "./avatar";
 
 // The feature tour, in the order the mobile bottom bar presents the sections:
@@ -351,12 +351,12 @@ function StepBody({
         <Icon color={t.primary} size={32} />
       </View>
       <View style={{ gap: 8 }}>
-        <Txt size={22} weight="700" style={{ textAlign: "center" }}>
+        <Text size={22} weight="700" style={{ textAlign: "center" }}>
           {title}
-        </Txt>
-        <Txt muted style={{ textAlign: "center", lineHeight: 22 }}>
+        </Text>
+        <Text muted style={{ textAlign: "center", lineHeight: 22 }}>
           {body}
-        </Txt>
+        </Text>
       </View>
     </View>
   );
@@ -386,12 +386,12 @@ function ProfileStep({
     <View style={{ alignItems: "center", gap: 16, paddingVertical: 8 }}>
       <Avatar kind="user" name={name} image={image} color={color} size={72} />
       <View style={{ gap: 8 }}>
-        <Txt size={22} weight="700" style={{ textAlign: "center" }}>
+        <Text size={22} weight="700" style={{ textAlign: "center" }}>
           {title}
-        </Txt>
-        <Txt muted style={{ textAlign: "center", lineHeight: 22 }}>
+        </Text>
+        <Text muted style={{ textAlign: "center", lineHeight: 22 }}>
           {body}
-        </Txt>
+        </Text>
       </View>
       <Field
         value={name}

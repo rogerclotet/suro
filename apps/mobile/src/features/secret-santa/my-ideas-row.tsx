@@ -2,7 +2,7 @@ import { ChevronRight, Lightbulb } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 
 /**
  * Opens the participant's own wish list, styled like the Lists screen's
@@ -48,13 +48,13 @@ export function MyIdeasRow({
         <Lightbulb color={t.primary} size={18} />
       </View>
       <View style={{ flex: 1 }}>
-        <Txt size={15} weight="700">
+        <Text size={15} weight="700">
           {tSanta("myIdeasAction")}
-        </Txt>
+        </Text>
         {count === undefined ? null : (
-          <Txt muted size={13}>
+          <Text muted size={13}>
             {tSanta("myIdeasSummary", { count })}
-          </Txt>
+          </Text>
         )}
       </View>
       <ChevronRight color={t.muted} size={18} />

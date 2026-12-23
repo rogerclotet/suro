@@ -21,7 +21,7 @@ import { useTimeAgo } from "@/lib/datetime";
 import { notePreview } from "@/lib/note-content";
 import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
-import { Fab, Loading, Screen, SelectableText, Txt } from "@/ui";
+import { Fab, Loading, Screen, SelectableText, Text } from "@/ui";
 
 type Note = NonNullable<FunctionReturnType<typeof api.notes.get>>;
 
@@ -134,22 +134,22 @@ function NoteContent({ id, note }: { id: Id<"notes">; note: Note }) {
         <SelectableText size={22} weight="700">
           {note.name}
         </SelectableText>
-        <Txt muted size={12}>
+        <Text muted size={12}>
           {tNotes("updatedAt", { time: timeAgo(note.updatedAt) })}
-        </Txt>
+        </Text>
       </View>
       {lock && (
         <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
-          <Txt muted accessibilityLiveRegion="polite">
+          <Text muted accessibilityLiveRegion="polite">
             {lock.editorName
               ? tNotes("editingBy", { name: lock.editorName })
               : tNotes("editingBySomeone")}
-          </Txt>
+          </Text>
         </View>
       )}
       {isEmpty ? (
         <View style={{ flex: 1, paddingHorizontal: 16, paddingTop: 8 }}>
-          <Txt muted>{tNotes("emptyNote")}</Txt>
+          <Text muted>{tNotes("emptyNote")}</Text>
         </View>
       ) : (
         <NoteHtmlView contents={note.contents} format={note.format} />

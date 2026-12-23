@@ -24,7 +24,7 @@ import {
   Screen,
   SelectableText,
   Sheet,
-  Txt,
+  Text,
 } from "@/ui";
 
 type Template = NonNullable<FunctionReturnType<typeof api.templates.get>>;
@@ -301,11 +301,11 @@ export default function TemplateEditor() {
                   style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
                 >
                   <LayoutTemplate color={t.muted} size={14} />
-                  <Txt muted size={13}>
+                  <Text muted size={13}>
                     {`${tr("templateLabel")} · ${tr("itemCount", {
                       count: template.items.length,
                     })}`}
-                  </Txt>
+                  </Text>
                 </View>
               </View>
               {/* Always-visible no-category entry point with the quick category
@@ -319,19 +319,19 @@ export default function TemplateEditor() {
             </View>
           }
           ListEmptyComponent={
-            <Txt muted style={{ padding: 16 }}>
+            <Text muted style={{ padding: 16 }}>
               {tr("noItems")}
-            </Txt>
+            </Text>
           }
           renderSectionHeader={({ section }) =>
             section.category !== null ? (
-              <Txt
+              <Text
                 muted
                 size={12}
                 style={{ paddingTop: 16, paddingBottom: 4, letterSpacing: 1 }}
               >
                 {section.title.toUpperCase()}
-              </Txt>
+              </Text>
             ) : null
           }
           renderSectionFooter={({ section }) => {
@@ -363,7 +363,7 @@ export default function TemplateEditor() {
                 borderColor: t.border,
               }}
             >
-              <Txt size={16}>{item.name}</Txt>
+              <Text size={16}>{item.name}</Text>
             </Pressable>
           )}
         />
@@ -382,9 +382,9 @@ export default function TemplateEditor() {
       />
 
       <Sheet visible={settingsOpen} onClose={closeSettings}>
-        <Txt size={18} weight="700">
+        <Text size={18} weight="700">
           {tr("templateSettings")}
-        </Txt>
+        </Text>
         {showExport ? (
           <ExportTargetPicker
             templateId={tid}
@@ -463,9 +463,9 @@ function EditTemplateItemSheet({
   const tc = useTranslations("mobile.common");
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {t("editItem")}
-      </Txt>
+      </Text>
       <Field
         placeholder={t("namePlaceholder")}
         value={name}
@@ -478,9 +478,9 @@ function EditTemplateItemSheet({
       />
       <Button title={tc("save")} onPress={onSave} />
       <Pressable onPress={onDelete} style={{ padding: 10 }}>
-        <Txt style={{ textAlign: "center", color: theme.danger }}>
+        <Text style={{ textAlign: "center", color: theme.danger }}>
           {t("deleteItem")}
-        </Txt>
+        </Text>
       </Pressable>
     </Sheet>
   );

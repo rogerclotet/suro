@@ -22,7 +22,7 @@ import {
   Field,
   Loading,
   Sheet,
-  Txt,
+  Text,
   useFabScroll,
 } from "@/ui";
 
@@ -42,12 +42,12 @@ function MonthCardHeading({
 }) {
   return (
     <View style={{ gap: 2 }}>
-      <Txt muted size={11}>
+      <Text muted size={11}>
         {period}
-      </Txt>
-      <Txt size={13} weight="700">
+      </Text>
+      <Text size={13} weight="700">
         {month}
-      </Txt>
+      </Text>
     </View>
   );
 }
@@ -68,21 +68,21 @@ function SoloSpendingLine({ spending }: { spending: SoloSpending }) {
       }}
     >
       <View style={{ flex: 1, gap: 4 }}>
-        <Txt
+        <Text
           selectable={hasDescription}
           size={15}
           weight="700"
           numberOfLines={2}
         >
           {hasDescription ? spending.description : tExp("soloUntitledSpending")}
-        </Txt>
-        <Txt muted size={13}>
+        </Text>
+        <Text muted size={13}>
           {timeAgo(createdAt)}
-        </Txt>
+        </Text>
       </View>
-      <Txt selectable size={15} weight="700">
+      <Text selectable size={15} weight="700">
         {formatMoney(spending.amount, spending.currency)}
-      </Txt>
+      </Text>
     </View>
   );
 }
@@ -133,9 +133,9 @@ function AddSoloSpendingSheet({
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ gap: 12 }}
       >
-        <Txt size={18} weight="700">
+        <Text size={18} weight="700">
           {tExp("newSpending")}
-        </Txt>
+        </Text>
         <Field
           placeholder={tExp("amountPlaceholder")}
           value={amount}
@@ -251,9 +251,9 @@ export default function SoloExpensesView({
                   period={tExp("soloThisMonth")}
                   month={thisMonthLabel}
                 />
-                <Txt selectable size={28} weight="700">
+                <Text selectable size={28} weight="700">
                   {formatMoney(thisMonthTotal)}
-                </Txt>
+                </Text>
               </View>
             </Card>
           </View>
@@ -264,9 +264,9 @@ export default function SoloExpensesView({
                   period={tExp("soloLastMonth")}
                   month={lastMonthLabel}
                 />
-                <Txt selectable size={28} weight="700">
+                <Text selectable size={28} weight="700">
                   {formatMoney(lastMonthTotal)}
-                </Txt>
+                </Text>
               </View>
             </Card>
           </View>
@@ -305,18 +305,18 @@ export default function SoloExpensesView({
           </View>
         </View>
 
-        <Txt size={17} weight="700">
+        <Text size={17} weight="700">
           {tExp("soloRecentSpendings")}
-        </Txt>
+        </Text>
 
         {potId === null ? (
           failedAttempt === attempt && (
             <View
               style={{ alignItems: "center", gap: 12, paddingVertical: 24 }}
             >
-              <Txt muted style={{ textAlign: "center" }}>
+              <Text muted style={{ textAlign: "center" }}>
                 {tExp("soloSetupFailed")}
-              </Txt>
+              </Text>
               <Button
                 variant="ghost"
                 title={tCommon("tryAgain")}
@@ -325,9 +325,9 @@ export default function SoloExpensesView({
             </View>
           )
         ) : spendings.length === 0 ? (
-          <Txt muted style={{ textAlign: "center", paddingVertical: 24 }}>
+          <Text muted style={{ textAlign: "center", paddingVertical: 24 }}>
             {tExp("soloNoSpendings")}
-          </Txt>
+          </Text>
         ) : (
           <View>
             {(solo?.spendings ?? []).map((spending, index) => (

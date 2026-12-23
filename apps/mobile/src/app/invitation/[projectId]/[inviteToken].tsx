@@ -12,7 +12,7 @@ import {
   invitationRoute,
   rememberPendingInvitation,
 } from "@/lib/pending-invitation";
-import { Button, Center, Loading, Screen, Txt } from "@/ui";
+import { Button, Center, Loading, Screen, Text } from "@/ui";
 
 /**
  * Deep-link target for an invite (suro://invitation/<projectId>/<inviteToken>),
@@ -41,9 +41,9 @@ export default function InvitationScreen() {
       <Screen>
         <Center>
           <View style={{ gap: 16, padding: 24, alignItems: "center" }}>
-            <Txt size={18} weight="700" style={{ textAlign: "center" }}>
+            <Text size={18} weight="700" style={{ textAlign: "center" }}>
               {t("loginPrompt")}
-            </Txt>
+            </Text>
             <Button
               title={t("accept")}
               onPress={() => {
@@ -99,9 +99,9 @@ function Invite({
     return (
       <Screen>
         <Center>
-          <Txt size={18} weight="700">
+          <Text size={18} weight="700">
             {t("invalidTitle")}
-          </Txt>
+          </Text>
         </Center>
       </Screen>
     );
@@ -139,12 +139,12 @@ function Invite({
             color={preview.color}
             size={72}
           />
-          <Txt size={24} weight="700">
+          <Text size={24} weight="700">
             {preview.name}
-          </Txt>
+          </Text>
         </View>
         <View style={{ gap: 10 }}>
-          <Txt muted>{t("participants")}</Txt>
+          <Text muted>{t("participants")}</Text>
           {preview.members.map((member) => (
             <View
               key={member._id}
@@ -157,7 +157,7 @@ function Invite({
                 color={member.avatarColor}
                 size={28}
               />
-              <Txt>{member.name ?? ""}</Txt>
+              <Text>{member.name ?? ""}</Text>
             </View>
           ))}
         </View>

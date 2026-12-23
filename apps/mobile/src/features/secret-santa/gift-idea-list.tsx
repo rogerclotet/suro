@@ -3,7 +3,7 @@ import { ExternalLink } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { Linking, Pressable, View } from "react-native";
 import { useTheme } from "@/theme";
-import { SelectableText, Txt } from "@/ui";
+import { SelectableText, Text } from "@/ui";
 import { Divider } from "./layout";
 import type { GiftIdea } from "./types";
 
@@ -41,7 +41,7 @@ function GiftIdeaRow({
 }) {
   const t = useTheme();
   const { url } = giftIdea;
-  const IdeaText = onPress ? Txt : SelectableText;
+  const IdeaText = onPress ? Text : SelectableText;
   const content: ReactNode = (
     <View style={{ gap: 2 }}>
       <IdeaText size={16} weight="700">
@@ -72,14 +72,14 @@ function GiftIdeaRow({
           })}
         >
           <ExternalLink color={t.primary} size={14} />
-          <Txt
+          <Text
             size={13}
             weight="700"
             numberOfLines={1}
             style={{ color: t.primary, flexShrink: 1 }}
           >
             {giftLinkLabel(url)}
-          </Txt>
+          </Text>
         </Pressable>
       ) : null}
     </View>

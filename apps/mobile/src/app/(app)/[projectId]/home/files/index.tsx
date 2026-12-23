@@ -16,7 +16,7 @@ import {
 import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { useUploadFile } from "@/lib/use-upload-file";
-import { Button, Fab, Loading, Screen, Txt, useFabScroll } from "@/ui";
+import { Button, Fab, Loading, Screen, Text, useFabScroll } from "@/ui";
 
 export default function Files() {
   const pid = useProjectId();
@@ -74,7 +74,7 @@ export default function Files() {
           )}
           {files.length === 0 && !pending ? (
             <View style={{ paddingVertical: 24, alignItems: "center" }}>
-              <Txt muted>{tFiles("empty")}</Txt>
+              <Text muted>{tFiles("empty")}</Text>
             </View>
           ) : (
             <FileGallery files={files} pending={pending} />

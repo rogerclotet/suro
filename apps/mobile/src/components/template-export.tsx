@@ -7,7 +7,7 @@ import { Pressable, ScrollView, View } from "react-native";
 import { useTranslations } from "@/i18n";
 import { usePersistentQuery } from "@/lib/offline";
 import { useTheme } from "@/theme";
-import { Button, Txt } from "@/ui";
+import { Button, Text } from "@/ui";
 
 type Project = FunctionReturnType<typeof api.projects.listMine>[number];
 
@@ -47,13 +47,13 @@ export function ExportTargetPicker({
 
   return (
     <>
-      <Txt muted size={13}>
+      <Text muted size={13}>
         {tr("exportToGroup")}
-      </Txt>
+      </Text>
       {otherProjects.length === 0 ? (
-        <Txt muted style={{ paddingVertical: 8 }}>
+        <Text muted style={{ paddingVertical: 8 }}>
           {tr("noOtherGroups")}
-        </Txt>
+        </Text>
       ) : (
         <ScrollView style={{ maxHeight: 260 }}>
           <View style={{ gap: 8 }}>
@@ -74,9 +74,9 @@ export function ExportTargetPicker({
                   backgroundColor: pressed ? t.border : t.inputBg,
                 })}
               >
-                <Txt size={15} style={{ flex: 1 }}>
+                <Text size={15} style={{ flex: 1 }}>
                   {project.name}
-                </Txt>
+                </Text>
                 <ChevronRight color={t.muted} size={18} />
               </Pressable>
             ))}

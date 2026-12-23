@@ -8,7 +8,7 @@ import { unreadCount } from "@/lib/notification-routing";
 import { useUnreadNotifications } from "@/lib/notifications";
 import { useProjectId } from "@/lib/project-id";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 
 function SectionChip({
   label,
@@ -41,9 +41,9 @@ function SectionChip({
       })}
     >
       <Icon color={t.primary} size={14} />
-      <Txt weight="700" size={13} numberOfLines={1}>
+      <Text weight="700" size={13} numberOfLines={1}>
         {label}
-      </Txt>
+      </Text>
       <UnreadBadge count={count} />
     </Pressable>
   );

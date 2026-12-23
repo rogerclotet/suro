@@ -4,7 +4,7 @@ import { Animated, Easing, Pressable, View } from "react-native";
 import { Avatar } from "@/components/avatar";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 import type { Person } from "./types";
 
 const HALF_FLIP_MS = 220;
@@ -103,14 +103,14 @@ export function RevealCard({
                 color={person.avatarColor}
                 size={120}
               />
-              <Txt
+              <Text
                 size={22}
                 weight="700"
                 numberOfLines={2}
                 style={{ color: t.primary, textAlign: "center" }}
               >
                 {name}
-              </Txt>
+              </Text>
             </>
           ) : (
             <>
@@ -128,12 +128,12 @@ export function RevealCard({
                 }}
               />
               <Gift color={t.onPrimary} size={84} strokeWidth={1.5} />
-              <Txt
+              <Text
                 size={15}
                 style={{ color: t.onPrimary, textAlign: "center" }}
               >
                 {tSanta("tapToReveal")}
-              </Txt>
+              </Text>
             </>
           )}
         </View>

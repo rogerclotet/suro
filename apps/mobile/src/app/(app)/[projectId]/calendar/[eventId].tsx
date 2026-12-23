@@ -57,7 +57,7 @@ import {
   Screen,
   SelectableText,
   Sheet,
-  Txt,
+  Text,
 } from "@/ui";
 
 type LinkKind = "list" | "note" | "pot";
@@ -292,9 +292,9 @@ export default function EventDetail() {
                 <Share2 color={t.primary} size={20} />
               </Pressable>
               <Pressable onPress={() => setSettingsOpen(true)} hitSlop={8}>
-                <Txt size={20} style={{ color: t.primary }}>
+                <Text size={20} style={{ color: t.primary }}>
                   ⋯
-                </Txt>
+                </Text>
               </Pressable>
             </View>
           ),
@@ -311,9 +311,9 @@ export default function EventDetail() {
           </SelectableText>
           <SelectableText muted>{formatRange(event)}</SelectableText>
           {remaining ? (
-            <Txt size={15} style={{ color: t.primary }}>
+            <Text size={15} style={{ color: t.primary }}>
               {remaining}
-            </Txt>
+            </Text>
           ) : null}
         </View>
 
@@ -377,9 +377,9 @@ export default function EventDetail() {
                   style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
                 >
                   <ListTodo color={t.text} size={20} />
-                  <Txt size={18} weight="700">
+                  <Text size={18} weight="700">
                     {kindOrName(linkedList.name, tCal("list"))}
-                  </Txt>
+                  </Text>
                 </View>
                 <ListChecklist
                   listId={linkedList._id}
@@ -479,9 +479,9 @@ export default function EventDetail() {
         onClose={() => setSettingsOpen(false)}
         onClosed={runPendingSheet}
       >
-        <Txt size={18} weight="700">
+        <Text size={18} weight="700">
           {tCal("eventOptions")}
-        </Txt>
+        </Text>
         <Button
           title={tCal("editEvent")}
           onPress={() => {
@@ -653,20 +653,20 @@ function CreatePotMembersSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tExp("choosePotMembers")}
-      </Txt>
+      </Text>
       {members === undefined ? (
         <Loading />
       ) : tooFew ? (
-        <Txt muted style={{ paddingVertical: 8 }}>
+        <Text muted style={{ paddingVertical: 8 }}>
           {tCal("expenseNeedsMembers")}
-        </Txt>
+        </Text>
       ) : (
         <>
-          <Txt muted size={13}>
+          <Text muted size={13}>
             {tExp("members", { count: chosen.size })}
-          </Txt>
+          </Text>
           <ScrollView
             style={{ maxHeight: 260 }}
             contentContainerStyle={{ gap: 8 }}
@@ -694,13 +694,13 @@ function CreatePotMembersSheet({
                     color={member.avatarColor}
                     size={28}
                   />
-                  <Txt style={{ flex: 1 }} numberOfLines={1}>
+                  <Text style={{ flex: 1 }} numberOfLines={1}>
                     {member.name ?? tc("member")}
-                  </Txt>
+                  </Text>
                   {on ? (
-                    <Txt weight="700" style={{ color: t.primary }}>
+                    <Text weight="700" style={{ color: t.primary }}>
                       ✓
-                    </Txt>
+                    </Text>
                   ) : null}
                 </Pressable>
               );
@@ -792,9 +792,9 @@ function AddChip({
       })}
     >
       <Icon color={t.muted} size={14} />
-      <Txt muted size={13}>
+      <Text muted size={13}>
         {label}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }
@@ -827,9 +827,9 @@ function SheetAction({
       })}
     >
       <Icon color={color} size={20} />
-      <Txt size={16} style={{ color }}>
+      <Text size={16} style={{ color }}>
         {label}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }
@@ -860,12 +860,12 @@ function LinkedCard({
           onPress={onPress}
           style={({ pressed }) => ({ flex: 1, opacity: pressed ? 0.7 : 1 })}
         >
-          <Txt size={16} weight="700">
+          <Text size={16} weight="700">
             {name}
-          </Txt>
-          <Txt muted size={13} numberOfLines={2}>
+          </Text>
+          <Text muted size={13} numberOfLines={2}>
             {subtitle}
-          </Txt>
+          </Text>
         </Pressable>
         {onUnlink ? (
           <Pressable
@@ -907,13 +907,13 @@ function LinkExistingSheet({
   const t = useTheme();
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {title}
-      </Txt>
+      </Text>
       {candidates.length === 0 ? (
-        <Txt muted style={{ paddingVertical: 8 }}>
+        <Text muted style={{ paddingVertical: 8 }}>
           {emptyLabel}
-        </Txt>
+        </Text>
       ) : (
         <ScrollView style={{ maxHeight: 320 }}>
           {candidates.map((candidate, index) => {
@@ -933,12 +933,12 @@ function LinkExistingSheet({
                 })}
               >
                 <Icon color={t.muted} size={18} />
-                <Txt size={16} style={{ flex: 1 }} numberOfLines={1}>
+                <Text size={16} style={{ flex: 1 }} numberOfLines={1}>
                   {candidate.name}
-                </Txt>
-                <Txt muted size={12}>
+                </Text>
+                <Text muted size={12}>
                   {typeLabel(candidate.kind)}
-                </Txt>
+                </Text>
               </Pressable>
             );
           })}

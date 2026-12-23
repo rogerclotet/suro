@@ -18,7 +18,7 @@ import { localizeGroupPath } from "@/lib/group-paths";
 import { usePersistentQuery } from "@/lib/offline";
 import { webUrl } from "@/lib/urls";
 import { useTheme } from "@/theme";
-import { Button, Field, Loading, Screen, Sheet, Txt } from "@/ui";
+import { Button, Field, Loading, Screen, Sheet, Text } from "@/ui";
 
 /** Group settings, with administration reserved for the group's creator. */
 export default function GroupSettings() {
@@ -110,10 +110,10 @@ function ManageGroup({
       {isCreator ? <Editor project={project} /> : null}
 
       <View style={{ gap: 8 }}>
-        <Txt size={16} weight="700">
+        <Text size={16} weight="700">
           {t("inviteTitle")}
-        </Txt>
-        <Txt muted>{t("inviteDescription")}</Txt>
+        </Text>
+        <Text muted>{t("inviteDescription")}</Text>
         <Button title={t("share")} onPress={shareInvite} />
       </View>
 
@@ -176,9 +176,9 @@ function GroupMembers({
   }
   return (
     <View style={{ gap: 8 }}>
-      <Txt size={16} weight="700">
+      <Text size={16} weight="700">
         {t("membersTitle")}
-      </Txt>
+      </Text>
       {members.map((member) => (
         <View
           key={member._id}
@@ -198,11 +198,11 @@ function GroupMembers({
             color={member.avatarColor}
             size={34}
           />
-          <Txt style={{ flex: 1 }}>{member.name ?? t("unnamedMember")}</Txt>
+          <Text style={{ flex: 1 }}>{member.name ?? t("unnamedMember")}</Text>
           {member._id === project.createdBy ? (
-            <Txt muted size={12}>
+            <Text muted size={12}>
               {t("administrator")}
-            </Txt>
+            </Text>
           ) : isCreator ? (
             <Pressable
               accessibilityRole="button"
@@ -264,11 +264,11 @@ function DeleteGroup({ project }: { project: Doc<"projects"> }) {
         }}
       >
         <View style={{ padding: 20, gap: 16 }}>
-          <Txt size={22} weight="700">
+          <Text size={22} weight="700">
             {t("deleteConfirmTitle")}
-          </Txt>
-          <Txt muted>{t("deleteDataWarning")}</Txt>
-          <Txt>{t("deleteNameInstruction", { name: project.name })}</Txt>
+          </Text>
+          <Text muted>{t("deleteDataWarning")}</Text>
+          <Text>{t("deleteNameInstruction", { name: project.name })}</Text>
           <Field
             accessibilityLabel={t("deleteNameLabel")}
             value={confirmationName}
@@ -337,16 +337,16 @@ function Editor({ project }: { project: Doc<"projects"> }) {
   return (
     <>
       <View style={{ gap: 8 }}>
-        <Txt size={16} weight="700">
+        <Text size={16} weight="700">
           {t("groupImage")}
-        </Txt>
+        </Text>
         <GroupImage project={project} />
       </View>
 
       <View style={{ gap: 8 }}>
-        <Txt size={16} weight="700">
+        <Text size={16} weight="700">
           {t("name")}
-        </Txt>
+        </Text>
         <Field
           value={name}
           onChangeText={setName}
@@ -365,9 +365,9 @@ function Editor({ project }: { project: Doc<"projects"> }) {
       </View>
 
       <View style={{ gap: 8 }}>
-        <Txt size={16} weight="700">
+        <Text size={16} weight="700">
           {t("color")}
-        </Txt>
+        </Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
           {CATPPUCCIN_COLOR_KEYS.map((key) => {
             const swatch = CATPPUCCIN_COLORS[key];
@@ -520,9 +520,9 @@ function ImageAction({
       })}
     >
       <Icon color={theme.primary} size={16} />
-      <Txt size={14} style={{ color: theme.primary }}>
+      <Text size={14} style={{ color: theme.primary }}>
         {label}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }

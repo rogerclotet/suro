@@ -28,7 +28,7 @@ import {
   Loading,
   Screen,
   Sheet,
-  Txt,
+  Text,
 } from "@/ui";
 
 /**
@@ -228,9 +228,9 @@ function SettingsSheet({
   const tc = useTranslations("mobile.common");
   return (
     <Sheet visible={visible} onClose={onClose} onClosed={onClosed}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tl("listSettings")}
-      </Txt>
+      </Text>
       <Field
         placeholder={tl("namePlaceholder")}
         value={name}
@@ -325,9 +325,9 @@ function ImportTemplatesSheet({
         onClose();
       }}
     >
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tl("importTemplates")}
-      </Txt>
+      </Text>
       {templates && templates.length > 0 ? (
         <ScrollView style={{ maxHeight: 260 }}>
           {templates.map((template) => (
@@ -345,16 +345,16 @@ function ImportTemplatesSheet({
                 onValueChange={() => toggle(template._id)}
                 trackColor={{ true: t.primary, false: t.border }}
               />
-              <Txt style={{ flex: 1 }}>
+              <Text style={{ flex: 1 }}>
                 {template.name} ({template.items.length})
-              </Txt>
+              </Text>
             </View>
           ))}
         </ScrollView>
       ) : (
-        <Txt muted style={{ paddingVertical: 8 }}>
+        <Text muted style={{ paddingVertical: 8 }}>
           {tl("noTemplates")}
-        </Txt>
+        </Text>
       )}
       <Button
         title={busy ? tl("importing") : tl("importSelected")}

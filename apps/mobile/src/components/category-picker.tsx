@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Field, Txt } from "@/ui";
+import { Field, Text } from "@/ui";
 
 /** Autocomplete suggestion row (`_id` is only used as a stable list key). */
 export type PickerCategory = { _id: Id<"categories">; name: string };
@@ -99,9 +99,9 @@ export function CategoryPickerPanel({
         keyboardShouldPersistTaps="handled"
       >
         {trimmedQuery !== "" && !hasCategoryRows ? (
-          <Txt muted size={14} style={{ padding: 10 }}>
+          <Text muted size={14} style={{ padding: 10 }}>
             {tcat("noResults")}
-          </Txt>
+          </Text>
         ) : null}
         {rows.map((row) => {
           const key =
@@ -137,7 +137,7 @@ export function CategoryPickerPanel({
                   style={{ opacity: isSelected ? 1 : 0 }}
                 />
               )}
-              <Txt
+              <Text
                 size={15}
                 numberOfLines={1}
                 style={{
@@ -146,7 +146,7 @@ export function CategoryPickerPanel({
                 }}
               >
                 {label}
-              </Txt>
+              </Text>
             </Pressable>
           );
         })}
@@ -200,9 +200,9 @@ export function CategoryPicker({
         }}
       >
         <Tag color={t.muted} size={16} />
-        <Txt style={{ flex: 1 }} muted={value === null} numberOfLines={1}>
+        <Text style={{ flex: 1 }} muted={value === null} numberOfLines={1}>
           {value ?? tcat("noCategory")}
-        </Txt>
+        </Text>
         <ChevronDown color={t.muted} size={16} />
       </Pressable>
 

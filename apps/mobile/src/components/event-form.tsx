@@ -30,7 +30,7 @@ import { useLocale, useTranslations } from "@/i18n";
 import { useMediumDate } from "@/lib/datetime";
 import { inclusiveDayCount, sameDay, startOfDay } from "@/lib/event-dates";
 import { useTheme, useThemePreference } from "@/theme";
-import { Button, Field, Segmented, Sheet, Txt } from "@/ui";
+import { Button, Field, Segmented, Sheet, Text } from "@/ui";
 
 const SCREEN_HEIGHT = Dimensions.get("window").height;
 
@@ -161,10 +161,10 @@ export function EventForm({
     <Sheet visible={visible} onClose={onClose}>
       {picker ? (
         <View style={{ gap: 12 }}>
-          <Txt size={18} weight="700">
+          <Text size={18} weight="700">
             {tCalendar(picker.endpoint === "from" ? "startTime" : "endTime")} ·{" "}
             {mediumDate(draft.dates[picker.endpoint])}
-          </Txt>
+          </Text>
           <DateTimePicker
             display="spinner"
             mode="time"
@@ -198,9 +198,9 @@ export function EventForm({
           contentContainerStyle={{ gap: 12, paddingBottom: 8 }}
           showsVerticalScrollIndicator={false}
         >
-          <Txt size={18} weight="700">
+          <Text size={18} weight="700">
             {title}
-          </Txt>
+          </Text>
           <Field
             placeholder={tForm("namePlaceholder")}
             value={name}
@@ -273,9 +273,9 @@ export function EventForm({
                   borderColor: t.border,
                 }}
               >
-                <Txt size={13} weight="700" muted>
+                <Text size={13} weight="700" muted>
                   {tCalendar("duration")}
-                </Txt>
+                </Text>
                 <View style={{ flexDirection: "row", gap: 8 }}>
                   {EVENT_DURATIONS.map((minutes) => {
                     const selected = duration === minutes;
@@ -303,13 +303,13 @@ export function EventForm({
                             : "transparent",
                         }}
                       >
-                        <Txt
+                        <Text
                           weight="700"
                           size={14}
                           style={{ color: selected ? t.primary : t.text }}
                         >
                           {tCalendar(`duration${minutes}`)}
-                        </Txt>
+                        </Text>
                       </Pressable>
                     );
                   })}
@@ -317,13 +317,13 @@ export function EventForm({
               </View>
             )}
             <View style={{ padding: 8 }}>
-              <Txt
+              <Text
                 muted
                 size={12}
                 style={{ paddingHorizontal: 4, paddingBottom: 6 }}
               >
                 {tForm("pickHint")}
-              </Txt>
+              </Text>
               <MonthGrid
                 month={pickerMonth}
                 onChangeMonth={setPickerMonth}
@@ -400,21 +400,21 @@ function EndpointRow({
           borderLeftColor: active ? t.primary : "transparent",
         }}
       >
-        <Txt
+        <Text
           size={12}
           weight="700"
           style={{ color: active ? t.primary : t.muted, letterSpacing: 0.4 }}
         >
           {label.toUpperCase()}
-        </Txt>
-        <Txt size={16} weight="700">
+        </Text>
+        <Text size={16} weight="700">
           {dateText}
-        </Txt>
+        </Text>
       </Pressable>
       {span && (
-        <Txt size={13} weight="700" style={{ color: t.primary }}>
+        <Text size={13} weight="700" style={{ color: t.primary }}>
           {span}
-        </Txt>
+        </Text>
       )}
       {time &&
         (Platform.OS === "web" ? (
@@ -444,13 +444,13 @@ function EndpointRow({
             }}
           >
             <Clock size={16} color={t.primary} />
-            <Txt
+            <Text
               size={17}
               weight="700"
               style={{ fontVariant: ["tabular-nums"] }}
             >
               {clock}
-            </Txt>
+            </Text>
           </Pressable>
         ))}
     </View>

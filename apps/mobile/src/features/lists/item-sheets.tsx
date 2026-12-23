@@ -4,7 +4,7 @@ import { CategoryPicker } from "@/components/category-picker";
 import { type TaskDraft, TaskFieldsEditor } from "@/components/task-fields";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Button, Field, Sheet, Txt } from "@/ui";
+import { Button, Field, Sheet, Text } from "@/ui";
 import type { Category } from "./types";
 
 const SCREEN_HEIGHT = Dimensions.get("window").height;
@@ -27,9 +27,9 @@ export function NewCategorySheet({
   const tc = useTranslations("mobile.common");
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tl("newCategoryTitle")}
-      </Txt>
+      </Text>
       <Field
         placeholder={tl("newCategoryPlaceholder")}
         value={name}
@@ -94,9 +94,9 @@ export function ItemSheet({
         style={{ maxHeight: SCREEN_HEIGHT * 0.66 }}
         contentContainerStyle={{ gap: 12 }}
       >
-        <Txt size={18} weight="700">
+        <Text size={18} weight="700">
           {tl("editItem")}
-        </Txt>
+        </Text>
         <Field
           placeholder={tl("namePlaceholder")}
           value={name}
@@ -128,9 +128,9 @@ export function ItemSheet({
           disabled={submitting}
           style={{ padding: 10 }}
         >
-          <Txt style={{ textAlign: "center", color: t.danger }}>
+          <Text style={{ textAlign: "center", color: t.danger }}>
             {tl("deleteItem")}
-          </Txt>
+          </Text>
         </Pressable>
       </ScrollView>
     </Sheet>

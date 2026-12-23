@@ -8,7 +8,7 @@ import { TimeStepper } from "@/components/time-stepper";
 import { useTranslations } from "@/i18n";
 import { useLongDate } from "@/lib/datetime";
 import { useTheme } from "@/theme";
-import { Button, Field, Section, Sheet, Txt } from "@/ui";
+import { Button, Field, Section, Sheet, Text } from "@/ui";
 import {
   type DraftError,
   draftError,
@@ -92,9 +92,9 @@ export function SecretSantaFormSheet({
         contentContainerStyle={{ gap: 16, paddingBottom: 8 }}
         showsVerticalScrollIndicator={false}
       >
-        <Txt size={18} weight="700">
+        <Text size={18} weight="700">
           {title}
-        </Txt>
+        </Text>
         <View style={{ gap: 8 }}>
           <Field
             placeholder={tc("name")}
@@ -126,9 +126,9 @@ export function SecretSantaFormSheet({
                 padding: 12,
               }}
             >
-              <Txt size={16} weight="700" style={{ flex: 1 }}>
+              <Text size={16} weight="700" style={{ flex: 1 }}>
                 {longDate(draft.day)}
-              </Txt>
+              </Text>
               {draft.allDay ? null : (
                 <TimeStepper
                   value={draft.time}
@@ -154,7 +154,7 @@ export function SecretSantaFormSheet({
               justifyContent: "space-between",
             }}
           >
-            <Txt size={15}>{tSanta("allDayLabel")}</Txt>
+            <Text size={15}>{tSanta("allDayLabel")}</Text>
             <Switch
               value={draft.allDay}
               onValueChange={(allDay) => change({ allDay })}
@@ -166,9 +166,9 @@ export function SecretSantaFormSheet({
         <Section label={tSanta("priceRangeLabel")} hint={tSanta("budgetHint")}>
           <View style={{ flexDirection: "row", gap: 8 }}>
             <View style={{ flex: 1, gap: 4 }}>
-              <Txt muted size={12}>
+              <Text muted size={12}>
                 {tSanta("budgetMinPlaceholder")}
-              </Txt>
+              </Text>
               <Field
                 placeholder="0"
                 value={draft.budgetMin}
@@ -177,9 +177,9 @@ export function SecretSantaFormSheet({
               />
             </View>
             <View style={{ flex: 1, gap: 4 }}>
-              <Txt muted size={12}>
+              <Text muted size={12}>
                 {tSanta("budgetMaxPlaceholder")}
-              </Txt>
+              </Text>
               <Field
                 placeholder="0"
                 value={draft.budgetMax}
@@ -225,9 +225,9 @@ export function SecretSantaFormSheet({
                     color={member.avatarColor}
                     size={32}
                   />
-                  <Txt style={{ flex: 1 }} numberOfLines={1}>
+                  <Text style={{ flex: 1 }} numberOfLines={1}>
                     {member.name ?? tSanta("unnamedMember")}
-                  </Txt>
+                  </Text>
                   <View
                     // Remount on toggle: Android drops the corner radius when
                     // a mounted view's background color changes.
@@ -254,9 +254,9 @@ export function SecretSantaFormSheet({
         </Section>
 
         {touched && error !== null && error !== "name" ? (
-          <Txt size={13} style={{ color: t.danger }}>
+          <Text size={13} style={{ color: t.danger }}>
             {tSanta(ERROR_KEYS[error])}
-          </Txt>
+          </Text>
         ) : null}
         <Button
           title={busy ? tc("saving") : submitLabel}

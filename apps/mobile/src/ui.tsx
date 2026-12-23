@@ -20,6 +20,7 @@ import {
   Modal,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Text as NativeText,
   PanResponder,
   Platform,
   Pressable,
@@ -28,7 +29,6 @@ import {
   type ScrollViewProps,
   type StyleProp,
   StyleSheet,
-  Text,
   TextInput,
   type TextInputInstance,
   type TextInputProps,
@@ -657,7 +657,7 @@ function useTextStyle({
   };
 }
 
-export function Txt({
+export function Text({
   muted,
   display,
   size,
@@ -667,7 +667,7 @@ export function Txt({
   ...rest
 }: TextProps & Typography) {
   const base = useTextStyle({ muted, display, size, weight, strike });
-  return <Text {...rest} style={[base, style]} />;
+  return <NativeText {...rest} style={[base, style]} />;
 }
 
 /** Standalone, read-only content where a long press can select a range. */
@@ -692,9 +692,9 @@ export function SelectableText({
     );
   }
   return (
-    <Text selectable style={[base, style]}>
+    <NativeText selectable style={[base, style]}>
       {children}
-    </Text>
+    </NativeText>
   );
 }
 
@@ -728,7 +728,7 @@ export function Button({
         },
       ]}
     >
-      <Text
+      <NativeText
         style={{
           ...DISPLAY_FONT,
           fontSize: 16,
@@ -737,7 +737,7 @@ export function Button({
         }}
       >
         {title}
-      </Text>
+      </NativeText>
     </Pressable>
   );
 }
@@ -787,9 +787,9 @@ export function IconAction({
       })}
     >
       <Icon color={color} size={20} fill={active ? color : "none"} />
-      <Txt size={11} numberOfLines={1} style={{ color, textAlign: "center" }}>
+      <Text size={11} numberOfLines={1} style={{ color, textAlign: "center" }}>
         {caption}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }
@@ -828,14 +828,14 @@ export function Segmented({ options }: { options: SegmentedOption[] }) {
             {Icon ? (
               <Icon color={option.active ? t.onPrimary : t.text} size={16} />
             ) : null}
-            <Txt
+            <Text
               size={14}
               display
               weight={option.active ? "700" : "400"}
               style={{ color: option.active ? t.onPrimary : t.text }}
             >
               {option.label}
-            </Txt>
+            </Text>
           </Pressable>
         );
       })}
@@ -855,14 +855,14 @@ export function Section({
 }) {
   return (
     <View style={{ gap: 8 }}>
-      <Txt size={16} display weight="700">
+      <Text size={16} display weight="700">
         {label}
-      </Txt>
+      </Text>
       {children}
       {hint ? (
-        <Txt muted size={13} style={{ fontStyle: "italic" }}>
+        <Text muted size={13} style={{ fontStyle: "italic" }}>
           {hint}
-        </Txt>
+        </Text>
       ) : null}
     </View>
   );

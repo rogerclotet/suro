@@ -12,7 +12,7 @@ import { useTimeAgo } from "@/lib/datetime";
 import { isBlankHtml, toEditorHtml } from "@/lib/note-content";
 import { useNoteEditLock } from "@/lib/use-note-edit-lock";
 import { DISPLAY_FONT, useTheme } from "@/theme";
-import { Loading, Screen, Txt } from "@/ui";
+import { Loading, Screen, Text } from "@/ui";
 
 type Note = NonNullable<FunctionReturnType<typeof api.notes.get>>;
 
@@ -68,7 +68,7 @@ function LockedNoteEditor({
     return (
       <Screen>
         <Stack.Screen options={{ title: note.name }} />
-        <Txt style={{ padding: 16 }}>
+        <Text style={{ padding: 16 }}>
           {tNotes(
             lock.kind === "loading"
               ? "startingEdit"
@@ -76,7 +76,7 @@ function LockedNoteEditor({
                 ? "lockError"
                 : "editingBySomeone",
           )}
-        </Txt>
+        </Text>
       </Screen>
     );
   }
@@ -188,9 +188,9 @@ function NoteEditorContent({
     <Screen>
       <Stack.Screen options={{ title: name || note.name }} />
       {!canEdit && (
-        <Txt accessibilityRole="alert" style={{ padding: 16 }}>
+        <Text accessibilityRole="alert" style={{ padding: 16 }}>
           {tNotes("lockLost")}
-        </Txt>
+        </Text>
       )}
       <View style={{ flex: 1 }}>
         <View
@@ -213,9 +213,9 @@ function NoteEditorContent({
               color: t.text,
             }}
           />
-          <Txt muted size={12}>
+          <Text muted size={12}>
             {statusLabel}
-          </Txt>
+          </Text>
         </View>
         <NoteRichEditor
           content={toEditorHtml(note.contents, note.format)}

@@ -38,7 +38,7 @@ import { useProjectId } from "@/lib/project-id";
 import { attachedRoute, eventRoute } from "@/lib/tab-routes";
 import { useTodayAnchor } from "@/lib/use-today-anchor";
 import { useTheme } from "@/theme";
-import { Loading, ProgressBar, Screen, Txt } from "@/ui";
+import { Loading, ProgressBar, Screen, Text } from "@/ui";
 
 type ActiveList = NonNullable<
   ReturnType<typeof useOfflineListsOverview>
@@ -74,9 +74,9 @@ function Panel({
         }}
       >
         <Icon color={t.primary} size={15} />
-        <Txt weight="700" size={14} style={{ flex: 1 }}>
+        <Text weight="700" size={14} style={{ flex: 1 }}>
           {title}
-        </Txt>
+        </Text>
         {seeAllHref ? (
           <Pressable
             onPress={() => router.navigate(seeAllHref)}
@@ -88,9 +88,9 @@ function Panel({
               opacity: pressed ? 0.6 : 1,
             })}
           >
-            <Txt size={13} style={{ color: t.primary }}>
+            <Text size={13} style={{ color: t.primary }}>
               {seeAllLabel}
-            </Txt>
+            </Text>
             <ChevronRight color={t.primary} size={16} />
           </Pressable>
         ) : null}
@@ -102,9 +102,9 @@ function Panel({
 
 function EmptyState({ text }: { text: string }) {
   return (
-    <Txt muted size={13} style={{ textAlign: "center", paddingVertical: 32 }}>
+    <Text muted size={13} style={{ textAlign: "center", paddingVertical: 32 }}>
       {text}
-    </Txt>
+    </Text>
   );
 }
 
@@ -140,9 +140,9 @@ function InlineStat({
       })}
     >
       <Icon color={t.primary} size={14} />
-      <Txt weight="700" size={14}>
+      <Text weight="700" size={14}>
         {count}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }
@@ -176,14 +176,14 @@ function HeroHeader({
         borderBottomColor: t.border,
       }}
     >
-      <Txt
+      <Text
         weight="700"
         size={20}
         numberOfLines={1}
         style={{ flex: 1, flexShrink: 1 }}
       >
         {dateLabel}
-      </Txt>
+      </Text>
       <View
         style={{
           flexDirection: "row",
@@ -198,9 +198,9 @@ function HeroHeader({
           label={eventsLabel}
           onPress={onEvents}
         />
-        <Txt muted size={14}>
+        <Text muted size={14}>
           ·
-        </Txt>
+        </Text>
         <InlineStat
           icon={CheckSquare}
           count={taskCount}
@@ -261,12 +261,12 @@ function BalanceLine({
       <Wallet color={t.primary} size={18} />
       <View style={{ flex: 1, gap: 2 }}>
         {lines.length === 0 ? (
-          <Txt size={14}>{tHome("balanceSettled")}</Txt>
+          <Text size={14}>{tHome("balanceSettled")}</Text>
         ) : (
           lines.map((line) => (
-            <Txt key={line} size={14} weight="700">
+            <Text key={line} size={14} weight="700">
               {line}
-            </Txt>
+            </Text>
           ))
         )}
       </View>
@@ -299,13 +299,13 @@ function EventDateBadge({
           justifyContent: "center",
         }}
       >
-        <Txt
+        <Text
           weight="700"
           size={10}
           style={{ color: t.onPrimary, letterSpacing: 0.5 }}
         >
           {todayLabel.toUpperCase()}
-        </Txt>
+        </Text>
       </View>
     );
   }
@@ -325,12 +325,12 @@ function EventDateBadge({
         justifyContent: "center",
       }}
     >
-      <Txt weight="700" size={18}>
+      <Text weight="700" size={18}>
         {day}
-      </Txt>
-      <Txt muted size={10} style={{ letterSpacing: 0.5 }}>
+      </Text>
+      <Text muted size={10} style={{ letterSpacing: 0.5 }}>
         {month.toUpperCase()}
-      </Txt>
+      </Text>
     </View>
   );
 }
@@ -380,18 +380,18 @@ function EventCard({
       />
       <View style={{ flex: 1 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Txt weight="700" numberOfLines={1} style={{ flexShrink: 1 }}>
+          <Text weight="700" numberOfLines={1} style={{ flexShrink: 1 }}>
             {event.name}
-          </Txt>
+          </Text>
           <UnreadDot count={changes} />
         </View>
-        <Txt muted size={13} numberOfLines={1}>
+        <Text muted size={13} numberOfLines={1}>
           {when}
-        </Txt>
+        </Text>
       </View>
       {showProgress ? (
         <View style={{ alignItems: "flex-end", gap: 4, minWidth: 48 }}>
-          <Txt muted size={13}>{`${done}/${total}`}</Txt>
+          <Text muted size={13}>{`${done}/${total}`}</Text>
           <ProgressBar
             value={total === 0 ? 0 : done / total}
             complete={complete}
@@ -428,24 +428,24 @@ function FeaturedListCard({ list }: { list: ActiveList }) {
     >
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Txt
+          <Text
             weight="700"
             muted={complete}
             numberOfLines={1}
             style={{ flexShrink: 1 }}
           >
             {list.name}
-          </Txt>
+          </Text>
           <NewItemLabel count={changes} />
         </View>
         {list.description ? (
-          <Txt muted size={13} numberOfLines={1}>
+          <Text muted size={13} numberOfLines={1}>
             {list.description}
-          </Txt>
+          </Text>
         ) : null}
       </View>
       <View style={{ alignItems: "flex-end", gap: 4, minWidth: 48 }}>
-        <Txt muted size={13}>{`${done}/${total}`}</Txt>
+        <Text muted size={13}>{`${done}/${total}`}</Text>
         <ProgressBar
           value={total === 0 ? 0 : done / total}
           complete={complete}

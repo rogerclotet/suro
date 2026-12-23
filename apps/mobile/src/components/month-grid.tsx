@@ -6,7 +6,7 @@ import { runOnJS } from "react-native-reanimated";
 import { useMonthLabel, useWeekdayShortLabels } from "@/lib/datetime";
 import { sameDay } from "@/lib/event-dates";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 
 /** The 6 week rows (7 days each) starting on the Monday on/before the 1st. */
 function monthWeeks(month: Date): Date[][] {
@@ -143,9 +143,9 @@ export function MonthGrid({
         >
           <ChevronLeft color={t.primary} size={22} />
         </Pressable>
-        <Txt size={16} weight="700">
+        <Text size={16} weight="700">
           {monthLabel}
-        </Txt>
+        </Text>
         <Pressable
           onPress={() => shiftMonth(1)}
           hitSlop={10}
@@ -158,9 +158,9 @@ export function MonthGrid({
       <View style={{ flexDirection: "row" }}>
         {weekdays.map((label) => (
           <View key={label} style={{ flex: 1, alignItems: "center" }}>
-            <Txt muted size={11} style={{ letterSpacing: 0.5 }}>
+            <Text muted size={11} style={{ letterSpacing: 0.5 }}>
               {label.toUpperCase()}
-            </Txt>
+            </Text>
           </View>
         ))}
       </View>
@@ -249,7 +249,7 @@ export function MonthGrid({
                         : "transparent",
                   }}
                 >
-                  <Txt
+                  <Text
                     size={15}
                     weight={isEndpoint || isToday ? "700" : "400"}
                     style={{
@@ -261,7 +261,7 @@ export function MonthGrid({
                     }}
                   >
                     {day.getDate()}
-                  </Txt>
+                  </Text>
                   {/* Dots live inside the tile, right under the number, so on
                       a selected day they sit on the green fill (where the
                       opposite-scheme on-primary accents keep them legible). */}

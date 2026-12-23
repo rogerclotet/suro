@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronUp } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 
 /** An hour:minute pair, in 24h local time. */
 export type Time = { hour: number; minute: number };
@@ -33,9 +33,9 @@ export function TimeStepper({
         value={value.hour}
         onChange={(hour) => onChange({ ...value, hour: (hour + 24) % 24 })}
       />
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         :
-      </Txt>
+      </Text>
       <Stepper
         value={value.minute}
         step={5}
@@ -66,9 +66,13 @@ function Stepper({
       >
         <ChevronUp color={t.primary} size={20} />
       </Pressable>
-      <Txt size={18} weight="700" style={{ minWidth: 28, textAlign: "center" }}>
+      <Text
+        size={18}
+        weight="700"
+        style={{ minWidth: 28, textAlign: "center" }}
+      >
         {pad(value)}
-      </Txt>
+      </Text>
       <Pressable
         onPress={() => onChange(value - step)}
         hitSlop={6}

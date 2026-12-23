@@ -34,7 +34,7 @@ import {
   Loading,
   Screen,
   Sheet,
-  Txt,
+  Text,
   useFabScroll,
 } from "@/ui";
 
@@ -117,12 +117,12 @@ export default function ListsOverview() {
             </View>
           }
           ListEmptyComponent={
-            <Txt muted style={{ paddingVertical: 24, textAlign: "center" }}>
+            <Text muted style={{ paddingVertical: 24, textAlign: "center" }}>
               {tl("empty")}
-            </Txt>
+            </Text>
           }
           renderSectionHeader={({ section }) => (
-            <Txt
+            <Text
               muted
               size={12}
               style={{
@@ -133,7 +133,7 @@ export default function ListsOverview() {
               }}
             >
               {section.title.toUpperCase()}
-            </Txt>
+            </Text>
           )}
           ItemSeparatorComponent={() => (
             <View
@@ -161,9 +161,9 @@ export default function ListsOverview() {
                 })}
               >
                 <ChevronDown color={t.muted} size={16} />
-                <Txt muted size={13} weight="700">
+                <Text muted size={13} weight="700">
                   {tl("showMoreCompleted")}
-                </Txt>
+                </Text>
               </Pressable>
             ) : null
           }
@@ -202,30 +202,30 @@ export default function ListsOverview() {
                     }}
                   >
                     {/* Done lists recede: muted name, faded marker. */}
-                    <Txt
+                    <Text
                       size={16}
                       muted={completed}
                       weight={changes ? "700" : "400"}
                       style={{ flexShrink: 1 }}
                     >
                       {item.name}
-                    </Txt>
+                    </Text>
                     <NewItemLabel count={changes} />
                   </View>
                   {taskChanges > 0 && (
-                    <Txt size={12} weight="700" style={{ color: t.primary }}>
+                    <Text size={12} weight="700" style={{ color: t.primary }}>
                       {tn("taskUpdates", { count: taskChanges })}
-                    </Txt>
+                    </Text>
                   )}
                   {item.description ? (
-                    <Txt
+                    <Text
                       muted
                       size={13}
                       numberOfLines={1}
                       style={{ marginTop: 2 }}
                     >
                       {item.description}
-                    </Txt>
+                    </Text>
                   ) : null}
                 </View>
                 <ProgressRing done={done} pending={pending} total={total} />
@@ -328,9 +328,9 @@ function ProgressRing({
       {pending > 0 ? (
         // Two digits is all the ring fits; beyond that the gauge matters more
         // than the exact number.
-        <Txt muted size={12} weight="700">
+        <Text muted size={12} weight="700">
           {pending > 99 ? "99" : pending}
-        </Txt>
+        </Text>
       ) : null}
     </View>
   );
@@ -379,13 +379,13 @@ function NavButton({
       >
         {icon}
       </View>
-      <Txt size={15} weight="700" style={{ flex: 1 }}>
+      <Text size={15} weight="700" style={{ flex: 1 }}>
         {label}
-      </Txt>
+      </Text>
       {detail && (
-        <Txt size={12} weight="700" style={{ color: t.primary }}>
+        <Text size={12} weight="700" style={{ color: t.primary }}>
           {detail}
-        </Txt>
+        </Text>
       )}
       <ChevronRight color={t.muted} size={18} />
     </Pressable>
@@ -452,9 +452,9 @@ function CreateListSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tl("newList")}
-      </Txt>
+      </Text>
       <Field
         placeholder={tl("namePlaceholder")}
         value={name}
@@ -471,9 +471,9 @@ function CreateListSheet({
       />
       {templates && templates.length > 0 ? (
         <>
-          <Txt muted size={13}>
+          <Text muted size={13}>
             {tl("includeTemplates")}
-          </Txt>
+          </Text>
           <ScrollView style={{ maxHeight: 200 }}>
             {templates.map((template) => (
               <View
@@ -490,9 +490,9 @@ function CreateListSheet({
                   onValueChange={() => toggleTemplate(template._id)}
                   trackColor={{ true: t.primary, false: t.border }}
                 />
-                <Txt style={{ flex: 1 }}>
+                <Text style={{ flex: 1 }}>
                   {template.name} ({template.items.length})
-                </Txt>
+                </Text>
               </View>
             ))}
           </ScrollView>

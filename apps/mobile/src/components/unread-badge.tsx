@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 
 export function UnreadBadge({ count }: { count: number }) {
   const t = useTheme();
@@ -20,9 +20,9 @@ export function UnreadBadge({ count }: { count: number }) {
         justifyContent: "center",
       }}
     >
-      <Txt size={12} weight="700" style={{ color: t.onPrimary }}>
+      <Text size={12} weight="700" style={{ color: t.onPrimary }}>
         {count > 99 ? "99+" : count}
-      </Txt>
+      </Text>
     </View>
   );
 }
@@ -51,8 +51,8 @@ export function NewItemLabel({ count }: { count: number }) {
   const t = useTheme();
   const tr = useTranslations("notifications");
   return count > 0 ? (
-    <Txt size={12} weight="700" style={{ color: t.primary, flexShrink: 0 }}>
+    <Text size={12} weight="700" style={{ color: t.primary, flexShrink: 0 }}>
       {tr("newItem")}
-    </Txt>
+    </Text>
   ) : null;
 }

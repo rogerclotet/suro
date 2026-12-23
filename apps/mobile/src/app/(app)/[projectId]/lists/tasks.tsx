@@ -10,7 +10,7 @@ import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { listRoute } from "@/lib/tab-routes";
 import { useTheme } from "@/theme";
-import { Loading, Screen, Txt } from "@/ui";
+import { Loading, Screen, Text } from "@/ui";
 
 type AgendaSection = { key: DueBucket; title: string; data: AssignedTask[] };
 
@@ -78,12 +78,12 @@ export default function MyTasksScreen() {
           contentContainerStyle={{ paddingVertical: 16, paddingBottom: 96 }}
           stickySectionHeadersEnabled={false}
           ListEmptyComponent={
-            <Txt muted style={{ paddingVertical: 24, textAlign: "center" }}>
+            <Text muted style={{ paddingVertical: 24, textAlign: "center" }}>
               {tl("noTasks")}
-            </Txt>
+            </Text>
           }
           renderSectionHeader={({ section }) => (
-            <Txt
+            <Text
               muted
               size={12}
               style={{
@@ -94,7 +94,7 @@ export default function MyTasksScreen() {
               }}
             >
               {section.title.toUpperCase()}
-            </Txt>
+            </Text>
           )}
           ItemSeparatorComponent={() => (
             <View

@@ -4,7 +4,7 @@ import { Stack, useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert, ScrollView, View } from "react-native";
 import { useTranslations } from "@/i18n";
-import { Button, Field, Screen, Txt } from "@/ui";
+import { Button, Field, Screen, Text } from "@/ui";
 
 /**
  * Create a new group. Reached from the group switcher's create action, and the
@@ -39,11 +39,11 @@ export default function CreateGroup() {
     <Screen>
       <Stack.Screen options={{ title: t("createTitle") }} />
       <ScrollView contentContainerStyle={{ padding: 16, gap: 20 }}>
-        <Txt muted>{t("createDescription")}</Txt>
+        <Text muted>{t("createDescription")}</Text>
         <View style={{ gap: 8 }}>
-          <Txt size={16} weight="700">
+          <Text size={16} weight="700">
             {t("name")}
-          </Txt>
+          </Text>
           <Field
             value={name}
             onChangeText={setName}

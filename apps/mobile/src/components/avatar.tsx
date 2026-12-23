@@ -8,7 +8,7 @@ import {
 import { catppuccinSwatch } from "@/lib/catppuccin-colors";
 import { initials } from "@/lib/initials";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 
 /** Size for the group/profile badges in the navigation header. */
 export const HEADER_AVATAR_SIZE = 34;
@@ -54,13 +54,13 @@ export function Avatar({
   const content = image ? (
     <Image source={{ uri: image }} style={{ width: size, height: size }} />
   ) : (
-    <Txt
+    <Text
       weight="700"
       size={Math.round(size * 0.42)}
       style={{ color: swatch?.fg ?? t.onPrimary }}
     >
       {name ? initials(name) : ""}
-    </Txt>
+    </Text>
   );
 
   if (!onPress) {

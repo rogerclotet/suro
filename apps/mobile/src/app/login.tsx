@@ -12,7 +12,7 @@ import Svg, { Path } from "react-native-svg";
 import { useLocale, useTranslations } from "@/i18n";
 import { pendingInvitation } from "@/lib/pending-invitation";
 import { useTheme } from "@/theme";
-import { Button, Field, KeyboardAwareScreen, Txt } from "@/ui";
+import { Button, Field, KeyboardAwareScreen, Text } from "@/ui";
 
 // Finishes any auth session that was pending when the app was backgrounded.
 WebBrowser.maybeCompleteAuthSession();
@@ -100,9 +100,9 @@ function OAuthButton({
       })}
     >
       {logo}
-      <Txt weight="700" style={{ color: labelColor }}>
+      <Text weight="700" style={{ color: labelColor }}>
         {title}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }
@@ -112,9 +112,9 @@ function Divider({ label }: { label: string }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
       <View style={{ flex: 1, height: 1, backgroundColor: theme.border }} />
-      <Txt muted size={13}>
+      <Text muted size={13}>
         {label}
-      </Txt>
+      </Text>
       <View style={{ flex: 1, height: 1, backgroundColor: theme.border }} />
     </View>
   );
@@ -259,12 +259,12 @@ export default function Login() {
           accessibilityLabel="Suro"
           style={{ width: 88, height: 88, alignSelf: "center" }}
         />
-        <Txt size={40} weight="700" style={{ textAlign: "center" }}>
+        <Text size={40} weight="700" style={{ textAlign: "center" }}>
           Suro
-        </Txt>
-        <Txt muted style={{ textAlign: "center" }}>
+        </Text>
+        <Text muted style={{ textAlign: "center" }}>
           {t("tagline")}
-        </Txt>
+        </Text>
 
         {step === "email" ? (
           <>
@@ -312,9 +312,9 @@ export default function Login() {
           </>
         ) : (
           <>
-            <Txt muted style={{ textAlign: "center" }}>
+            <Text muted style={{ textAlign: "center" }}>
               {t("codeSentTo", { email })}
-            </Txt>
+            </Text>
             <Field
               placeholder={t("codePlaceholder")}
               value={code}
@@ -350,9 +350,9 @@ export default function Login() {
         )}
 
         {error ? (
-          <Txt size={13} style={{ textAlign: "center", color: theme.danger }}>
+          <Text size={13} style={{ textAlign: "center", color: theme.danger }}>
             {error}
-          </Txt>
+          </Text>
         ) : null}
       </View>
     </KeyboardAwareScreen>
