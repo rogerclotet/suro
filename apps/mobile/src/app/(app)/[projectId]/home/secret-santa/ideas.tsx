@@ -15,7 +15,7 @@ import { useTranslations } from "@/i18n";
 import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { useTheme } from "@/theme";
-import { Button, Fab, Loading, Screen, Txt, useFabScroll } from "@/ui";
+import { Button, Fab, Loading, Screen, Text, useFabScroll } from "@/ui";
 
 /** The participant's own wishes, visible only to whoever draws them. */
 export default function GiftIdeasScreen() {
@@ -100,9 +100,9 @@ function EmptyIdeas({ onAdd }: { onAdd: () => void }) {
   return (
     <View style={{ alignItems: "center", gap: 12, paddingVertical: 40 }}>
       <Lightbulb color={t.muted} size={28} />
-      <Txt muted size={15} style={{ textAlign: "center", maxWidth: 280 }}>
+      <Text muted size={15} style={{ textAlign: "center", maxWidth: 280 }}>
         {tSanta("ideasEmpty")}
-      </Txt>
+      </Text>
       {/* Android already shows the FAB; iOS's header "+" is easy to miss. */}
       {Platform.OS === "ios" ? (
         <Button

@@ -20,7 +20,7 @@ import { useUnreadNotifications } from "@/lib/notifications";
 import { usePersistentQuery } from "@/lib/offline";
 import { ProjectIdProvider } from "@/lib/project-id";
 import { FONT, useTheme } from "@/theme";
-import { Button, Loading, Screen, Txt } from "@/ui";
+import { Button, Loading, Screen, Text } from "@/ui";
 
 const VANISHED_RESOURCE_ERRORS = new Set([
   "Project not found",
@@ -49,12 +49,12 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
           padding: 24,
         }}
       >
-        <Txt size={18} display weight="700">
+        <Text size={18} display weight="700">
           {tc("error")}
-        </Txt>
-        <Txt muted style={{ textAlign: "center" }}>
+        </Text>
+        <Text muted style={{ textAlign: "center" }}>
           {error.message}
-        </Txt>
+        </Text>
         <Button title={tc("tryAgain")} onPress={() => void retry()} />
       </View>
     </Screen>

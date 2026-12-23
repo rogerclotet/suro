@@ -20,7 +20,7 @@ import {
   Loading,
   Screen,
   Sheet,
-  Txt,
+  Text,
   useFabScroll,
 } from "@/ui";
 
@@ -68,9 +68,9 @@ export default function Templates() {
             />
           )}
           ListEmptyComponent={
-            <Txt muted style={{ paddingVertical: 24, textAlign: "center" }}>
+            <Text muted style={{ paddingVertical: 24, textAlign: "center" }}>
               {tr("empty")}
-            </Txt>
+            </Text>
           }
           renderItem={({ item }) => (
             <TemplateRow
@@ -143,18 +143,18 @@ function TemplateRow({
       </View>
       <View style={{ flex: 1 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Txt
+          <Text
             size={16}
             weight={changes ? "700" : "400"}
             style={{ flexShrink: 1 }}
           >
             {template.name}
-          </Txt>
+          </Text>
           <NewItemLabel count={changes} />
         </View>
-        <Txt muted size={13} numberOfLines={1} style={{ marginTop: 2 }}>
+        <Text muted size={13} numberOfLines={1} style={{ marginTop: 2 }}>
           {subtitle}
-        </Txt>
+        </Text>
       </View>
     </Pressable>
   );
@@ -201,9 +201,9 @@ function CreateTemplateSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {t("newTemplate")}
-      </Txt>
+      </Text>
       <Field
         placeholder={t("namePlaceholder")}
         value={name}

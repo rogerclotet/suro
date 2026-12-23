@@ -70,7 +70,7 @@ After edits run `pnpm biome:fix && pnpm typecheck && pnpm test`. The Husky pre-c
 - Project-scoped access is enforced **server-side** in the Convex function (`requireProjectMember`); don't reimplement auth in the client.
 - Schema/field changes go in `packages/backend/convex/schema.ts` (+ `codegen`).
 - Tests are colocated next to the code under test. All user-facing strings go through next-intl; new routes under `app/[locale]/`.
-- Biome's Tailwind rules read the theme from `apps/web/src/styles/globals.css` (`tailwind.stylesheet` in `biome.json`). `noReactNativeRawText` is scoped to `apps/mobile/**` and allows raw text in `Txt`; register any new mobile text wrapper in its `skip` list.
+- Biome's Tailwind rules read the theme from `apps/web/src/styles/globals.css` (`tailwind.stylesheet` in `biome.json`). In mobile components, import the themed `Text` from `@/ui`. The UI module aliases React Native's `Text` as `NativeText`. Register new mobile text wrappers in the `noReactNativeRawText` rule's `skip` list.
 
 ## Dependency updates
 

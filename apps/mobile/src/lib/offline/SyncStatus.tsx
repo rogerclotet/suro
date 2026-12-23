@@ -3,7 +3,7 @@ import { Alert, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Button, Sheet, Txt } from "@/ui";
+import { Button, Sheet, Text } from "@/ui";
 import { flush } from "./flush";
 import {
   outbox,
@@ -37,18 +37,18 @@ export function SyncStatus() {
           paddingBottom: Math.max(insets.bottom, 12),
         }}
       >
-        <Txt>
+        <Text>
           {failed + quarantined.length > 0
             ? tr("needsAttention", { count: failed + quarantined.length })
             : tr("waiting", { count })}
-        </Txt>
+        </Text>
       </Pressable>
       <Sheet visible={open} onClose={() => setOpen(false)}>
-        <Txt>{tr("title")}</Txt>
+        <Text>{tr("title")}</Text>
         <ScrollView contentContainerStyle={{ gap: 16 }}>
           {entries.map((entry) => (
             <View key={entry.id} style={{ gap: 8 }}>
-              <Txt>
+              <Text>
                 {"name" in entry.args
                   ? entry.args.name
                   : "description" in entry.args && entry.args.description
@@ -56,10 +56,10 @@ export function SyncStatus() {
                     : entry.functionName.startsWith("expenses:")
                       ? tr("expenseChange")
                       : tr("listChange")}
-              </Txt>
-              <Txt>
+              </Text>
+              <Text>
                 {entry.status === "failed" ? tr("failed") : tr("pending")}
-              </Txt>
+              </Text>
               {entry.status === "failed" && (
                 <View style={{ flexDirection: "row", gap: 12 }}>
                   <Button
@@ -82,7 +82,7 @@ export function SyncStatus() {
           ))}
           {quarantined.length > 0 && (
             <View style={{ gap: 8 }}>
-              <Txt>{tr("unsupported", { count: quarantined.length })}</Txt>
+              <Text>{tr("unsupported", { count: quarantined.length })}</Text>
               <Button
                 title={tr("discard")}
                 variant="danger"

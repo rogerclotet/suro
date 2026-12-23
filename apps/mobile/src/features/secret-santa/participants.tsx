@@ -2,7 +2,7 @@ import { View } from "react-native";
 import { Avatar } from "@/components/avatar";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 import { SectionLabel } from "./layout";
 import { PersonTile } from "./person-tile";
 import type { Person } from "./types";
@@ -76,15 +76,15 @@ export function ParticipantStack({ participants }: { participants: Person[] }) {
               backgroundColor: t.navBar,
             }}
           >
-            <Txt size={12} weight="700" style={{ color: t.primary }}>
+            <Text size={12} weight="700" style={{ color: t.primary }}>
               {`+${hidden}`}
-            </Txt>
+            </Text>
           </View>
         ) : null}
       </View>
-      <Txt muted size={14} style={{ flex: 1 }}>
+      <Text muted size={14} style={{ flex: 1 }}>
         {tSanta("participantsCount", { count: participants.length })}
-      </Txt>
+      </Text>
     </View>
   );
 }

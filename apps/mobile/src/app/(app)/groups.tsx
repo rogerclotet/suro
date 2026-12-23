@@ -9,7 +9,7 @@ import { useTranslations } from "@/i18n";
 import { useFeedback } from "@/lib/feedback-state";
 import { usePersistentQuery } from "@/lib/offline";
 import { useTheme } from "@/theme";
-import { HEADER_BUTTON_INSET, Screen, Txt } from "@/ui";
+import { HEADER_BUTTON_INSET, Screen, Text } from "@/ui";
 
 export default function GroupsScreen() {
   const me = usePersistentQuery(api.users.me);
@@ -84,9 +84,9 @@ export default function GroupsScreen() {
                       })}
                     >
                       <MessageSquarePlus color={t.muted} size={18} />
-                      <Txt muted size={13}>
+                      <Text muted size={13}>
                         {tNav("feedback")}
-                      </Txt>
+                      </Text>
                     </Pressable>
                     {profile}
                     {Platform.OS !== "android" && (

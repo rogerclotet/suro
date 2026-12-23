@@ -30,7 +30,7 @@ import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import type { PendingUpload } from "@/lib/use-upload-file";
 import { useTheme } from "@/theme";
-import { Button, Field, Sheet, Txt } from "@/ui";
+import { Button, Field, Sheet, Text } from "@/ui";
 
 type ProjectFile = FunctionReturnType<typeof api.files.listByProject>[number];
 
@@ -158,18 +158,18 @@ export function FileGallery({
       )}
 
       <Sheet visible={editing !== null} onClose={() => setEditing(null)}>
-        <Txt size={18} weight="700">
+        <Text size={18} weight="700">
           {tFiles("fileOptions")}
-        </Txt>
+        </Text>
         <Field placeholder={tc("name")} value={draft} onChangeText={setDraft} />
         <Button title={tFiles("rename")} onPress={saveRename} />
         <Pressable
           onPress={() => editing && confirmDelete(editing)}
           style={{ padding: 10 }}
         >
-          <Txt style={{ textAlign: "center", color: t.danger }}>
+          <Text style={{ textAlign: "center", color: t.danger }}>
             {tFiles("deleteFile")}
-          </Txt>
+          </Text>
         </Pressable>
       </Sheet>
     </View>
@@ -242,13 +242,13 @@ function GalleryTile({
           </Pressable>
         ) : null}
       </Pressable>
-      <Txt size={12} weight="700" numberOfLines={1} style={{ marginTop: 6 }}>
+      <Text size={12} weight="700" numberOfLines={1} style={{ marginTop: 6 }}>
         {file.name}
-      </Txt>
+      </Text>
       <NewItemLabel count={newCount} />
-      <Txt muted size={11} numberOfLines={1}>
+      <Text muted size={11} numberOfLines={1}>
         {readableSize(file.size)}
-      </Txt>
+      </Text>
     </View>
   );
 }
@@ -319,13 +319,13 @@ function IconTile({
     >
       <Icon color={color} size={Math.round(size * 0.3)} />
       {label ? (
-        <Txt
+        <Text
           size={Math.max(9, Math.round(size * 0.1))}
           weight="700"
           style={{ color, letterSpacing: 1 }}
         >
           {label}
-        </Txt>
+        </Text>
       ) : null}
     </View>
   );
@@ -346,13 +346,13 @@ function PdfBadge() {
         backgroundColor: t.pdf,
       }}
     >
-      <Txt
+      <Text
         size={10}
         weight="700"
         style={{ color: "#ffffff", letterSpacing: 1 }}
       >
         PDF
-      </Txt>
+      </Text>
     </View>
   );
 }
@@ -407,14 +407,14 @@ function UploadingTile({
           <ActivityIndicator color={pending.isImage ? "#ffffff" : t.primary} />
         </View>
       </View>
-      <Txt
+      <Text
         size={12}
         weight="700"
         numberOfLines={1}
         style={{ marginTop: 6, color: t.primary }}
       >
         {tFiles("uploading")}
-      </Txt>
+      </Text>
     </View>
   );
 }

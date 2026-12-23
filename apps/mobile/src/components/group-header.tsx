@@ -6,7 +6,7 @@ import { useTranslations } from "@/i18n";
 import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 
 const NAME_MAX_WIDTH = 200;
 
@@ -41,14 +41,14 @@ export function GroupTitle() {
         color={group?.color}
         size={28}
       />
-      <Txt
+      <Text
         weight="700"
         size={17}
         numberOfLines={1}
         style={{ maxWidth: NAME_MAX_WIDTH }}
       >
         {group?.name ?? ""}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }
@@ -63,13 +63,13 @@ export function SectionTitle({ title }: { title: string }) {
     <View
       style={{ alignItems: Platform.OS === "ios" ? "center" : "flex-start" }}
     >
-      <Txt weight="700" size={17} numberOfLines={1}>
+      <Text weight="700" size={17} numberOfLines={1}>
         {title}
-      </Txt>
+      </Text>
       {group ? (
-        <Txt muted size={12} numberOfLines={1}>
+        <Text muted size={12} numberOfLines={1}>
           {group.name}
-        </Txt>
+        </Text>
       ) : null}
     </View>
   );

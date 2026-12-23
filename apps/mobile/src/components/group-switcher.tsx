@@ -19,7 +19,7 @@ import { unreadCount } from "@/lib/notification-routing";
 import { useUnreadNotifications } from "@/lib/notifications";
 import { usePersistentQuery } from "@/lib/offline";
 import { useTheme } from "@/theme";
-import { Fab, Field, Loading, Txt, useFabScroll } from "@/ui";
+import { Fab, Field, Loading, Text, useFabScroll } from "@/ui";
 
 const ROW_AVATAR_SIZE = 52;
 
@@ -102,18 +102,18 @@ export function GroupsScreenContent() {
         ) : (
           <View>
             {groups.length === 0 ? (
-              <Txt muted style={{ padding: 20 }}>
+              <Text muted style={{ padding: 20 }}>
                 {tr("empty")}
-              </Txt>
+              </Text>
             ) : null}
             {groups.length > 0 && filteredGroups?.length === 0 ? (
-              <Txt
+              <Text
                 muted
                 style={{ paddingVertical: 24, textAlign: "center" }}
                 accessibilityLiveRegion="polite"
               >
                 {tr("noSearchResults")}
-              </Txt>
+              </Text>
             ) : null}
             {[...(filteredGroups ?? [])]
               .sort(
@@ -148,13 +148,13 @@ export function GroupsScreenContent() {
                         size={ROW_AVATAR_SIZE}
                       />
                       <View style={{ flex: 1, gap: 6 }}>
-                        <Txt
+                        <Text
                           weight={count ? "700" : "400"}
                           size={17}
                           numberOfLines={1}
                         >
                           {group.name}
-                        </Txt>
+                        </Text>
                         <View
                           style={{
                             flexDirection: "row",
@@ -181,7 +181,7 @@ export function GroupsScreenContent() {
                                 />
                               ))}
                           </View>
-                          <Txt
+                          <Text
                             muted
                             size={12}
                             numberOfLines={1}
@@ -196,7 +196,7 @@ export function GroupsScreenContent() {
                             {group.members.length > 3
                               ? ` · +${group.members.length - 3}`
                               : ""}
-                          </Txt>
+                          </Text>
                         </View>
                       </View>
                       <UnreadBadge count={count} />

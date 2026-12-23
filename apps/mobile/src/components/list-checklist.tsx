@@ -31,7 +31,7 @@ import { useTimeAgo } from "@/lib/datetime";
 import { useOfflineListGet, usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { useTheme } from "@/theme";
-import { KeyboardAwareView, Loading, Txt } from "@/ui";
+import { KeyboardAwareView, Loading, SelectableText, Text } from "@/ui";
 
 /**
  * Interactive checklist body: inline add, toggle, edit, categories, drag-and-drop.
@@ -246,11 +246,11 @@ export function ListChecklist({
       {!embedded ? (
         <View style={{ gap: 10, paddingBottom: 12 }}>
           {list.description ? (
-            <Txt muted size={14} style={{ lineHeight: 20 }}>
+            <SelectableText muted size={14} style={{ lineHeight: 20 }}>
               {list.description}
-            </Txt>
+            </SelectableText>
           ) : null}
-          <Txt muted size={11}>
+          <Text muted size={11}>
             {tl("createdMeta", {
               name: list.createdByName ?? tc("someone"),
               date: timeAgo(list._creationTime),
@@ -258,7 +258,7 @@ export function ListChecklist({
             {list.updatedAt > list._creationTime
               ? ` · ${tl("updatedMeta", { date: timeAgo(list.updatedAt) })}`
               : ""}
-          </Txt>
+          </Text>
         </View>
       ) : null}
 
@@ -269,9 +269,9 @@ export function ListChecklist({
       />
 
       {list.items.length === 0 ? (
-        <Txt muted style={{ padding: embedded ? 8 : 16 }}>
+        <Text muted style={{ padding: embedded ? 8 : 16 }}>
           {tl("noItems")}
-        </Txt>
+        </Text>
       ) : null}
 
       {sections.map((section) => (
@@ -315,7 +315,7 @@ export function ListChecklist({
             }}
           >
             {section.category !== null ? (
-              <Txt
+              <Text
                 muted
                 size={12}
                 style={{
@@ -325,7 +325,7 @@ export function ListChecklist({
                 }}
               >
                 {section.title.toUpperCase()}
-              </Txt>
+              </Text>
             ) : null}
             {section.data.map((item) => (
               <DraggableItemRow

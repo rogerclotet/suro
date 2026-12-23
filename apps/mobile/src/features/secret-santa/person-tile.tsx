@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { Avatar } from "@/components/avatar";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 import type { Person } from "./types";
 
 // Fixed tile width: percentage widths inside a wrapping row overflow on Android.
@@ -70,7 +70,7 @@ export function PersonTile({
       </View>
       {/* A fixed two-line slot keeps rows level when some names wrap. */}
       <View style={{ height: NAME_HEIGHT, justifyContent: "flex-start" }}>
-        <Txt
+        <Text
           size={12}
           numberOfLines={2}
           weight={selected ? "700" : "400"}
@@ -80,7 +80,7 @@ export function PersonTile({
           }}
         >
           {person.name ?? tSanta("unnamedMember")}
-        </Txt>
+        </Text>
       </View>
     </View>
   );

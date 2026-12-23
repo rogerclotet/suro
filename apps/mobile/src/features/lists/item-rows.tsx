@@ -30,7 +30,7 @@ import { useTaskNotification } from "@/lib/notifications";
 import { useProjectId } from "@/lib/project-id";
 import { presetForRecurrence } from "@/lib/recurrence";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 import { ITEM_TRANSITION } from "./transitions";
 import type { DragData, Item, MemberById } from "./types";
 
@@ -157,23 +157,23 @@ export function DraggableItemRow({
               onEdit(item);
             }}
           >
-            <Txt size={16} muted={item.completed} strike={item.completed}>
+            <Text size={16} muted={item.completed} strike={item.completed}>
               {item.name}
-            </Txt>
+            </Text>
             {item.details ? (
-              <Txt muted size={13}>
+              <Text muted size={13}>
                 {item.details}
-              </Txt>
+              </Text>
             ) : null}
             {notification.labels.map((label) => (
-              <Txt
+              <Text
                 key={label}
                 size={12}
                 weight="700"
                 style={{ color: t.primary }}
               >
                 {label}
-              </Txt>
+              </Text>
             ))}
             <TaskRowMeta item={item} memberById={memberById} />
           </Pressable>
@@ -243,9 +243,9 @@ function TaskRowMeta({
             color={assignee.avatarColor}
             size={18}
           />
-          <Txt muted size={12} numberOfLines={1}>
+          <Text muted size={12} numberOfLines={1}>
             {assignee.name}
-          </Txt>
+          </Text>
         </View>
       ) : null}
       {priority !== "normal" ? (
@@ -255,25 +255,25 @@ function TaskRowMeta({
             fill={priorityColor(t, priority)}
             size={12}
           />
-          <Txt size={12} style={{ color: priorityColor(t, priority) }}>
+          <Text size={12} style={{ color: priorityColor(t, priority) }}>
             {tl(`priority_${priority}`)}
-          </Txt>
+          </Text>
         </View>
       ) : null}
       {item.dueAt !== undefined ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
           <CalendarClock color={overdue ? t.danger : t.muted} size={12} />
-          <Txt size={12} style={{ color: overdue ? t.danger : t.muted }}>
+          <Text size={12} style={{ color: overdue ? t.danger : t.muted }}>
             {formatDue({ dueAt: item.dueAt, dueAllDay: item.dueAllDay })}
-          </Txt>
+          </Text>
         </View>
       ) : null}
       {repeat !== "none" ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
           <Repeat color={t.muted} size={12} />
-          <Txt muted size={12}>
+          <Text muted size={12}>
             {tl(`repeat_${repeat}`)}
-          </Txt>
+          </Text>
         </View>
       ) : null}
     </View>
@@ -332,9 +332,9 @@ export function GhostDropSection({
         ) : (
           <Tag color={t.muted} size={16} />
         )}
-        <Txt size={13} numberOfLines={1}>
+        <Text size={13} numberOfLines={1}>
           {label}
-        </Txt>
+        </Text>
       </View>
     </Droppable>
   );

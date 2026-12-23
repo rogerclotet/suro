@@ -20,6 +20,7 @@ import {
   Modal,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Text as NativeText,
   PanResponder,
   Platform,
   Pressable,
@@ -28,11 +29,11 @@ import {
   type ScrollViewProps,
   type StyleProp,
   StyleSheet,
-  Text,
   TextInput,
   type TextInputInstance,
   type TextInputProps,
   type TextProps,
+  type TextStyle,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -629,38 +630,71 @@ export function ProgressBar({
   );
 }
 
-export function Txt({
-  muted,
-  display,
-  size = 16,
-  weight = "400",
-  strike,
-  style,
-  ...rest
-}: TextProps & {
+type Typography = {
   muted?: boolean;
   /** Convergence for titles, tab labels, and other prominent UI copy. */
   display?: boolean;
   size?: number;
   weight?: "400" | "700";
   strike?: boolean;
-}) {
+};
+
+function useTextStyle({
+  muted,
+  display,
+  size = 16,
+  weight = "400",
+  strike,
+}: Typography): TextStyle {
   const t = useTheme();
   const useDisplay = display ?? (size >= 18 && weight === "700");
+  return {
+    fontSize: size,
+    fontWeight: weight,
+    ...(useDisplay ? DISPLAY_FONT : null),
+    color: muted ? t.muted : t.text,
+    textDecorationLine: strike ? "line-through" : "none",
+  };
+}
+
+export function Text({
+  muted,
+  display,
+  size,
+  weight,
+  strike,
+  style,
+  ...rest
+}: TextProps & Typography) {
+  const base = useTextStyle({ muted, display, size, weight, strike });
+  return <NativeText {...rest} style={[base, style]} />;
+}
+
+/** Standalone, read-only content where a long press can select a range. */
+export function SelectableText({
+  children,
+  style,
+  ...typography
+}: Typography & { children: string; style?: StyleProp<TextStyle> }) {
+  const base = useTextStyle(typography);
+  // iOS Text's Copy action takes the entire paragraph. A read-only UITextView
+  // gives us selection handles and lets the enclosing screen own scrolling.
+  if (Platform.OS === "ios") {
+    return (
+      <TextInput
+        readOnly
+        multiline
+        scrollEnabled={false}
+        accessibilityRole="text"
+        value={children}
+        style={[base, { padding: 0 }, style]}
+      />
+    );
+  }
   return (
-    <Text
-      {...rest}
-      style={[
-        {
-          fontSize: size,
-          fontWeight: weight,
-          ...(useDisplay ? DISPLAY_FONT : null),
-          color: muted ? t.muted : t.text,
-          textDecorationLine: strike ? "line-through" : "none",
-        },
-        style,
-      ]}
-    />
+    <NativeText selectable style={[base, style]}>
+      {children}
+    </NativeText>
   );
 }
 
@@ -694,7 +728,7 @@ export function Button({
         },
       ]}
     >
-      <Text
+      <NativeText
         style={{
           ...DISPLAY_FONT,
           fontSize: 16,
@@ -703,7 +737,7 @@ export function Button({
         }}
       >
         {title}
-      </Text>
+      </NativeText>
     </Pressable>
   );
 }
@@ -753,9 +787,9 @@ export function IconAction({
       })}
     >
       <Icon color={color} size={20} fill={active ? color : "none"} />
-      <Txt size={11} numberOfLines={1} style={{ color, textAlign: "center" }}>
+      <Text size={11} numberOfLines={1} style={{ color, textAlign: "center" }}>
         {caption}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }
@@ -794,14 +828,14 @@ export function Segmented({ options }: { options: SegmentedOption[] }) {
             {Icon ? (
               <Icon color={option.active ? t.onPrimary : t.text} size={16} />
             ) : null}
-            <Txt
+            <Text
               size={14}
               display
               weight={option.active ? "700" : "400"}
               style={{ color: option.active ? t.onPrimary : t.text }}
             >
               {option.label}
-            </Txt>
+            </Text>
           </Pressable>
         );
       })}
@@ -821,14 +855,14 @@ export function Section({
 }) {
   return (
     <View style={{ gap: 8 }}>
-      <Txt size={16} display weight="700">
+      <Text size={16} display weight="700">
         {label}
-      </Txt>
+      </Text>
       {children}
       {hint ? (
-        <Txt muted size={13} style={{ fontStyle: "italic" }}>
+        <Text muted size={13} style={{ fontStyle: "italic" }}>
           {hint}
-        </Txt>
+        </Text>
       ) : null}
     </View>
   );

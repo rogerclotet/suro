@@ -30,7 +30,7 @@ import {
 import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { useTheme } from "@/theme";
-import { Button, Fab, Loading, Screen, Sheet, Txt, useFabScroll } from "@/ui";
+import { Button, Fab, Loading, Screen, Sheet, Text, useFabScroll } from "@/ui";
 
 type CalendarEvent = FunctionReturnType<typeof api.events.listByRange>[number];
 
@@ -173,9 +173,9 @@ export default function CalendarScreen() {
             marginBottom: 8,
           }}
         >
-          <Txt size={17} weight="700" style={{ flexShrink: 1 }}>
+          <Text size={17} weight="700" style={{ flexShrink: 1 }}>
             {longDate(selectedDay)}
-          </Txt>
+          </Text>
           <NewEvents
             onOpen={(eventId) => router.push(`/${pid}/calendar/${eventId}`)}
           />
@@ -184,9 +184,9 @@ export default function CalendarScreen() {
         {events === undefined ? (
           <Loading />
         ) : selectedEvents.length === 0 ? (
-          <Txt muted style={{ fontStyle: "italic", paddingVertical: 8 }}>
+          <Text muted style={{ fontStyle: "italic", paddingVertical: 8 }}>
             {tCal("noEventsForDay")}
-          </Txt>
+          </Text>
         ) : (
           <View style={{ gap: 0 }}>
             {selectedEvents.map((event) => (
@@ -267,9 +267,9 @@ function NewEvents({ onOpen }: { onOpen: (eventId: string) => void }) {
             setVisible(true);
           }}
         >
-          <Txt weight="700" style={{ color: t.primary }}>
+          <Text weight="700" style={{ color: t.primary }}>
             {tn("newEventsCount", { count: events.length })}
-          </Txt>
+          </Text>
         </Pressable>
       )}
       <Sheet
@@ -287,9 +287,9 @@ function NewEvents({ onOpen }: { onOpen: (eventId: string) => void }) {
           onOpen(eventId);
         }}
       >
-        <Txt size={18} weight="700">
+        <Text size={18} weight="700">
           {tCal("newEvents")}
-        </Txt>
+        </Text>
         <ScrollView
           style={{ flexShrink: 1, maxHeight: 420 }}
           contentOffset={{ x: 0, y: restoreOffset }}
@@ -320,15 +320,15 @@ function NewEvents({ onOpen }: { onOpen: (eventId: string) => void }) {
               >
                 <UnreadDot count={isNew ? 1 : 0} />
                 <View style={{ flex: 1 }}>
-                  <Txt weight="700">{event.name}</Txt>
-                  <Txt muted size={13}>
+                  <Text weight="700">{event.name}</Text>
+                  <Text muted size={13}>
                     {formatEventSchedule(event, locale, tCal("allDay"))}
-                  </Txt>
+                  </Text>
                 </View>
                 {!isNew && (
-                  <Txt muted size={12}>
+                  <Text muted size={12}>
                     {tn("reviewed")}
-                  </Txt>
+                  </Text>
                 )}
               </Pressable>
             );
@@ -381,23 +381,23 @@ function EventCard({
       />
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Txt
+          <Text
             size={16}
             weight="700"
             numberOfLines={1}
             style={{ flexShrink: 1 }}
           >
             {event.name}
-          </Txt>
+          </Text>
           <UnreadDot count={changes} />
         </View>
-        <Txt muted size={13}>
+        <Text muted size={13}>
           {formatTime(event)}
-        </Txt>
+        </Text>
         {event.description ? (
-          <Txt muted size={14} style={{ marginTop: 2 }} numberOfLines={2}>
+          <Text muted size={14} style={{ marginTop: 2 }} numberOfLines={2}>
             {event.description}
-          </Txt>
+          </Text>
         ) : null}
       </View>
     </Pressable>

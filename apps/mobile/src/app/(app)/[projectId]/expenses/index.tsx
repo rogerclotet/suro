@@ -30,7 +30,7 @@ import {
   Loading,
   Screen,
   Sheet,
-  Txt,
+  Text,
   useFabScroll,
 } from "@/ui";
 import SoloExpensesView from "./solo-expenses";
@@ -81,9 +81,9 @@ export default function ExpensesOverview() {
       ) : overview === undefined ? (
         <Loading />
       ) : isEmpty ? (
-        <Txt muted style={{ padding: 24, textAlign: "center" }}>
+        <Text muted style={{ padding: 24, textAlign: "center" }}>
           {tExp("empty")}
-        </Txt>
+        </Text>
       ) : (
         <ScrollView
           contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 96 }}
@@ -96,7 +96,7 @@ export default function ExpensesOverview() {
           {overview.settled.length > 0 ? (
             <>
               {/* Settled pots recede into their own muted section. */}
-              <Txt
+              <Text
                 muted
                 size={12}
                 style={{
@@ -105,7 +105,7 @@ export default function ExpensesOverview() {
                 }}
               >
                 {tExp("settled").toUpperCase()}
-              </Txt>
+              </Text>
               {overview.settled.map((pot) => (
                 <View key={pot._id} style={{ opacity: 0.7 }}>
                   <PotCard pot={pot} muted onPress={() => openPot(pot._id)} />
@@ -127,9 +127,9 @@ export default function ExpensesOverview() {
                   })}
                 >
                   <ChevronDown color={t.muted} size={16} />
-                  <Txt muted size={13} weight="700">
+                  <Text muted size={13} weight="700">
                     {tExp("showMoreSettled")}
-                  </Txt>
+                  </Text>
                 </Pressable>
               ) : null}
             </>
@@ -179,15 +179,20 @@ function PotCard({
   return (
     <Card onPress={onPress} muted={muted}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Txt size={17} weight="700" numberOfLines={1} style={{ flexShrink: 1 }}>
+        <Text
+          size={17}
+          weight="700"
+          numberOfLines={1}
+          style={{ flexShrink: 1 }}
+        >
           {pot.name}
-        </Txt>
+        </Text>
         <NewItemLabel count={changes} />
       </View>
       {spendings > 0 && (
-        <Txt size={13} weight="700" style={{ color: t.primary }}>
+        <Text size={13} weight="700" style={{ color: t.primary }}>
           {tn("newExpenses", { count: spendings })}
-        </Txt>
+        </Text>
       )}
       <View
         style={{
@@ -197,12 +202,12 @@ function PotCard({
           marginTop: 6,
         }}
       >
-        <Txt size={20} weight="700">
+        <Text size={20} weight="700">
           {formatMoney(pot.totalSpent)}
-        </Txt>
-        <Txt muted size={13}>
+        </Text>
+        <Text muted size={13}>
           {tExp("averagePerPersonInline", { amount: formatMoney(average) })}
-        </Txt>
+        </Text>
       </View>
       <View
         style={{
@@ -222,9 +227,9 @@ function PotCard({
             size={24}
           />
         ))}
-        <Txt muted size={13} style={{ marginLeft: 4 }}>
+        <Text muted size={13} style={{ marginLeft: 4 }}>
           {tc("memberCount", { count: pot.members.length })}
-        </Txt>
+        </Text>
       </View>
     </Card>
   );
@@ -288,18 +293,18 @@ function CreatePotSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tExp("newPot")}
-      </Txt>
+      </Text>
       <Field
         placeholder={tExp("namePlaceholder")}
         value={name}
         onChangeText={setName}
         autoFocus
       />
-      <Txt muted size={13}>
+      <Text muted size={13}>
         {tExp("members", { count: chosen.size })}
-      </Txt>
+      </Text>
       {members === undefined ? (
         <Loading />
       ) : (
@@ -330,13 +335,13 @@ function CreatePotSheet({
                   color={member.avatarColor}
                   size={28}
                 />
-                <Txt style={{ flex: 1 }} numberOfLines={1}>
+                <Text style={{ flex: 1 }} numberOfLines={1}>
                   {member.name ?? tc("member")}
-                </Txt>
+                </Text>
                 {on ? (
-                  <Txt weight="700" style={{ color: t.primary }}>
+                  <Text weight="700" style={{ color: t.primary }}>
                     ✓
-                  </Txt>
+                  </Text>
                 ) : null}
               </Pressable>
             );

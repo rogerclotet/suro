@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Alert, View } from "react-native";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Button, Field, Sheet, Txt } from "@/ui";
+import { Button, Field, Sheet, Text } from "@/ui";
 import { secretSantaErrorMessage } from "./errors";
 import type { GiftIdea } from "./types";
 
@@ -96,9 +96,9 @@ export function GiftIdeaSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {giftIdea ? tSanta("ideaEditTitle") : tSanta("ideaCreateTitle")}
-      </Txt>
+      </Text>
       <View style={{ gap: 8 }}>
         <Field
           placeholder={tc("name")}
@@ -122,15 +122,15 @@ export function GiftIdeaSheet({
           keyboardType="url"
         />
         {urlValid || !urlChecked ? null : (
-          <Txt size={13} style={{ color: t.danger }}>
+          <Text size={13} style={{ color: t.danger }}>
             {tSanta("validationInvalidUrl")}
-          </Txt>
+          </Text>
         )}
       </View>
       {error ? (
-        <Txt size={13} style={{ color: t.danger }}>
+        <Text size={13} style={{ color: t.danger }}>
           {error}
-        </Txt>
+        </Text>
       ) : null}
       <Button
         title={busy ? tc("saving") : tc("save")}

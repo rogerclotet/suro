@@ -28,7 +28,7 @@ import {
   recurrenceForPreset,
 } from "@/lib/recurrence";
 import { useTheme } from "@/theme";
-import { Button, Section, Sheet, Txt } from "@/ui";
+import { Button, Section, Sheet, Text } from "@/ui";
 
 type Member = FunctionReturnType<typeof api.projects.members>[number];
 
@@ -158,18 +158,18 @@ export function TaskListToggle({
           gap: 8,
         }}
       >
-        <Txt size={16} weight="700">
+        <Text size={16} weight="700">
           {tl("taskList")}
-        </Txt>
+        </Text>
         <Switch
           value={value}
           onValueChange={onChange}
           trackColor={{ true: t.primary, false: t.border }}
         />
       </View>
-      <Txt muted size={13}>
+      <Text muted size={13}>
         {tl("taskListHint")}
-      </Txt>
+      </Text>
     </View>
   );
 }
@@ -272,9 +272,9 @@ export function NewItemTaskControls({
         categories !== undefined &&
         onChangeCategory ? (
           <>
-            <Txt size={18} weight="700">
+            <Text size={18} weight="700">
               {tlists("categoryLabel")}
-            </Txt>
+            </Text>
             <CategoryPickerPanel
               categories={categories}
               value={category ?? null}
@@ -289,18 +289,18 @@ export function NewItemTaskControls({
         ) : null}
         {sheet === "due" ? (
           <>
-            <Txt size={18} weight="700">
+            <Text size={18} weight="700">
               {tl("dueDate")}
-            </Txt>
+            </Text>
             <DueDateField draft={draft} onChange={onChange} />
             <Button title={tc("save")} onPress={closeSheet} />
           </>
         ) : null}
         {sheet === "assignee" ? (
           <>
-            <Txt size={18} weight="700">
+            <Text size={18} weight="700">
               {tl("assignee")}
-            </Txt>
+            </Text>
             <AssigneePicker
               projectId={projectId}
               value={draft.assigneeId}
@@ -313,9 +313,9 @@ export function NewItemTaskControls({
         ) : null}
         {sheet === "priority" ? (
           <>
-            <Txt size={18} weight="700">
+            <Text size={18} weight="700">
               {tl("priority")}
-            </Txt>
+            </Text>
             <PriorityPicker
               value={draft.priority}
               onChange={(priority) => {
@@ -327,9 +327,9 @@ export function NewItemTaskControls({
         ) : null}
         {sheet === "repeat" ? (
           <>
-            <Txt size={18} weight="700">
+            <Text size={18} weight="700">
               {tl("repeat")}
-            </Txt>
+            </Text>
             <RepeatPicker
               value={draft.repeat}
               onChange={(repeat) => {
@@ -377,13 +377,13 @@ function TaskControlChip({
       }}
     >
       <Icon color={color} size={14} />
-      <Txt
+      <Text
         size={13}
         numberOfLines={1}
         style={{ color: active ? color : t.text }}
       >
         {label}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }
@@ -507,9 +507,9 @@ function DueDateField({
         }}
       >
         <CalendarClock color={t.muted} size={14} />
-        <Txt size={14} muted>
+        <Text size={14} muted>
           {tl("setDueDate")}
-        </Txt>
+        </Text>
       </Pressable>
     );
   }
@@ -533,12 +533,12 @@ function DueDateField({
           gap: 8,
         }}
       >
-        <Txt size={16} weight="700">
+        <Text size={16} weight="700">
           {formatDue({
             dueAt: draft.dueAt as number,
             dueAllDay: draft.dueAllDay,
           })}
-        </Txt>
+        </Text>
         <Pressable
           onPress={() => onChange({ ...draft, dueAt: null })}
           hitSlop={8}
@@ -559,7 +559,7 @@ function DueDateField({
           paddingVertical: 8,
         }}
       >
-        <Txt size={15}>{tl("allDay")}</Txt>
+        <Text size={15}>{tl("allDay")}</Text>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
           {draft.dueAllDay ? null : (
             <TimeStepper value={time} onChange={setTime} />
@@ -636,13 +636,13 @@ function AssigneePicker({
               color={member.avatarColor}
               size={24}
             />
-            <Txt
+            <Text
               size={14}
               numberOfLines={1}
               style={active ? { color: t.primary } : undefined}
             >
               {member.name ?? tl("unknownMember")}
-            </Txt>
+            </Text>
           </Pressable>
         );
       })}
@@ -677,13 +677,13 @@ function UnassignedChip({
       }}
     >
       <UserIcon color={active ? t.primary : t.muted} size={14} />
-      <Txt
+      <Text
         size={14}
         muted={!active}
         style={active ? { color: t.primary } : undefined}
       >
         {label}
-      </Txt>
+      </Text>
     </Pressable>
   );
 }
@@ -731,13 +731,13 @@ function PriorityPicker({
               fill={active ? accent : "none"}
               size={14}
             />
-            <Txt
+            <Text
               size={14}
               weight={active ? "700" : "400"}
               style={{ color: active ? accent : t.text }}
             >
               {tl(`priority_${key}`)}
-            </Txt>
+            </Text>
           </Pressable>
         );
       })}
@@ -778,13 +778,13 @@ function RepeatPicker({
             {key !== "none" ? (
               <Repeat color={active ? t.primary : t.muted} size={13} />
             ) : null}
-            <Txt
+            <Text
               size={14}
               muted={!active}
               style={active ? { color: t.primary } : undefined}
             >
               {tl(`repeat_${key}`)}
-            </Txt>
+            </Text>
           </Pressable>
         );
       })}

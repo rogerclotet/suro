@@ -6,6 +6,20 @@ important changes and fixes, not an exhaustive history.
 Each version lists its changes per language (`ca`, `es`, `en`). Every change is tagged
 with a type: `feature`, `fix`, or `improvement`.
 
+## [1.39.1] — 2026-12-23
+
+### ca
+
+- [improvement] A l’aplicació mòbil, mantén premut el text per seleccionar i copiar fragments de les descripcions d’esdeveniments, llistes i plantilles.
+
+### es
+
+- [improvement] En la aplicación móvil, mantén pulsado el texto para seleccionar y copiar fragmentos de las descripciones de eventos, listas y plantillas.
+
+### en
+
+- [improvement] In the mobile app, long-press to select and copy part of an event, list or template description.
+
 ## [1.39.0] — 2026-12-23
 
 ### ca

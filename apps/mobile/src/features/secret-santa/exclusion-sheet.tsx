@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Button, Sheet, Txt } from "@/ui";
+import { Button, Sheet, Text } from "@/ui";
 import { secretSantaErrorMessage } from "./errors";
 import { PersonTile } from "./person-tile";
 import type { SecretSanta } from "./types";
@@ -62,15 +62,15 @@ export function ExclusionSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tSanta("exclusionCreateTitle")}
-      </Txt>
-      <Txt muted size={14}>
+      </Text>
+      <Text muted size={14}>
         {tSanta("exclusionCreateDescription", { count: limit })}
-      </Txt>
-      <Txt size={13} weight="700" style={{ color: t.primary }}>
+      </Text>
+      <Text size={13} weight="700" style={{ color: t.primary }}>
         {tSanta("exclusionSelected", { count: selected.length, max: limit })}
-      </Txt>
+      </Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         {secretSanta.participants.map((person) => {
           const on = selected.includes(person.userId);
@@ -90,9 +90,9 @@ export function ExclusionSheet({
         })}
       </View>
       {error ? (
-        <Txt size={13} style={{ color: t.danger }}>
+        <Text size={13} style={{ color: t.danger }}>
           {error}
-        </Txt>
+        </Text>
       ) : null}
       <Button
         title={busy ? tc("saving") : tSanta("exclude")}

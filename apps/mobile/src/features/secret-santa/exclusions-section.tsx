@@ -6,7 +6,7 @@ import { Alert, Pressable, View } from "react-native";
 import { Avatar } from "@/components/avatar";
 import { useTranslations } from "@/i18n";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 import { Divider, SectionLabel } from "./layout";
 import type { Person, SecretSanta } from "./types";
 
@@ -56,9 +56,9 @@ export function ExclusionsSection({
         title={tSanta("exclusionsTitle")}
         count={exclusions.length > 0 ? exclusions.length : undefined}
       />
-      <Txt muted size={13}>
+      <Text muted size={13}>
         {tSanta("exclusionsDescription")}
-      </Txt>
+      </Text>
       {exclusions.length > 0 ? (
         <View>
           {exclusions.map((exclusion, index) => {
@@ -131,9 +131,9 @@ function ExclusionRow({
           </View>
         ))}
       </View>
-      <Txt style={{ flex: 1 }} numberOfLines={2}>
+      <Text style={{ flex: 1 }} numberOfLines={2}>
         {names}
-      </Txt>
+      </Text>
       {onRemove ? (
         <Pressable
           onPress={onRemove}
@@ -172,9 +172,9 @@ function AddChip({ label, onPress }: { label: string; onPress: () => void }) {
         })}
       >
         <Plus color={t.muted} size={14} />
-        <Txt muted size={13}>
+        <Text muted size={13}>
           {label}
-        </Txt>
+        </Text>
       </Pressable>
     </View>
   );

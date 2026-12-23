@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react-native";
 import { StyleSheet, View } from "react-native";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { Text } from "@/ui";
 
 /** An uppercase section label, as the Lists and Expenses screens use. */
 export function SectionLabel({
@@ -12,11 +12,11 @@ export function SectionLabel({
   count?: number;
 }) {
   return (
-    <Txt muted size={12} style={{ letterSpacing: 1 }}>
+    <Text muted size={12} style={{ letterSpacing: 1 }}>
       {count === undefined
         ? title.toUpperCase()
         : `${title.toUpperCase()} · ${count}`}
-    </Txt>
+    </Text>
   );
 }
 
@@ -51,9 +51,9 @@ export function StatusLine({
       style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}
     >
       <Icon color={color} size={18} style={{ marginTop: 1 }} />
-      <Txt size={14} style={{ flex: 1, color }}>
+      <Text size={14} style={{ flex: 1, color }}>
         {text}
-      </Txt>
+      </Text>
     </View>
   );
 }

@@ -11,7 +11,7 @@ import { Pressable, View } from "react-native";
 import { useLocale, useTranslations } from "@/i18n";
 import { useTimeRemaining } from "@/lib/datetime";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { SelectableText, Text } from "@/ui";
 import type { SecretSanta } from "./types";
 
 const MINUTE_MS = 60_000;
@@ -62,20 +62,18 @@ export function SecretSantaHeader({
   return (
     <View style={{ gap: 12 }}>
       <View style={{ gap: 4 }}>
-        <Txt size={26} weight="700">
+        <SelectableText size={26} weight="700">
           {secretSanta.name}
-        </Txt>
-        <Txt muted size={16}>
-          {when}
-        </Txt>
+        </SelectableText>
+        <SelectableText muted>{when}</SelectableText>
         {remaining ? (
-          <Txt size={15} style={{ color: t.primary }}>
+          <Text size={15} style={{ color: t.primary }}>
             {remaining}
-          </Txt>
+          </Text>
         ) : null}
       </View>
       {secretSanta.description ? (
-        <Txt size={16}>{secretSanta.description}</Txt>
+        <SelectableText>{secretSanta.description}</SelectableText>
       ) : null}
       <View style={{ gap: 6 }}>
         {hasPriceRange(priceRange) ? (
@@ -115,9 +113,9 @@ export function SecretSantaHeader({
             })}
           >
             <CalendarDays color={t.primary} size={14} />
-            <Txt weight="700" size={13}>
+            <Text weight="700" size={13}>
               {tSanta("viewInCalendar")}
-            </Txt>
+            </Text>
           </Pressable>
         </View>
       ) : null}
@@ -130,9 +128,9 @@ function MetaLine({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
       <Icon color={t.muted} size={16} />
-      <Txt muted size={14} style={{ flex: 1 }}>
+      <Text muted size={14} style={{ flex: 1 }}>
         {text}
-      </Txt>
+      </Text>
     </View>
   );
 }

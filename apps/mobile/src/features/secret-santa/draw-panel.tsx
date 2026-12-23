@@ -5,7 +5,7 @@ import { TriangleAlert } from "lucide-react-native";
 import { useState } from "react";
 import { Alert, View } from "react-native";
 import { useTranslations } from "@/i18n";
-import { Button, Txt } from "@/ui";
+import { Button, Text } from "@/ui";
 import { secretSantaErrorMessage } from "./errors";
 import { StatusLine } from "./layout";
 import type { SecretSanta } from "./types";
@@ -53,9 +53,9 @@ export function DrawPanel({ secretSanta }: { secretSanta: SecretSanta }) {
       {blocked ? (
         <StatusLine icon={TriangleAlert} tone="warning" text={blocked} />
       ) : (
-        <Txt muted size={14}>
+        <Text muted size={14}>
           {tSanta("drawHint")}
-        </Txt>
+        </Text>
       )}
       <Button
         title={busy ? tSanta("drawRunning") : tSanta("drawAction")}

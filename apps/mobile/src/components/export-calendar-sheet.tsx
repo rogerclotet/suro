@@ -14,7 +14,7 @@ import {
 import { Alert, Linking, Platform, Share } from "react-native";
 import { useTranslations } from "@/i18n";
 import { calendarFeedUrl } from "@/lib/urls";
-import { Button, IconAction, IconActionBar, Sheet, Txt } from "@/ui";
+import { Button, IconAction, IconActionBar, Sheet, Text } from "@/ui";
 
 /**
  * Bottom drawer of calendar-export options. Every method points at the same
@@ -130,12 +130,12 @@ export function ExportCalendarSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Txt size={18} weight="700">
+      <Text size={18} weight="700">
         {tCal("exportCalendar")}
-      </Txt>
-      <Txt muted size={14} style={{ lineHeight: 20 }}>
+      </Text>
+      <Text muted size={14} style={{ lineHeight: 20 }}>
         {tCal("exportExplainer")}
-      </Txt>
+      </Text>
 
       <Button
         title={isIOS ? tCal("subscribeApple") : tCal("subscribeGoogle")}
