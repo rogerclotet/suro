@@ -19,8 +19,7 @@ import type { NavKey } from "@/i18n/message-keys";
 import { usePathname } from "@/i18n/navigation";
 
 export type MenuItemHref =
-  | "#"
-  | { pathname: string; params: Record<string, string> };
+  "#" | { pathname: string; params: Record<string, string> };
 
 export type MenuItem = {
   name: string;

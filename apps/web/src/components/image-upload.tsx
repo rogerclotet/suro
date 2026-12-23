@@ -21,8 +21,7 @@ export interface ImageAction {
 /** Where a freshly uploaded image is stored: the current user's avatar, or a
  * group's image (creator-only, gated server-side). */
 export type ImageUploadTarget =
-  | { kind: "avatar" }
-  | { kind: "group"; projectId: string };
+  { kind: "avatar" } | { kind: "group"; projectId: string };
 
 interface ImageUploadProps {
   target: ImageUploadTarget;

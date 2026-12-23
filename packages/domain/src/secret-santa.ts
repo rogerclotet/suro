@@ -15,11 +15,7 @@ const SAMPLING_ATTEMPTS = 2_000;
 export type PriceRange = { min: number; max: number };
 
 export type ExclusionError =
-  | "tooFew"
-  | "tooMany"
-  | "repeated"
-  | "notParticipant"
-  | "alreadyExists";
+  "tooFew" | "tooMany" | "repeated" | "notParticipant" | "alreadyExists";
 
 /** An exclusion may cover at most half the participants, as the old app did. */
 export function maxExclusionSize(participantCount: number): number {
@@ -65,8 +61,7 @@ export function hasPriceRange({ max }: PriceRange): boolean {
 }
 
 export type GiftUrl =
-  | { valid: true; url: string | undefined }
-  | { valid: false };
+  { valid: true; url: string | undefined } | { valid: false };
 
 // A host with at least one dot, then an optional path, query or fragment.
 const WEB_URL = /^https?:\/\/[^\s/?#@]+\.[^\s/?#@]+(?:[/?#]\S*)?$/i;
