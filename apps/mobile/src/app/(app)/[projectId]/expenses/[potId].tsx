@@ -164,7 +164,7 @@ function SpendingLine({
       <Txt muted style={{ lineHeight: 21 }}>
         {"•"}
       </Txt>
-      <Txt muted size={14} style={{ flex: 1, lineHeight: 21 }}>
+      <Txt selectable muted size={14} style={{ flex: 1, lineHeight: 21 }}>
         <Txt size={14} weight="700">
           {spending.fromName ?? tc("someone")}
         </Txt>{" "}
@@ -301,7 +301,7 @@ export default function PotDetail() {
                 <Txt muted size={12} style={{ letterSpacing: 1 }}>
                   {tExp("totalSpent").toUpperCase()}
                 </Txt>
-                <Txt size={28} weight="700">
+                <Txt selectable size={28} weight="700">
                   {formatMoney(totalSpent)}
                 </Txt>
               </View>
@@ -313,7 +313,7 @@ export default function PotDetail() {
                 <Txt muted size={12} style={{ letterSpacing: 1 }}>
                   {tExp("averagePerPerson").toUpperCase()}
                 </Txt>
-                <Txt size={28} weight="700">
+                <Txt selectable size={28} weight="700">
                   {formatMoney(averagePerPerson)}
                 </Txt>
               </View>

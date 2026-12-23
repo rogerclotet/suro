@@ -56,6 +56,7 @@ function SoloSpendingLine({ spending }: { spending: SoloSpending }) {
   const tExp = useTranslations("mobile.expenses");
   const timeAgo = useTimeAgo();
   const createdAt = spending.createdAt ?? spending._creationTime;
+  const hasDescription = Boolean(spending.description?.trim());
   return (
     <View
       style={{
@@ -67,16 +68,19 @@ function SoloSpendingLine({ spending }: { spending: SoloSpending }) {
       }}
     >
       <View style={{ flex: 1, gap: 4 }}>
-        <Txt size={15} weight="700" numberOfLines={2}>
-          {spending.description?.trim()
-            ? spending.description
-            : tExp("soloUntitledSpending")}
+        <Txt
+          selectable={hasDescription}
+          size={15}
+          weight="700"
+          numberOfLines={2}
+        >
+          {hasDescription ? spending.description : tExp("soloUntitledSpending")}
         </Txt>
         <Txt muted size={13}>
           {timeAgo(createdAt)}
         </Txt>
       </View>
-      <Txt size={15} weight="700">
+      <Txt selectable size={15} weight="700">
         {formatMoney(spending.amount, spending.currency)}
       </Txt>
     </View>
@@ -247,7 +251,7 @@ export default function SoloExpensesView({
                   period={tExp("soloThisMonth")}
                   month={thisMonthLabel}
                 />
-                <Txt size={28} weight="700">
+                <Txt selectable size={28} weight="700">
                   {formatMoney(thisMonthTotal)}
                 </Txt>
               </View>
@@ -260,7 +264,7 @@ export default function SoloExpensesView({
                   period={tExp("soloLastMonth")}
                   month={lastMonthLabel}
                 />
-                <Txt size={28} weight="700">
+                <Txt selectable size={28} weight="700">
                   {formatMoney(lastMonthTotal)}
                 </Txt>
               </View>

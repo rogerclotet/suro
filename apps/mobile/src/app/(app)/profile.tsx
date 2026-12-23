@@ -126,7 +126,9 @@ function ProfileForm({ user }: { user: Doc<"users"> }) {
       </Section>
 
       <Section label={t("email")}>
-        <Txt muted>{user.email ?? "—"}</Txt>
+        <Txt muted selectable={!!user.email}>
+          {user.email ?? "—"}
+        </Txt>
       </Section>
 
       <Section label={t("backgroundColor")} hint={t("backgroundColorHint")}>

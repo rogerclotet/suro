@@ -33,6 +33,7 @@ import {
   type TextInputInstance,
   type TextInputProps,
   type TextProps,
+  type TextStyle,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -629,38 +630,71 @@ export function ProgressBar({
   );
 }
 
-export function Txt({
-  muted,
-  display,
-  size = 16,
-  weight = "400",
-  strike,
-  style,
-  ...rest
-}: TextProps & {
+type Typography = {
   muted?: boolean;
   /** Convergence for titles, tab labels, and other prominent UI copy. */
   display?: boolean;
   size?: number;
   weight?: "400" | "700";
   strike?: boolean;
-}) {
+};
+
+function useTextStyle({
+  muted,
+  display,
+  size = 16,
+  weight = "400",
+  strike,
+}: Typography): TextStyle {
   const t = useTheme();
   const useDisplay = display ?? (size >= 18 && weight === "700");
+  return {
+    fontSize: size,
+    fontWeight: weight,
+    ...(useDisplay ? DISPLAY_FONT : null),
+    color: muted ? t.muted : t.text,
+    textDecorationLine: strike ? "line-through" : "none",
+  };
+}
+
+export function Txt({
+  muted,
+  display,
+  size,
+  weight,
+  strike,
+  style,
+  ...rest
+}: TextProps & Typography) {
+  const base = useTextStyle({ muted, display, size, weight, strike });
+  return <Text {...rest} style={[base, style]} />;
+}
+
+/** Standalone, read-only content where a long press can select a range. */
+export function SelectableText({
+  children,
+  style,
+  ...typography
+}: Typography & { children: string; style?: StyleProp<TextStyle> }) {
+  const base = useTextStyle(typography);
+  // iOS Text's Copy action takes the entire paragraph. A read-only UITextView
+  // gives us selection handles and lets the enclosing screen own scrolling.
+  if (Platform.OS === "ios") {
+    return (
+      <TextInput
+        readOnly
+        multiline
+        scrollEnabled={false}
+        accessibilityRole="text"
+        value={children}
+        style={[base, { padding: 0 }, style]}
+      />
+    );
+  }
   return (
-    <Text
-      {...rest}
-      style={[
-        {
-          fontSize: size,
-          fontWeight: weight,
-          ...(useDisplay ? DISPLAY_FONT : null),
-          color: muted ? t.muted : t.text,
-          textDecorationLine: strike ? "line-through" : "none",
-        },
-        style,
-      ]}
-    />
+    <Text selectable style={[base, style]}>
+      {children}
+    </Text>
   );
 }
 

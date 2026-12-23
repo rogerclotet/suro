@@ -31,7 +31,7 @@ import { useTimeAgo } from "@/lib/datetime";
 import { useOfflineListGet, usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
 import { useTheme } from "@/theme";
-import { KeyboardAwareView, Loading, Txt } from "@/ui";
+import { KeyboardAwareView, Loading, SelectableText, Txt } from "@/ui";
 
 /**
  * Interactive checklist body: inline add, toggle, edit, categories, drag-and-drop.
@@ -246,9 +246,9 @@ export function ListChecklist({
       {!embedded ? (
         <View style={{ gap: 10, paddingBottom: 12 }}>
           {list.description ? (
-            <Txt muted size={14} style={{ lineHeight: 20 }}>
+            <SelectableText muted size={14} style={{ lineHeight: 20 }}>
               {list.description}
-            </Txt>
+            </SelectableText>
           ) : null}
           <Txt muted size={11}>
             {tl("createdMeta", {

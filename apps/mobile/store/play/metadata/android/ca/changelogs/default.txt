@@ -1,2 +1,1 @@
-• Tria si l’esdeveniment dura tot el dia o té un horari concret. Pots fixar-ne la durada amb un toc o triar l’hora de fi.
-• Els avisos d’esdeveniments nous ara mostren la data i, si escau, les hores d’inici i de fi.
+• A l’aplicació mòbil, mantén premut el text per seleccionar i copiar fragments de les descripcions d’esdeveniments, llistes i plantilles.

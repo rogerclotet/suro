@@ -55,6 +55,7 @@ import {
   KeyboardAwareScrollView,
   Loading,
   Screen,
+  SelectableText,
   Sheet,
   Txt,
 } from "@/ui";
@@ -305,12 +306,10 @@ export default function EventDetail() {
         contentContainerStyle={{ padding: 16, gap: 16 }}
       >
         <View style={{ gap: 4 }}>
-          <Txt size={26} weight="700">
+          <SelectableText size={26} weight="700">
             {event.name}
-          </Txt>
-          <Txt muted size={16}>
-            {formatRange(event)}
-          </Txt>
+          </SelectableText>
+          <SelectableText muted>{formatRange(event)}</SelectableText>
           {remaining ? (
             <Txt size={15} style={{ color: t.primary }}>
               {remaining}
@@ -318,7 +317,9 @@ export default function EventDetail() {
           ) : null}
         </View>
 
-        {event.description ? <Txt size={18}>{event.description}</Txt> : null}
+        {event.description ? (
+          <SelectableText size={18}>{event.description}</SelectableText>
+        ) : null}
 
         {showAddChips ? (
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>

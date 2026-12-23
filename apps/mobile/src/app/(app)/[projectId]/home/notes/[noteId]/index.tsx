@@ -21,7 +21,7 @@ import { useTimeAgo } from "@/lib/datetime";
 import { notePreview } from "@/lib/note-content";
 import { usePersistentQuery } from "@/lib/offline";
 import { useProjectId } from "@/lib/project-id";
-import { Fab, Loading, Screen, Txt } from "@/ui";
+import { Fab, Loading, Screen, SelectableText, Txt } from "@/ui";
 
 type Note = NonNullable<FunctionReturnType<typeof api.notes.get>>;
 
@@ -131,9 +131,9 @@ function NoteContent({ id, note }: { id: Id<"notes">; note: Note }) {
           gap: 6,
         }}
       >
-        <Txt size={22} weight="700">
+        <SelectableText size={22} weight="700">
           {note.name}
-        </Txt>
+        </SelectableText>
         <Txt muted size={12}>
           {tNotes("updatedAt", { time: timeAgo(note.updatedAt) })}
         </Txt>

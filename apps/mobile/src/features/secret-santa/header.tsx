@@ -11,7 +11,7 @@ import { Pressable, View } from "react-native";
 import { useLocale, useTranslations } from "@/i18n";
 import { useTimeRemaining } from "@/lib/datetime";
 import { useTheme } from "@/theme";
-import { Txt } from "@/ui";
+import { SelectableText, Txt } from "@/ui";
 import type { SecretSanta } from "./types";
 
 const MINUTE_MS = 60_000;
@@ -62,12 +62,10 @@ export function SecretSantaHeader({
   return (
     <View style={{ gap: 12 }}>
       <View style={{ gap: 4 }}>
-        <Txt size={26} weight="700">
+        <SelectableText size={26} weight="700">
           {secretSanta.name}
-        </Txt>
-        <Txt muted size={16}>
-          {when}
-        </Txt>
+        </SelectableText>
+        <SelectableText muted>{when}</SelectableText>
         {remaining ? (
           <Txt size={15} style={{ color: t.primary }}>
             {remaining}
@@ -75,7 +73,7 @@ export function SecretSantaHeader({
         ) : null}
       </View>
       {secretSanta.description ? (
-        <Txt size={16}>{secretSanta.description}</Txt>
+        <SelectableText>{secretSanta.description}</SelectableText>
       ) : null}
       <View style={{ gap: 6 }}>
         {hasPriceRange(priceRange) ? (

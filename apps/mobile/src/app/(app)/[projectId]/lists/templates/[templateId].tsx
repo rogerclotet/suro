@@ -22,6 +22,7 @@ import {
   KeyboardAwareView,
   Loading,
   Screen,
+  SelectableText,
   Sheet,
   Txt,
 } from "@/ui";
@@ -292,9 +293,9 @@ export default function TemplateEditor() {
                 list detail shows its description/provenance block. */}
               <View style={{ gap: 6, paddingBottom: 12 }}>
                 {template.description ? (
-                  <Txt muted size={14} style={{ lineHeight: 20 }}>
+                  <SelectableText muted size={14} style={{ lineHeight: 20 }}>
                     {template.description}
-                  </Txt>
+                  </SelectableText>
                 ) : null}
                 <View
                   style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
