@@ -138,7 +138,12 @@ async function describeItem(
     // Calendar badges point at events outside the visible month too.
     event:
       kind === "calendar" && present && "startAt" in doc
-        ? { name: doc.name, startAt: doc.startAt, allDay: doc.allDay }
+        ? {
+            name: doc.name,
+            startAt: doc.startAt,
+            endAt: doc.endAt,
+            allDay: doc.allDay,
+          }
         : undefined,
   };
 }

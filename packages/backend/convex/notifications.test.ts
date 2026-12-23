@@ -64,6 +64,77 @@ function newList(name = "Groceries") {
 }
 
 describe("unread activity", () => {
+  it("sends the event name and localized range to each device using its latest zone", async () => {
+    await ctx.bob.mutation(api.pushTokens.register, {
+      token: "phone",
+      timeZone: "UTC",
+    });
+    await ctx.bob.mutation(api.pushTokens.register, {
+      token: "phone",
+      timeZone: "Europe/Madrid",
+    });
+    await ctx.bob.mutation(api.pushTokens.register, {
+      token: "tablet",
+      timeZone: "America/New_York",
+    });
+    await ctx.bob.mutation(api.pushTokens.register, { token: "legacy" });
+    await ctx.bob.mutation(api.pushTokens.register, {
+      token: "bad-zone",
+      timeZone: "unknown",
+    });
+    const eventId = await newEvent("Dinner", Date.UTC(2027, 6, 9, 17));
+    await ctx.t.finishAllScheduledFunctions(vi.runAllTimers);
+    const call = vi
+      .mocked(fetch)
+      .mock.calls.find(([url]) => String(url).includes("exp.host"));
+    const messages = JSON.parse(String(call?.[1]?.body));
+    expect(messages).toHaveLength(4);
+    expect(messages).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          to: "phone",
+          title: "Nou esdeveniment · Family",
+          body: expect.stringMatching(/^Dinner\n.*19:00 - 20:00$/),
+          channelId: "events",
+          data: { path: `/${ctx.ids.group}/calendar/${eventId}` },
+        }),
+        expect.objectContaining({
+          to: "tablet",
+          body: expect.stringMatching(/13:00 - 14:00$/),
+        }),
+        ...["legacy", "bad-zone"].map((to) =>
+          expect.objectContaining({
+            to,
+            body: expect.stringMatching(/17:00 - 18:00 UTC$/),
+          }),
+        ),
+      ]),
+    );
+  });
+
+  it("sends the inclusive all-day range without shifting dates west of UTC", async () => {
+    await ctx.t.run((c) => c.db.patch(ctx.ids.bob, { locale: "es" }));
+    await ctx.bob.mutation(api.pushTokens.register, {
+      token: "phone",
+      timeZone: "America/Los_Angeles",
+    });
+    await ctx.alice.mutation(api.events.create, {
+      projectId: ctx.ids.group,
+      name: "Viaje",
+      allDay: true,
+      startAt: Date.UTC(2027, 0, 15),
+      endAt: Date.UTC(2027, 0, 17),
+    });
+    await ctx.t.finishAllScheduledFunctions(vi.runAllTimers);
+    const call = vi
+      .mocked(fetch)
+      .mock.calls.find(([url]) => String(url).includes("exp.host"));
+    expect(JSON.parse(String(call?.[1]?.body))[0]).toMatchObject({
+      title: "Nuevo evento · Family",
+      body: expect.stringMatching(/^Viaje\n.*15.* - .*17[^:]*$/),
+    });
+  });
+
   it("records creation without push tokens and excludes the actor and nonmembers", async () => {
     const eventId = await newEvent("Next month", Date.UTC(2027, 1, 12));
     expect(await ctx.alice.query(api.notifications.unread)).toEqual([]);
@@ -172,6 +243,7 @@ describe("unread activity", () => {
         event: {
           name: "Dinner",
           startAt: Date.UTC(2027, 1, 12),
+          endAt: Date.UTC(2027, 1, 12, 1),
           allDay: false,
         },
       }),

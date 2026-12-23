@@ -1,1 +1,2 @@
-• If personal expense setup fails, you can now retry from the same screen.
+• Choose between an all-day event and a specific time. Set the duration with one tap or pick your own end time.
+• New event notifications now show the date and, for timed events, the start and end times.

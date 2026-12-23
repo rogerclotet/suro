@@ -779,6 +779,8 @@ export function Segmented({ options }: { options: SegmentedOption[] }) {
         return (
           <Pressable
             key={option.key}
+            accessibilityRole="button"
+            accessibilityState={{ selected: option.active }}
             onPress={option.onPress}
             style={[
               styles.segment,

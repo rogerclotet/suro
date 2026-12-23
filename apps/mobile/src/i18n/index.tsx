@@ -18,7 +18,7 @@ function deviceLocale(): Locale {
   }
 }
 
-function deviceTimeZone(): string | undefined {
+export function deviceTimeZone(): string | undefined {
   try {
     return new Intl.DateTimeFormat().resolvedOptions().timeZone;
   } catch {

@@ -1,1 +1,2 @@
-• Si falla la configuració de les despeses personals, ara ho pots tornar a provar des de la mateixa pantalla.
+• Tria si l’esdeveniment dura tot el dia o té un horari concret. Pots fixar-ne la durada amb un toc o triar l’hora de fi.
+• Els avisos d’esdeveniments nous ara mostren la data i, si escau, les hores d’inici i de fi.

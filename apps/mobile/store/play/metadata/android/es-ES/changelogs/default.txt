@@ -1,1 +1,2 @@
-• Si falla la configuración de los gastos personales, ahora puedes volver a intentarlo desde la misma pantalla.
+• Elige si el evento dura todo el día o tiene un horario concreto. Puedes fijar la duración con un toque o elegir la hora de fin.
+• Los avisos de eventos nuevos ahora muestran la fecha y, cuando corresponde, las horas de inicio y fin.

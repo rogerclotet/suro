@@ -4,19 +4,23 @@ import {
   changeEventDays,
   changeEventEnd,
   changeEventStart,
+  changeEventTime,
   createEventDateDraft,
   DAY_MS,
   editEventDateDraft,
   eventDatesForForm,
   eventDatesForMutation,
+  eventDurationMinutes,
   eventOverlapsDays,
   eventOverlapsRange,
+  formatEventSchedule,
   HOUR_MS,
   inclusiveDayCount,
   isEventOnDay,
   normalizeEventEnd,
   pickUpcomingEvents,
   selectEventDays,
+  setEventDuration,
   timeRemainingParts,
   toggleEventAllDay,
 } from "./events";
@@ -210,4 +214,73 @@ describe("event form dates", () => {
       expect(suggested.to.getTime() - suggested.from.getTime()).toBe(HOUR_MS);
     },
   );
+});
+
+describe("event clock and duration controls", () => {
+  const dates = {
+    from: new Date(2027, 0, 15, 23, 15),
+    to: new Date(2027, 0, 15, 23, 45),
+  };
+  it.each([30, 60, 120] as const)(
+    "sets a %i minute duration, even across midnight",
+    (minutes) => {
+      const next = setEventDuration(dates, minutes);
+      expect(next.from).toEqual(dates.from);
+      expect(eventDurationMinutes(next)).toBe(minutes);
+      expect(next.to).toEqual(new Date(2027, 0, 15, 23, 15 + minutes));
+    },
+  );
+  it("interprets an earlier end clock as overnight without moving the start", () => {
+    const overnight = changeEventTime(dates, "to", 0, 7);
+    expect(overnight).toEqual({
+      from: dates.from,
+      to: new Date(2027, 0, 16, 0, 7),
+    });
+    expect(changeEventTime(overnight, "from", 10, 0).to).toEqual(
+      new Date(2027, 0, 15, 10, 52),
+    );
+  });
+});
+describe("event notification schedules", () => {
+  const event = {
+    startAt: Date.UTC(2027, 0, 16, 22, 30),
+    endAt: Date.UTC(2027, 0, 16, 23, 30),
+    allDay: false,
+  };
+  it("compares dates in the recipient's zone and uses plain hyphens", () => {
+    expect(
+      formatEventSchedule(event, "en", "All day", "Europe/Madrid"),
+    ).toMatch(/Jan 16.*23:30 - .*Jan 17.*00:30$/);
+    expect(
+      formatEventSchedule(event, "en", "All day", "America/New_York"),
+    ).toMatch(/Jan 16.* · 17:30 - 18:30$/);
+  });
+  it("keeps all-day dates independent of device time zone and subtracts the exclusive end", () => {
+    const day = {
+      startAt: Date.UTC(2027, 0, 16),
+      endAt: Date.UTC(2027, 0, 17),
+      allDay: true,
+    };
+    expect(
+      formatEventSchedule(day, "en", "All day", "America/New_York"),
+    ).toMatch(/Jan 16.* · All day$/);
+    expect(
+      formatEventSchedule(
+        { ...day, endAt: Date.UTC(2027, 0, 19) },
+        "en",
+        "All day",
+        "Asia/Tokyo",
+      ),
+    ).toMatch(/Jan 16.* - .*Jan 18/);
+  });
+  it("still renders cached notifications without an end time", () => {
+    expect(
+      formatEventSchedule(
+        { startAt: event.startAt, allDay: false },
+        "en",
+        "All day",
+        "UTC",
+      ),
+    ).toMatch(/Jan 16.* · 22:30$/);
+  });
 });

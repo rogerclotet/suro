@@ -31,7 +31,7 @@ function event(id: string, name: string, startAt: number) {
     ids: [`receipt-${id}` as Id<"notifications">],
     gone: false,
     count: 1,
-    event: { name, startAt, allDay: true },
+    event: { name, startAt, endAt: startAt + 86400000, allDay: true },
   };
 }
 
@@ -52,6 +52,12 @@ function unread(...targets: ReturnType<typeof event>[]): UnreadSection[] {
 it("keeps the session's full event batch and acknowledges only that batch", () => {
   const away = event("away", "Summer trip", Date.UTC(2027, 6, 9));
   const local = event("local", "Dinner", Date.UTC(2026, 11, 12));
+  local.event = {
+    name: "Dinner",
+    startAt: new Date(2026, 11, 12, 19).getTime(),
+    endAt: new Date(2026, 11, 12, 20, 30).getTime(),
+    allDay: false,
+  };
   const later = event(
     "later",
     "Event added during review",
@@ -69,6 +75,8 @@ it("keeps the session's full event batch and acknowledges only that batch", () =
   const dialog = screen.getByRole("dialog");
   expect(within(dialog).getByText("Summer trip")).toBeTruthy();
   expect(within(dialog).getByText("Dinner")).toBeTruthy();
+  expect(within(dialog).getByText(/All day/)).toBeTruthy();
+  expect(within(dialog).getByText(/19:00 - 20:30/)).toBeTruthy();
   expect(markSeen).not.toHaveBeenCalled();
 
   fireEvent.click(within(dialog).getByRole("button", { name: /Summer trip/ }));

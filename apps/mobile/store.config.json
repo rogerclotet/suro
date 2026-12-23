@@ -1,7 +1,7 @@
 {
   "configVersion": 0,
   "apple": {
-    "version": "1.38.1",
+    "version": "1.39.0",
     "copyright": "2026 Roger Clotet",
     "categories": ["PRODUCTIVITY", "LIFESTYLE"],
     "advisory": {
@@ -53,7 +53,7 @@
           "trip",
           "roommate"
         ],
-        "releaseNotes": "• If personal expense setup fails, you can now retry from the same screen.",
+        "releaseNotes": "• Choose between an all-day event and a specific time. Set the duration with one tap or pick your own end time.\n• New event notifications now show the date and, for timed events, the start and end times.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/en/privacy"
@@ -73,7 +73,7 @@
           "hogar",
           "notas"
         ],
-        "releaseNotes": "• Si falla la configuración de los gastos personales, ahora puedes volver a intentarlo desde la misma pantalla.",
+        "releaseNotes": "• Elige si el evento dura todo el día o tiene un horario concreto. Puedes fijar la duración con un toque o elegir la hora de fin.\n• Los avisos de eventos nuevos ahora muestran la fecha y, cuando corresponde, las horas de inicio y fin.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/es/privacidad"
@@ -93,7 +93,7 @@
           "llar",
           "notes"
         ],
-        "releaseNotes": "• Si falla la configuració de les despeses personals, ara ho pots tornar a provar des de la mateixa pantalla.",
+        "releaseNotes": "• Tria si l’esdeveniment dura tot el dia o té un horari concret. Pots fixar-ne la durada amb un toc o triar l’hora de fi.\n• Els avisos d’esdeveniments nous ara mostren la data i, si escau, les hores d’inici i de fi.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/ca/privacitat"

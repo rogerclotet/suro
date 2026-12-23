@@ -1,10 +1,11 @@
 "use client";
 
+import { EVENT_DURATIONS, eventDurationMinutes } from "domain/events";
+import { Clock, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ChangeEvent } from "react";
-import type { DateRange } from "react-day-picker";
-import type { UseFormReturn } from "react-hook-form";
+import { type UseFormReturn, useWatch } from "react-hook-form";
 import type * as v from "valibot";
+import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
 import {
   FormControl,
@@ -14,27 +15,29 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
-import { getTimeString } from "../../get-time-string";
 import type { eventSchema } from "./data";
-
-type EventFormFieldsProps = {
-  form: UseFormReturn<v.InferInput<typeof eventSchema>>;
-  handleDatesChange: (dates: DateRange | undefined) => void;
-  handleStartTimeChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  handleEndTimeChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  handleAllDayChange: (checked: boolean) => void;
-};
+import { EventTimeField } from "./event-time-field";
+import { useEventDates } from "./use-event-dates";
 
 export default function EventFormFields({
   form,
-  handleDatesChange,
-  handleStartTimeChange,
-  handleEndTimeChange,
-  handleAllDayChange,
-}: EventFormFieldsProps) {
+}: {
+  form: UseFormReturn<v.InferInput<typeof eventSchema>>;
+}) {
   const t = useTranslations("calendar");
   const tCommon = useTranslations("common");
+  const {
+    handleDatesChange,
+    handleTimeChange,
+    handleAllDayChange,
+    handleDurationChange,
+  } = useEventDates({ form });
+  const [allDay, dates] = useWatch({
+    control: form.control,
+    name: ["allDay", "dates"],
+  });
+  const { from, to } = dates;
+  const duration = from && to ? eventDurationMinutes({ from, to }) : undefined;
 
   return (
     <>
@@ -51,7 +54,70 @@ export default function EventFormFields({
           </FormItem>
         )}
       />
-
+      <div className="space-y-3">
+        <DatePicker dates={{ from, to }} onDatesChange={handleDatesChange} />
+        <div className="grid grid-cols-2 gap-1 rounded-xl bg-card p-1">
+          <Button
+            type="button"
+            aria-pressed={allDay}
+            variant={allDay ? "default" : "ghost"}
+            onClick={() => handleAllDayChange(true)}
+          >
+            <Sun />
+            {t("allDay")}
+          </Button>
+          <Button
+            type="button"
+            aria-pressed={!allDay}
+            variant={allDay ? "ghost" : "default"}
+            onClick={() => handleAllDayChange(false)}
+          >
+            <Clock />
+            {t("setTime")}
+          </Button>
+        </div>
+        {!allDay && from && to && (
+          <>
+            <div className="grid grid-cols-2 gap-3">
+              <EventTimeField
+                label={t("startTime")}
+                pickerLabel={t("chooseStartTime")}
+                date={from}
+                onChange={(hour, minute) =>
+                  handleTimeChange("from", hour, minute)
+                }
+              />
+              <EventTimeField
+                label={t("endTime")}
+                pickerLabel={t("chooseEndTime")}
+                date={to}
+                onChange={(hour, minute) =>
+                  handleTimeChange("to", hour, minute)
+                }
+              />
+            </div>
+            <fieldset>
+              <legend className="mb-1.5 text-sm font-medium">
+                {t("duration")}
+              </legend>
+              <div className="grid grid-cols-3 gap-2">
+                {EVENT_DURATIONS.map((minutes) => (
+                  <Button
+                    type="button"
+                    key={minutes}
+                    aria-pressed={duration === minutes}
+                    variant="outline"
+                    className="rounded-full aria-pressed:border-primary aria-pressed:bg-muted aria-pressed:text-primary"
+                    onClick={() => handleDurationChange(minutes)}
+                  >
+                    {t(`duration${minutes}`)}
+                  </Button>
+                ))}
+              </div>
+            </fieldset>
+          </>
+        )}
+      </div>
       <FormField
         control={form.control}
         name="description"
@@ -62,67 +128,6 @@ export default function EventFormFields({
               <Input {...field} />
             </FormControl>
             <FormMessage />
-          </FormItem>
-        )}
-      />
-
-      <FormField
-        control={form.control}
-        name="dates"
-        render={({ field }) => (
-          <div className="flex flex-row flex-wrap gap-2">
-            <FormItem className="grow">
-              <FormLabel>{t("dates")}</FormLabel>
-              <DatePicker
-                dates={field.value as DateRange}
-                onDatesChange={handleDatesChange}
-              />
-            </FormItem>
-            <div className="flex grow flex-row gap-2">
-              <FormItem className="w-auto grow">
-                <FormLabel>{t("startTime")}</FormLabel>
-                <Input
-                  type="time"
-                  disabled={form.getValues().allDay}
-                  value={
-                    form.getValues().allDay
-                      ? ""
-                      : getTimeString(field.value?.from)
-                  }
-                  onChange={handleStartTimeChange}
-                  className="justify-center"
-                />
-              </FormItem>
-              <FormItem className="w-auto grow">
-                <FormLabel>{t("endTime")}</FormLabel>
-                <Input
-                  type="time"
-                  disabled={form.getValues().allDay}
-                  value={
-                    form.getValues().allDay
-                      ? ""
-                      : getTimeString(field.value?.to)
-                  }
-                  onChange={handleEndTimeChange}
-                  className="justify-center"
-                />
-              </FormItem>
-            </div>
-          </div>
-        )}
-      />
-
-      <FormField
-        name="allDay"
-        render={({ field }) => (
-          <FormItem className="flex grow flex-row items-center gap-2 space-y-0">
-            <FormControl>
-              <Switch
-                checked={field.value as boolean}
-                onCheckedChange={handleAllDayChange}
-              />
-            </FormControl>
-            <FormLabel>{t("allDay")}</FormLabel>
           </FormItem>
         )}
       />

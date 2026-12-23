@@ -23,12 +23,24 @@ function Form({ initial }: { initial?: Values }) {
       <input
         aria-label="Start"
         type="time"
-        onChange={handlers.handleStartTimeChange}
+        onChange={(e) =>
+          handlers.handleTimeChange(
+            "from",
+            Number(e.target.value.slice(0, 2)),
+            Number(e.target.value.slice(3)),
+          )
+        }
       />
       <input
         aria-label="End"
         type="time"
-        onChange={handlers.handleEndTimeChange}
+        onChange={(e) =>
+          handlers.handleTimeChange(
+            "to",
+            Number(e.target.value.slice(0, 2)),
+            Number(e.target.value.slice(3)),
+          )
+        }
       />
       <button
         type="button"

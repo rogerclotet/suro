@@ -1,12 +1,13 @@
 import {
   changeEventDays,
-  changeEventEnd,
-  changeEventStart,
+  changeEventTime,
   type EventDateDraft,
   type EventDates,
+  type EventDuration,
+  setEventDuration,
   toggleEventAllDay,
 } from "domain/events";
-import { type ChangeEvent, useRef } from "react";
+import { useRef } from "react";
 import type { DateRange } from "react-day-picker";
 import type { UseFormReturn } from "react-hook-form";
 import type * as v from "valibot";
@@ -42,36 +43,22 @@ export function useEventDates({
       }),
     );
   }
-  function changeTime(
-    event: ChangeEvent<HTMLInputElement>,
-    endpoint: "from" | "to",
-  ) {
-    if (!event.target.value) return;
-    const [hour, minute] = event.target.value.split(":").map(Number);
-    if (
-      hour === undefined ||
-      minute === undefined ||
-      !Number.isFinite(hour) ||
-      !Number.isFinite(minute)
-    )
-      return;
-    const draft = currentDraft();
-    const next = new Date(draft.dates[endpoint]);
-    next.setHours(hour, minute, 0, 0);
-    apply({
-      allDay: false,
-      dates:
-        endpoint === "from"
-          ? changeEventStart(draft.dates, next)
-          : changeEventEnd(draft.dates, next),
-    });
-  }
   return {
     handleDatesChange,
-    handleStartTimeChange: (event: ChangeEvent<HTMLInputElement>) =>
-      changeTime(event, "from"),
-    handleEndTimeChange: (event: ChangeEvent<HTMLInputElement>) =>
-      changeTime(event, "to"),
+    handleTimeChange: (
+      endpoint: keyof EventDates,
+      hour: number,
+      minute: number,
+    ) =>
+      apply({
+        allDay: false,
+        dates: changeEventTime(currentDraft().dates, endpoint, hour, minute),
+      }),
+    handleDurationChange: (minutes: EventDuration) =>
+      apply({
+        allDay: false,
+        dates: setEventDuration(currentDraft().dates, minutes),
+      }),
     handleAllDayChange: (checked: boolean) =>
       apply(toggleEventAllDay(currentDraft(), checked)),
   };
