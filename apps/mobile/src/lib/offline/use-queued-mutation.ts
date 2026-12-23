@@ -15,8 +15,7 @@ import { hasUnresolvedTemp, remapArgs, tempIdsIn } from "./outbox-logic";
 import { outbox } from "./outbox-store";
 
 export type MutationOutcome<T> =
-  | { kind: "synced"; value: T }
-  | { kind: "queued"; localId: string | null };
+  { kind: "synced"; value: T } | { kind: "queued"; localId: string | null };
 
 /** Only registered commands can be queued; a queued result is not a server acknowledgement. */
 export function useQueuedMutation<K extends OperationName>(
