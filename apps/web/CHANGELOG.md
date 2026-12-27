@@ -6,6 +6,20 @@ important changes and fixes, not an exhaustive history.
 Each version lists its changes per language (`ca`, `es`, `en`). Every change is tagged
 with a type: `feature`, `fix`, or `improvement`.
 
+## [1.40.0] — 2026-12-27
+
+### ca
+
+- [feature] Ara pots adjuntar diversos fitxers alhora a les llistes i als esdeveniments.
+
+### es
+
+- [feature] Ahora puedes adjuntar varios archivos a la vez a las listas y a los eventos.
+
+### en
+
+- [feature] You can now attach multiple files at once to lists and events.
+
 ## [1.39.1] — 2026-12-23
 
 ### ca

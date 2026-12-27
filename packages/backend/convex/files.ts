@@ -55,11 +55,17 @@ export const saveFile = mutation({
     // Accepted for installed clients but not trusted: the stored blob's own
     // size is recorded (a picker that reports none used to save "0 bytes").
     size: v.number(),
+    listId: v.optional(v.id("lists")),
     eventId: v.optional(v.id("events")),
   },
   handler: async (ctx, args) => {
     const userId = await requireProjectMember(ctx, args.projectId);
     const blob = await requireUnclaimedBlob(ctx, args.storageId);
+    if (args.listId) {
+      const list = await ctx.db.get(args.listId);
+      if (!list || list.projectId !== args.projectId)
+        throw new Error("List not found");
+    }
     if (args.eventId) {
       const event = await ctx.db.get(args.eventId);
       if (event === null || event.projectId !== args.projectId) {
@@ -76,6 +82,7 @@ export const saveFile = mutation({
       type: args.type,
       size: blob.size,
       projectId: args.projectId,
+      listId: args.listId,
       eventId: args.eventId,
       uploadedBy: userId,
     });
@@ -154,6 +161,21 @@ export const listByEvent = query({
     const files = await ctx.db
       .query("files")
       .withIndex("by_event", (q) => q.eq("eventId", event._id))
+      .order("desc")
+      .collect();
+    return Promise.all(files.map((file) => loadFile(ctx, file)));
+  },
+});
+
+export const listByList = query({
+  args: { listId: v.id("lists") },
+  handler: async (ctx, { listId }) => {
+    const list = await ctx.db.get(listId);
+    if (!list) return [];
+    await requireProjectMember(ctx, list.projectId);
+    const files = await ctx.db
+      .query("files")
+      .withIndex("by_list", (q) => q.eq("listId", listId))
       .order("desc")
       .collect();
     return Promise.all(files.map((file) => loadFile(ctx, file)));

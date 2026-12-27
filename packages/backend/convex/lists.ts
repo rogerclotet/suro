@@ -238,6 +238,13 @@ export const remove = mutation({
     for (const item of items) {
       await ctx.db.delete(item._id);
     }
+    const files = await ctx.db
+      .query("files")
+      .withIndex("by_list", (q) => q.eq("listId", listId))
+      .collect();
+    for (const file of files) {
+      await ctx.db.patch(file._id, { listId: undefined });
+    }
     await ctx.db.delete(list._id);
     await track(ctx, userId, "list_deleted", { projectId: list.projectId });
     await recordProjectActivity(ctx, list.projectId);

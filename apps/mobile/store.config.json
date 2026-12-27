@@ -1,7 +1,7 @@
 {
   "configVersion": 0,
   "apple": {
-    "version": "1.39.1",
+    "version": "1.40.0",
     "copyright": "2026 Roger Clotet",
     "categories": ["PRODUCTIVITY", "LIFESTYLE"],
     "advisory": {
@@ -53,7 +53,7 @@
           "trip",
           "roommate"
         ],
-        "releaseNotes": "• In the mobile app, long-press to select and copy part of an event, list or template description.",
+        "releaseNotes": "• You can now attach multiple files at once to lists and events.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/en/privacy"
@@ -73,7 +73,7 @@
           "hogar",
           "notas"
         ],
-        "releaseNotes": "• En la aplicación móvil, mantén pulsado el texto para seleccionar y copiar fragmentos de las descripciones de eventos, listas y plantillas.",
+        "releaseNotes": "• Ahora puedes adjuntar varios archivos a la vez a las listas y a los eventos.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/es/privacidad"
@@ -93,7 +93,7 @@
           "llar",
           "notes"
         ],
-        "releaseNotes": "• A l’aplicació mòbil, mantén premut el text per seleccionar i copiar fragments de les descripcions d’esdeveniments, llistes i plantilles.",
+        "releaseNotes": "• Ara pots adjuntar diversos fitxers alhora a les llistes i als esdeveniments.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/ca/privacitat"

@@ -90,7 +90,9 @@ export default function EventDetail() {
   const eventFiles = usePersistentQuery(api.files.listByEvent, {
     eventId: eid,
   });
-  const { pickImage, pickDocument, pending } = useUploadFile(pid, eid);
+  const { pickImage, pickDocument, pending } = useUploadFile(pid, {
+    eventId: eid,
+  });
   const updateEvent = useMutation(api.events.update);
   const removeEvent = useMutation(api.events.remove);
   const createLinkedList = useMutation(api.events.createLinkedList);
@@ -253,7 +255,7 @@ export default function EventDetail() {
     !linkedList ||
     !linkedNote ||
     !linkedPot ||
-    !hasFiles ||
+    !pending ||
     candidates.length > 0;
 
   // Auto-created linked records inherit the event's name (events.createLinked*);
@@ -344,7 +346,7 @@ export default function EventDetail() {
                 onPress={() => setPotPicker(true)}
               />
             ) : null}
-            {!hasFiles ? (
+            {!pending ? (
               <AddChip
                 icon={Upload}
                 label={tFiles("uploadFile")}

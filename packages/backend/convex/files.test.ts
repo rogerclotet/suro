@@ -64,7 +64,7 @@ function storeBlob(content = "hello") {
 
 async function saveFamilyFile(
   name = "photo",
-  over: { eventId?: Id<"events"> } = {},
+  over: { listId?: Id<"lists">; eventId?: Id<"events"> } = {},
 ) {
   const storageId = await storeBlob();
   return alice.mutation(api.files.saveFile, {
@@ -73,7 +73,7 @@ async function saveFamilyFile(
     name,
     type: "image/png",
     size: 5,
-    eventId: over.eventId,
+    ...over,
   });
 }
 
@@ -116,7 +116,37 @@ describe("files: upload + listing", () => {
 });
 
 describe("files: event attachment", () => {
-  it("attaches a file to an event and lists it by event", async () => {
+  it("keeps list attachments scoped and detaches them on deletion", async () => {
+    const listId = await alice.mutation(api.lists.create, {
+      projectId: ids.family,
+      name: "Trip",
+    });
+    await saveFamilyFile("Other");
+    await saveFamilyFile("Map", { listId });
+    await saveFamilyFile("Tickets", { listId });
+    expect(
+      (await alice.query(api.files.listByList, { listId })).map(
+        (file) => file.name,
+      ),
+    ).toEqual(["Tickets", "Map"]);
+    await expect(bob.query(api.files.listByList, { listId })).rejects.toThrow();
+    const foreign = await bob.mutation(api.lists.create, {
+      projectId: ids.other,
+      name: "Private",
+    });
+    await expect(
+      saveFamilyFile("Invalid", { listId: foreign }),
+    ).rejects.toThrow("List not found");
+    await alice.mutation(api.lists.remove, { listId });
+    expect(await alice.query(api.files.listByList, { listId })).toEqual([]);
+    const files = await alice.query(api.files.listByProject, {
+      projectId: ids.family,
+    });
+    expect(files).toHaveLength(3);
+    expect(files.every((file) => !file.listId)).toBe(true);
+  });
+
+  it("attaches multiple files to an event and lists it by event", async () => {
     const eventId = await alice.mutation(api.events.create, {
       projectId: ids.family,
       name: "Trip",
@@ -126,8 +156,9 @@ describe("files: event attachment", () => {
     });
     await saveFamilyFile("Map", { eventId });
 
+    await saveFamilyFile("Tickets", { eventId });
     const byEvent = await alice.query(api.files.listByEvent, { eventId });
-    expect(byEvent.map((f) => f.name)).toEqual(["Map"]);
+    expect(byEvent.map((f) => f.name)).toEqual(["Tickets", "Map"]);
   });
 
   it("detaches files (keeps them) when their event is deleted", async () => {

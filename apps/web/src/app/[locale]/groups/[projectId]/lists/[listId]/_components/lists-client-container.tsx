@@ -2,12 +2,15 @@
 
 import { CalendarFold } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import Files from "@/app/[locale]/groups/[projectId]/files/_components/files";
+import UploadButton from "@/app/[locale]/groups/[projectId]/files/_components/upload-button";
 import { ClientOnly } from "@/components/client-only";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import ShareButton from "@/components/ui/share-button";
 import { Link, useRouter } from "@/i18n/navigation";
 import { formatRelative } from "@/lib/format-relative";
+import { useListFiles } from "@/lib/queries/use-files";
 import {
   useList,
   useListSummaries,
@@ -35,6 +38,7 @@ export default function ListsClientContainer({
 
   // Lists + templates come reactively from Convex.
   const lists = useListSummaries(projectId);
+  const files = useListFiles(currentListId);
   const currentList = useList(currentListId);
   const templates = useProjectTemplates(projectId) ?? [];
 
@@ -151,6 +155,14 @@ export default function ListsClientContainer({
         </p>
       </div>
 
+      <div className="space-y-3">
+        <UploadButton
+          projectId={currentList.projectId}
+          listId={currentList.id}
+          variant="chip"
+        />
+        {files && files.length > 0 && <Files files={files} />}
+      </div>
       <CheckList list={currentList} />
     </div>
   );

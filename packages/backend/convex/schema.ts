@@ -215,6 +215,7 @@ export default defineSchema({
     type: v.string(),
     size: v.number(),
     projectId: v.id("projects"),
+    listId: v.optional(v.id("lists")),
     eventId: v.optional(v.id("events")),
     uploadedBy: v.id("users"),
     // Page-1 preview for PDFs, rendered async after upload (see pdfThumbnails).
@@ -223,6 +224,7 @@ export default defineSchema({
     legacyId: v.optional(v.string()),
   })
     .index("by_project", ["projectId"])
+    .index("by_list", ["listId"])
     .index("by_event", ["eventId"])
     // Blob ownership lookups (see model/blobs.ts).
     .index("by_storageId", ["storageId"])

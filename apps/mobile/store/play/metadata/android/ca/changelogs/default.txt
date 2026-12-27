@@ -1,1 +1,1 @@
-• A l’aplicació mòbil, mantén premut el text per seleccionar i copiar fragments de les descripcions d’esdeveniments, llistes i plantilles.
+• Ara pots adjuntar diversos fitxers alhora a les llistes i als esdeveniments.

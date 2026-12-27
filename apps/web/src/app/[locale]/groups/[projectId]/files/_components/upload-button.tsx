@@ -14,11 +14,13 @@ import { cn } from "@/lib/utils";
 export default function UploadButton({
   projectId,
   eventId,
+  listId,
   variant = "default",
   className,
   onUploadingChange,
 }: {
   projectId: string;
+  listId?: string;
   eventId?: string | undefined;
   variant?: "default" | "chip";
   className?: string;
@@ -61,6 +63,7 @@ export default function UploadButton({
           name: file.name,
           type: file.type,
           size: file.size,
+          listId: listId as Id<"lists"> | undefined,
           eventId: eventId ? (eventId as Id<"events">) : undefined,
         });
       }
