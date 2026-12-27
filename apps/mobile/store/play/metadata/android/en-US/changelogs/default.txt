@@ -1,1 +1,1 @@
-• In the mobile app, long-press to select and copy part of an event, list or template description.
+• You can now attach multiple files at once to lists and events.

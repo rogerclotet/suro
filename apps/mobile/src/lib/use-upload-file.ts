@@ -34,7 +34,10 @@ export type PendingUpload = {
  */
 export function useUploadFile(
   projectId: Id<"projects">,
-  eventId?: Id<"events">,
+  target:
+    | { eventId: Id<"events"> }
+    | { listId: Id<"lists"> }
+    | undefined = undefined,
 ) {
   const generateUploadUrl = useMutation(api.files.generateUploadUrl);
   const saveFile = useMutation(api.files.saveFile);
@@ -62,7 +65,7 @@ export function useUploadFile(
       const { storageId } = JSON.parse(res.body) as { storageId: string };
       await saveFile({
         projectId,
-        eventId,
+        ...target,
         storageId: storageId as Id<"_storage">,
         name: stripExtension(asset.name),
         type: asset.mimeType,
@@ -86,34 +89,38 @@ export function useUploadFile(
     }
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],
+      allowsMultipleSelection: true,
       quality: 0.9,
     });
-    const asset = result.canceled ? null : result.assets[0];
-    if (!asset) {
+    if (result.canceled) {
       return;
     }
-    await upload({
-      uri: asset.uri,
-      name: asset.fileName ?? "image",
-      mimeType: asset.mimeType ?? "image/jpeg",
-      size: asset.fileSize ?? 0,
-    });
+    for (const asset of result.assets) {
+      await upload({
+        uri: asset.uri,
+        name: asset.fileName ?? "image",
+        mimeType: asset.mimeType ?? "image/jpeg",
+        size: asset.fileSize ?? 0,
+      });
+    }
   }
 
   async function pickDocument() {
     const result = await DocumentPicker.getDocumentAsync({
+      multiple: true,
       copyToCacheDirectory: true,
     });
-    const asset = result.canceled ? null : result.assets[0];
-    if (!asset) {
+    if (result.canceled) {
       return;
     }
-    await upload({
-      uri: asset.uri,
-      name: asset.name,
-      mimeType: asset.mimeType ?? "application/octet-stream",
-      size: asset.size ?? 0,
-    });
+    for (const asset of result.assets) {
+      await upload({
+        uri: asset.uri,
+        name: asset.name,
+        mimeType: asset.mimeType ?? "application/octet-stream",
+        size: asset.size ?? 0,
+      });
+    }
   }
 
   return { pickImage, pickDocument, busy: pending !== null, pending };

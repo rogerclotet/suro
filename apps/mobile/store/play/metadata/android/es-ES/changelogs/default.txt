@@ -1,1 +1,1 @@
-• En la aplicación móvil, mantén pulsado el texto para seleccionar y copiar fragmentos de las descripciones de eventos, listas y plantillas.
+• Ahora puedes adjuntar varios archivos a la vez a las listas y a los eventos.

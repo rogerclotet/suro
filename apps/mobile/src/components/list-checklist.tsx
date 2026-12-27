@@ -11,12 +11,14 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { DropProvider, Droppable } from "react-native-reanimated-dnd";
+import { FileGallery } from "@/components/file-gallery";
 import { InlineAddItemRow, NewItemRow } from "@/components/inline-add-item";
 import {
   EMPTY_TASK_DRAFT,
   type ItemTaskFields,
   taskDraftToArgs,
 } from "@/components/task-fields";
+import { chooseAndUpload } from "@/components/upload-button";
 import { DraggableItemRow, GhostDropSection } from "@/features/lists/item-rows";
 import { ItemSheet, NewCategorySheet } from "@/features/lists/item-sheets";
 import { groupByCategory } from "@/features/lists/sections";
@@ -29,9 +31,11 @@ import { useStableRowKeys } from "@/features/lists/use-stable-row-keys";
 import { useTranslations } from "@/i18n";
 import { useTimeAgo } from "@/lib/datetime";
 import { useOfflineListGet, usePersistentQuery } from "@/lib/offline";
+import { isTempId } from "@/lib/offline/types";
 import { useProjectId } from "@/lib/project-id";
+import { useUploadFile } from "@/lib/use-upload-file";
 import { useTheme } from "@/theme";
-import { KeyboardAwareView, Loading, SelectableText, Text } from "@/ui";
+import { Button, KeyboardAwareView, Loading, SelectableText, Text } from "@/ui";
 
 /**
  * Interactive checklist body: inline add, toggle, edit, categories, drag-and-drop.
@@ -259,6 +263,7 @@ export function ListChecklist({
               ? ` · ${tl("updatedMeta", { date: timeAgo(list.updatedAt) })}`
               : ""}
           </Text>
+          {!isTempId(list._id) ? <ListFiles listId={list._id} /> : null}
         </View>
       ) : null}
 
@@ -434,5 +439,37 @@ export function ListChecklist({
         onClose={cancelNewCategory}
       />
     </DropProvider>
+  );
+}
+
+function ListFiles({ listId }: { listId: Id<"lists"> }) {
+  const projectId = useProjectId();
+  const files = usePersistentQuery(api.files.listByList, { listId });
+  const upload = useUploadFile(projectId, { listId });
+  const t = useTranslations("mobile.files");
+  const tc = useTranslations("mobile.common");
+  return (
+    <>
+      <Button
+        variant="ghost"
+        title={t("uploadFile")}
+        disabled={upload.busy}
+        onPress={() =>
+          chooseAndUpload(upload, {
+            title: t("sharePrompt"),
+            photo: t("photo"),
+            document: t("document"),
+            cancel: tc("cancel"),
+          })
+        }
+      />
+      {files?.length || upload.pending ? (
+        <FileGallery
+          files={files ?? []}
+          pending={upload.pending}
+          showEventBadge={false}
+        />
+      ) : null}
+    </>
   );
 }
