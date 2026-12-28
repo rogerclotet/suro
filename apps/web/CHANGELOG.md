@@ -6,6 +6,20 @@ important changes and fixes, not an exhaustive history.
 Each version lists its changes per language (`ca`, `es`, `en`). Every change is tagged
 with a type: `feature`, `fix`, or `improvement`.
 
+## [1.40.1] — 2026-12-28
+
+### ca
+
+- [fix] Hem millorat la seguretat dels codis que reps per correu electrònic per iniciar la sessió.
+
+### es
+
+- [fix] Hemos mejorado la seguridad de los códigos que recibes por correo electrónico para iniciar sesión.
+
+### en
+
+- [fix] We’ve improved the security of the sign-in codes you receive by email.
+
 ## [1.40.0] — 2026-12-27
 
 ### ca
