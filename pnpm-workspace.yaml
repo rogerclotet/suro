@@ -50,7 +50,8 @@ overrides:
   # vite dev-server file disclosure / XSS — GHSA-587h-7wmj-h5pm,
   # GHSA-698v-4r3x-3vcv, GHSA-r825-w8mm-5pxw, GHSA-rq7h-c2jc-7f22,
   # GHSA-9jrq-w75r-8gcw (via vitest, test tooling only).
-  "vite@>=8.0.0 <8.1.6": "^8.1.6"
+  # Network-exposed Vite dev server RCE — GHSA-p4f5-76q4-ffq7.
+  "vite@>=8.0.0 <8.3.7": "^8.3.7"
   # The rest are eas-cli's own pinned dependencies (build/submit tooling, never
   # shipped in an app or the web server). Semver-compatible patch pins only:
   # joi ReDoS / prototype pollution — GHSA-6h2x-m376-mqjq, GHSA-wr44-6hxh-3jwq.
