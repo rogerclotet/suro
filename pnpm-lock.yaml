@@ -267,8 +267,8 @@ importers:
         specifier: ^9.0.0
         version: 9.0.0(@dnd-kit/core@6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@fontsource/convergence':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@hookform/resolvers':
         specifier: ^6.0.2
         version: 6.0.2(@sinclair/typebox@0.27.12)(@standard-schema/spec@1.1.0)(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(joi@17.13.9)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@6.0.3))(yup@1.7.1)(zod@4.6.7)
@@ -1894,8 +1894,8 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource/convergence@5.3.1':
-    resolution: {integrity: sha512-9a1j2uypaI4RyhgUb4qfwvK986h03rO9xJq2Yeq+1ekn5Ur/qumdsFRQ8XBRFUwvIxV6wu3wru6qsCDFxyP2XA==}
+  '@fontsource/convergence@6.0.0':
+    resolution: {integrity: sha512-IFiEHyANfCLc0u+k1rOLBstVxp/6MOocu81DXYMBxZDQmxyNa+DPV8R1nPF2vG3MLCJ5sRS6Ygw3elybhT8TPA==}
 
   '@formatjs/bigdecimal@0.2.7':
     resolution: {integrity: sha512-B4+XY/e4u5v261r3a37Kq2ax91gPZSKGyVpx8X5dygAggLlUz+6MeBpmAhaBFGB8WQ4JB1qD+QtKHk9aJkEb9Q==}
@@ -11110,7 +11110,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource/convergence@5.3.1': {}
+  '@fontsource/convergence@6.0.0': {}
 
   '@formatjs/bigdecimal@0.2.7': {}
 
