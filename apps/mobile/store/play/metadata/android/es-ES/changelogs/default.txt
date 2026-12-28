@@ -1,1 +1,1 @@
-• Ahora puedes adjuntar varios archivos a la vez a las listas y a los eventos.
+• Hemos mejorado la seguridad de los códigos que recibes por correo electrónico para iniciar sesión.

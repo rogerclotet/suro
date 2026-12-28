@@ -1,1 +1,1 @@
-• You can now attach multiple files at once to lists and events.
+• We’ve improved the security of the sign-in codes you receive by email.

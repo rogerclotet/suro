@@ -1,7 +1,7 @@
 {
   "configVersion": 0,
   "apple": {
-    "version": "1.40.0",
+    "version": "1.40.1",
     "copyright": "2026 Roger Clotet",
     "categories": ["PRODUCTIVITY", "LIFESTYLE"],
     "advisory": {
@@ -53,7 +53,7 @@
           "trip",
           "roommate"
         ],
-        "releaseNotes": "• You can now attach multiple files at once to lists and events.",
+        "releaseNotes": "• We’ve improved the security of the sign-in codes you receive by email.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/en/privacy"
@@ -73,7 +73,7 @@
           "hogar",
           "notas"
         ],
-        "releaseNotes": "• Ahora puedes adjuntar varios archivos a la vez a las listas y a los eventos.",
+        "releaseNotes": "• Hemos mejorado la seguridad de los códigos que recibes por correo electrónico para iniciar sesión.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/es/privacidad"
@@ -93,7 +93,7 @@
           "llar",
           "notes"
         ],
-        "releaseNotes": "• Ara pots adjuntar diversos fitxers alhora a les llistes i als esdeveniments.",
+        "releaseNotes": "• Hem millorat la seguretat dels codis que reps per correu electrònic per iniciar la sessió.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/ca/privacitat"
