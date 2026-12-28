@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@auth/core": "0.41.3",
-    "@convex-dev/auth": "^0.0.96",
+    "@convex-dev/auth": "^0.0.101",
     "@oslojs/crypto": "^1.0.1",
     "@oslojs/encoding": "^1.1.0",
     "convex": "^1.52.0",
