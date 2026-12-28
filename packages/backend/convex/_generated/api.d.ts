@@ -13,6 +13,7 @@ import type * as ResendOTP from "../ResendOTP.js";
 import type * as analytics from "../analytics.js";
 import type * as auth from "../auth.js";
 import type * as authOtpLocale from "../authOtpLocale.js";
+import type * as authV2 from "../authV2.js";
 import type * as categories from "../categories.js";
 import type * as crons from "../crons.js";
 import type * as events from "../events.js";
@@ -71,6 +72,7 @@ declare const fullApi: ApiFromModules<{
   analytics: typeof analytics;
   auth: typeof auth;
   authOtpLocale: typeof authOtpLocale;
+  authV2: typeof authV2;
   categories: typeof categories;
   crons: typeof crons;
   events: typeof events;
@@ -144,4 +146,6 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  auth: import("@convex-dev/auth-v2/_generated/component.js").ComponentApi<"auth">;
+};

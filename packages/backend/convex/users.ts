@@ -1,9 +1,8 @@
-import { getAuthUserId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { deleteUserAccount } from "./model/account";
 import { track } from "./model/analytics";
-import { requireUserId } from "./model/auth";
+import { getAuthUserId, requireUserId } from "./model/auth";
 import { requireUnclaimedBlob } from "./model/blobs";
 import { CATPPUCCIN_COLOR_KEYS } from "./model/colors";
 import { serveFileUrl } from "./model/fileUrls";

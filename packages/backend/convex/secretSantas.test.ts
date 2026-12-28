@@ -1,17 +1,14 @@
-import { convexTest } from "convex-test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { authTest } from "../test/auth";
 import { api } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import { deleteUserAccount } from "./model/account";
-import schema from "./schema";
-
-const modules = import.meta.glob(["./**/*.ts", "!./**/*.test.ts"]);
 
 const EXCHANGE_AT = Date.UTC(2026, 11, 20, 19);
 const HOUR = 3_600_000;
 
 async function setup() {
-  const t = convexTest(schema, modules);
+  const t = authTest();
   const ids = await t.run(async (ctx) => {
     const adminId = await ctx.db.insert("users", { name: "Admin" });
     const annaId = await ctx.db.insert("users", { name: "Anna" });

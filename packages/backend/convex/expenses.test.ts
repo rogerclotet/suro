@@ -1,10 +1,7 @@
-import { convexTest } from "convex-test";
 import { beforeEach, describe, expect, it } from "vitest";
+import { authTest } from "../test/auth";
 import { api } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
-import schema from "./schema";
-
-const modules = import.meta.glob(["./**/*.ts", "!./**/*.test.ts"]);
 
 /** Narrow a detail-query result the test just created: `getPot` now returns
  * null for a missing pot, so field access needs the non-null guarantee the
@@ -22,12 +19,8 @@ type Ids = {
   family: Id<"projects">;
 };
 
-function setup() {
-  return convexTest(schema, modules);
-}
-
 // Family has two members so pots (which need at least two) are creatable.
-async function seed(t: ReturnType<typeof setup>): Promise<Ids> {
+async function seed(t: ReturnType<typeof authTest>): Promise<Ids> {
   return t.run(async (ctx) => {
     const alice = await ctx.db.insert("users", {
       name: "Alice",
@@ -49,12 +42,12 @@ async function seed(t: ReturnType<typeof setup>): Promise<Ids> {
   });
 }
 
-let t: ReturnType<typeof setup>;
+let t: ReturnType<typeof authTest>;
 let ids: Ids;
-let alice: ReturnType<ReturnType<typeof setup>["withIdentity"]>;
+let alice: ReturnType<typeof t.withIdentity>;
 
 beforeEach(async () => {
-  t = setup();
+  t = authTest();
   ids = await seed(t);
   alice = t.withIdentity({ subject: `${ids.alice}|session` });
 });
