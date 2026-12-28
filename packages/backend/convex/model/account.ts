@@ -1,4 +1,3 @@
-import { components } from "../_generated/api";
 import type { Id } from "../_generated/dataModel";
 import type { MutationCtx } from "../_generated/server";
 import { deleteUserSecretSantaData } from "./secretSantas";
@@ -156,20 +155,7 @@ export async function deleteUserAccount(
     await ctx.storage.delete(user.customImageStorageId);
   }
 
-  // A user can have sessions on both generations of the app.
-  const componentSessions = await ctx.runQuery(
-    components.auth.public.listSessions,
-    {
-      userId,
-    },
-  );
-  if (componentSessions.length > 0) {
-    await ctx.runMutation(components.auth.public.revokeSessions, {
-      sessionIds: componentSessions.map((session) => session.sessionId),
-    });
-  }
-
-  // Convex Auth v1 tables (spread via `...authTables` in schema.ts).
+  // Convex Auth tables (spread via `...authTables` in schema.ts).
   const accounts = await ctx.db
     .query("authAccounts")
     .withIndex("userIdAndProvider", (q) => q.eq("userId", userId))

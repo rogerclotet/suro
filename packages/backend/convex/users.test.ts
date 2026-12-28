@@ -1,6 +1,9 @@
+import { convexTest } from "convex-test";
 import { describe, expect, it } from "vitest";
-import { authTest } from "../test/auth";
 import { api } from "./_generated/api";
+import schema from "./schema";
+
+const modules = import.meta.glob(["./**/*.ts", "!./**/*.test.ts"]);
 
 /**
  * Alice owns "Family" (a list + item + a stored file, Bob is also a member) and
@@ -8,7 +11,7 @@ import { api } from "./_generated/api";
  * push token and a full set of Convex Auth rows.
  */
 async function seedAccount() {
-  const t = authTest();
+  const t = convexTest(schema, modules);
   const ids = await t.run(async (ctx) => {
     const alice = await ctx.db.insert("users", { email: "a@x.test" });
     const bob = await ctx.db.insert("users", { email: "b@x.test" });
@@ -109,7 +112,7 @@ async function seedAccount() {
 
 describe("users.deleteAccount", () => {
   it("requires authentication", async () => {
-    const t = authTest();
+    const t = convexTest(schema, modules);
     await expect(t.mutation(api.users.deleteAccount, {})).rejects.toThrow();
   });
 

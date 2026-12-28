@@ -8,7 +8,6 @@
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
     "allowJs": true,
-    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
