@@ -60,7 +60,7 @@ export default function NewEvents({ projectId }: { projectId: string }) {
     >
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
-          {tn("newEventsCount", { count: events.length })}
+          {t("newEvents")}
         </Button>
       </DialogTrigger>
       <DialogContent
@@ -82,7 +82,12 @@ export default function NewEvents({ projectId }: { projectId: string }) {
                       setSelected(event);
                     }}
                   >
-                    <UnreadDot count={isNew ? 1 : 0} />
+                    <UnreadDot
+                      projectId={projectId}
+                      itemId={event.id}
+                      snapshot={event.ids}
+                      count={isNew ? 1 : 0}
+                    />
                     <span className="min-w-0 flex-1 wrap-anywhere">
                       <span className="block font-semibold">{event.name}</span>
                       <span className="block text-sm text-muted-foreground">
@@ -117,7 +122,11 @@ export default function NewEvents({ projectId }: { projectId: string }) {
             />
           </div>
         ) : batchIds.length > 0 ? (
-          <Button variant="outline" onClick={() => void markSeen(batchIds)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => void markSeen(batchIds)}
+          >
             {tn("markAllSeen")}
           </Button>
         ) : null}

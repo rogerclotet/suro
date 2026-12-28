@@ -7,7 +7,7 @@ import {
   internalQuery,
   query,
 } from "./_generated/server";
-import { notifyUsers } from "./model/notify";
+import { notifyUsers, taskPushParams } from "./model/notify";
 import { requireProjectMember } from "./model/permissions";
 import { compareTaskItems } from "./model/tasks";
 
@@ -150,7 +150,7 @@ export const remind = internalMutation({
       projectId: list.projectId,
       userIds: [item.assigneeId],
       bodyKey: "task_due",
-      bodyParams: { name: item.name },
+      bodyParams: taskPushParams(item.name, list.name, item),
       target: {
         kind: "lists",
         listId: list._id,

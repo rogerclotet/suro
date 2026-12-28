@@ -46,7 +46,11 @@ export default function EventPreview({
             <span className="truncate text-base leading-snug font-semibold">
               {event.name}
             </span>
-            <UnreadDot count={changes} />
+            <UnreadDot
+              projectId={event.projectId}
+              itemId={event.id}
+              count={changes}
+            />
           </div>
           {event.files.length > 0 && (
             <Tooltip>

@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/responsive-menu";
 import { SidebarMenuButton, useSidebar } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
-import { UnreadBadge, UnreadDot } from "@/components/unread-badge";
+import { UnreadBadge } from "@/components/unread-badge";
 import { unreadCount, unreadElsewhere } from "@/lib/notifications";
 import { useUnreadNotifications } from "@/lib/queries/use-notifications";
 import { useSession } from "@/lib/session";
@@ -65,7 +65,7 @@ export default function ProjectSelector() {
                 : session?.user.name}
             </span>
           </div>
-          <UnreadDot count={elsewhere} className="ml-auto" />
+          <UnreadBadge count={elsewhere} className="ml-auto" />
           <ChevronsUpDownIcon className={elsewhere ? undefined : "ml-auto"} />
         </SidebarMenuButton>
       </ResponsiveMenuTrigger>

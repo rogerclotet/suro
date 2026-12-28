@@ -61,16 +61,19 @@ export const saveFile = mutation({
   handler: async (ctx, args) => {
     const userId = await requireProjectMember(ctx, args.projectId);
     const blob = await requireUnclaimedBlob(ctx, args.storageId);
+    let parentName: string | undefined;
     if (args.listId) {
       const list = await ctx.db.get(args.listId);
       if (!list || list.projectId !== args.projectId)
         throw new Error("List not found");
+      parentName = list.name;
     }
     if (args.eventId) {
       const event = await ctx.db.get(args.eventId);
       if (event === null || event.projectId !== args.projectId) {
         throw new Error("Event not found");
       }
+      parentName = event.name;
     }
     const name = args.name.trim();
     if (name === "") {
@@ -97,7 +100,12 @@ export const saveFile = mutation({
       projectId: args.projectId,
       actorId: userId,
       bodyKey: "file_uploaded",
-      bodyParams: { name },
+      bodyParams: parentName ? { name, parentName } : { name },
+      pushTarget: args.eventId
+        ? { kind: "calendar", eventId: args.eventId }
+        : args.listId
+          ? { kind: "lists", listId: args.listId }
+          : undefined,
       target: { kind: "files", fileId },
     });
     await track(ctx, userId, "file_uploaded", {

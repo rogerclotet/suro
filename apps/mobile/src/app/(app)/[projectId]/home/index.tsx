@@ -19,7 +19,7 @@ import { sectionHeaderBadges } from "@/components/header-badges";
 import { HomeSectionChips } from "@/components/home-section-chips";
 import { useFormatDue } from "@/components/task-fields";
 import { TaskRow } from "@/components/task-row";
-import { NewItemLabel, UnreadDot } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { useLocale, useTranslations } from "@/i18n";
 import {
   useFormatEventRange,
@@ -383,7 +383,7 @@ function EventCard({
           <Text weight="700" numberOfLines={1} style={{ flexShrink: 1 }}>
             {event.name}
           </Text>
-          <UnreadDot count={changes} />
+          <UnreadDot projectId={pid} itemId={event._id} count={changes} />
         </View>
         <Text muted size={13} numberOfLines={1}>
           {when}
@@ -436,7 +436,11 @@ function FeaturedListCard({ list }: { list: ActiveList }) {
           >
             {list.name}
           </Text>
-          <NewItemLabel count={changes} />
+          <UnreadDot
+            projectId={list.projectId}
+            itemId={list._id}
+            count={changes}
+          />
         </View>
         {list.description ? (
           <Text muted size={13} numberOfLines={1}>

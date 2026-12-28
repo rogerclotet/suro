@@ -13,7 +13,7 @@ import { type ReactNode, useMemo, useState } from "react";
 import { Pressable, ScrollView, SectionList, Switch, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { sectionHeaderBadges } from "@/components/header-badges";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { useTranslations } from "@/i18n";
 import {
   useNotificationDetails,
@@ -210,7 +210,11 @@ export default function ListsOverview() {
                     >
                       {item.name}
                     </Text>
-                    <NewItemLabel count={changes} />
+                    <UnreadDot
+                      projectId={pid}
+                      itemId={item._id}
+                      count={changes}
+                    />
                   </View>
                   {taskChanges > 0 && (
                     <Text size={12} weight="700" style={{ color: t.primary }}>

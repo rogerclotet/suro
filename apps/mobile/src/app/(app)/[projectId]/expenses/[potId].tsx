@@ -14,7 +14,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Alert, Dimensions, Pressable, ScrollView, View } from "react-native";
 import { Avatar } from "@/components/avatar";
 import { headerCreateAction } from "@/components/header-badges";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { useLocale, useTranslations } from "@/i18n";
 import { useTimeAgo } from "@/lib/datetime";
 import { formatMoney, parseMoney } from "@/lib/money";
@@ -159,6 +159,7 @@ function SpendingLine({
   const tc = useTranslations("mobile.common");
   const te = useTranslations("expenses");
   const when = useSpendingWhen();
+  const projectId = useProjectId();
   return (
     <View style={{ flexDirection: "row", gap: 8 }}>
       <Text muted style={{ lineHeight: 21 }}>
@@ -189,7 +190,11 @@ function SpendingLine({
         ) : null}{" "}
         {when(spending.createdAt ?? spending._creationTime)}
       </Text>
-      <NewItemLabel count={isNew ? 1 : 0} />
+      <UnreadDot
+        projectId={projectId}
+        itemId={spending._id}
+        count={isNew ? 1 : 0}
+      />
     </View>
   );
 }
@@ -399,13 +404,7 @@ export default function PotDetail() {
         >
           {tExp("spendings")}
         </Text>
-        {pending.length > 0 && (
-          <Button
-            title={tn("markAllSeen")}
-            variant="ghost"
-            onPress={() => void markSeen(pending.map((entry) => entry.id))}
-          />
-        )}
+
         {pot.spendings.length === 0 ? (
           <Text muted style={{ fontStyle: "italic", paddingVertical: 8 }}>
             {tExp("noSpendings")}
@@ -420,6 +419,14 @@ export default function PotDetail() {
               />
             ))}
           </View>
+        )}
+
+        {pending.length > 0 && (
+          <Button
+            title={tn("markAllSeen")}
+            variant="ghost"
+            onPress={() => void markSeen(pending.map((entry) => entry.id))}
+          />
         )}
       </ScrollView>
 

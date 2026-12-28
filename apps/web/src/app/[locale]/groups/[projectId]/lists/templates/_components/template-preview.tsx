@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { Link } from "@/i18n/navigation";
 import { useUnreadItemCount } from "@/lib/queries/use-notifications";
 
@@ -28,7 +28,11 @@ export default function TemplatePreview({ template }: { template: Template }) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <span className="min-w-0 truncate">{template.name}</span>
-            <NewItemLabel count={changes} />
+            <UnreadDot
+              projectId={template.projectId}
+              itemId={template.id}
+              count={changes}
+            />
           </CardTitle>
           {template.description && (
             <CardDescription className="line-clamp-2">

@@ -65,7 +65,12 @@ async function deliver(
         )
       : {
           title,
-          body: localizeNotification(bodyKey, bodyParams, recipient.locale),
+          body: localizeNotification(
+            bodyKey,
+            bodyParams,
+            recipient.locale,
+            recipient.timeZone,
+          ),
         }),
     data: { path },
     ...(channelId ? { channelId } : {}),

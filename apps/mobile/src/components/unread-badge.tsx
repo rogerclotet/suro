@@ -1,39 +1,31 @@
-import { View } from "react-native";
+import { SEEN_DELAY_MS, visibleReceiptIds } from "domain/notifications";
+import { useIsFocused } from "expo-router";
+import { useEffect, useEffectEvent, useRef } from "react";
+import { AppState, Dimensions, type View } from "react-native";
+import Animated, { FadeOut } from "react-native-reanimated";
 import { useTranslations } from "@/i18n";
+import {
+  useAppActive,
+  useMarkNotificationsSeen,
+  useUnreadNotifications,
+} from "@/lib/notifications";
 import { useTheme } from "@/theme";
-import { Text } from "@/ui";
+import { useUncoveredBySheet } from "@/ui";
 
-export function UnreadBadge({ count }: { count: number }) {
+export function UnreadBadge({
+  count,
+  ref,
+}: {
+  count: number;
+  ref?: React.Ref<React.ComponentRef<typeof View>>;
+}) {
   const t = useTheme();
   const tr = useTranslations("mobile.groups");
-  if (!count) return null;
-  return (
-    <View
-      accessibilityLabel={tr("unreadCount", { count })}
-      style={{
-        minWidth: 22,
-        height: 22,
-        paddingHorizontal: 6,
-        borderRadius: 11,
-        backgroundColor: t.primary,
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Text size={12} weight="700" style={{ color: t.onPrimary }}>
-        {count > 99 ? "99+" : count}
-      </Text>
-    </View>
-  );
-}
-
-/** Marks a row whose item changed since the user last opened it. */
-export function UnreadDot({ count }: { count: number }) {
-  const t = useTheme();
-  const tr = useTranslations("mobile.groups");
-  if (!count) return null;
-  return (
-    <View
+  return count ? (
+    <Animated.View
+      ref={ref}
+      collapsable={false}
+      exiting={FadeOut.duration(200)}
       accessible
       accessibilityLabel={tr("unreadCount", { count })}
       style={{
@@ -44,15 +36,79 @@ export function UnreadDot({ count }: { count: number }) {
         flexShrink: 0,
       }}
     />
+  ) : null;
+}
+
+type Row = { projectId: string; itemId: string; snapshot?: readonly string[] };
+export function UnreadDot({ count, ...row }: Row & { count: number }) {
+  const ref = useRef<React.ComponentRef<typeof View>>(null);
+  return (
+    <>
+      <UnreadBadge ref={ref} count={count} />
+      {count > 0 && <ObserveRow {...row} marker={ref} />}
+    </>
   );
 }
 
-export function NewItemLabel({ count }: { count: number }) {
-  const t = useTheme();
-  const tr = useTranslations("notifications");
-  return count > 0 ? (
-    <Text size={12} weight="700" style={{ color: t.primary, flexShrink: 0 }}>
-      {tr("newItem")}
-    </Text>
-  ) : null;
+// A sheet or nested scroll view can clip a row inside the device window.
+function visible(node: React.ComponentRef<typeof View>) {
+  const rect = node.getBoundingClientRect();
+  const { height, width } = Dimensions.get("window");
+  if (
+    !rect.width ||
+    !rect.height ||
+    rect.top < 0 ||
+    rect.left < 0 ||
+    rect.right > width ||
+    rect.bottom > height
+  )
+    return false;
+  for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+    const box = parent.getBoundingClientRect();
+    if (box.height && (rect.top < box.top - 1 || rect.bottom > box.bottom + 1))
+      return false;
+  }
+  return true;
+}
+
+function ObserveRow({
+  projectId,
+  itemId,
+  snapshot,
+  marker,
+}: Row & { marker: React.RefObject<React.ComponentRef<typeof View> | null> }) {
+  const focused = useIsFocused();
+  const uncovered = useUncoveredBySheet();
+  const active = useAppActive() && uncovered;
+  const ids = visibleReceiptIds(
+    useUnreadNotifications(),
+    projectId,
+    itemId,
+    snapshot,
+  );
+  const mark = useMarkNotificationsSeen(projectId, true);
+  const seen = useEffectEvent(() => void mark(ids));
+  const key = ids.join(",");
+  useEffect(() => {
+    if (!active || !focused || !key) return;
+    let since: number | undefined;
+    const timer = setInterval(() => {
+      if (
+        !marker.current ||
+        AppState.currentState !== "active" ||
+        !visible(marker.current)
+      ) {
+        since = undefined;
+        return;
+      }
+      const now = performance.now();
+      since ??= now;
+      if (now - since >= SEEN_DELAY_MS) {
+        clearInterval(timer);
+        seen();
+      }
+    }, 150);
+    return () => clearInterval(timer);
+  }, [active, focused, key, marker]);
+  return null;
 }

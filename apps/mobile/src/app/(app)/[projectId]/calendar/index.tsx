@@ -268,7 +268,7 @@ function NewEvents({ onOpen }: { onOpen: (eventId: string) => void }) {
           }}
         >
           <Text weight="700" style={{ color: t.primary }}>
-            {tn("newEventsCount", { count: events.length })}
+            {tCal("newEvents")}
           </Text>
         </Pressable>
       )}
@@ -318,7 +318,12 @@ function NewEvents({ onOpen }: { onOpen: (eventId: string) => void }) {
                   borderBottomColor: t.border,
                 }}
               >
-                <UnreadDot count={isNew ? 1 : 0} />
+                <UnreadDot
+                  projectId={pid}
+                  itemId={event.id}
+                  snapshot={event.ids}
+                  count={isNew ? 1 : 0}
+                />
                 <View style={{ flex: 1 }}>
                   <Text weight="700">{event.name}</Text>
                   <Text muted size={13}>
@@ -389,7 +394,11 @@ function EventCard({
           >
             {event.name}
           </Text>
-          <UnreadDot count={changes} />
+          <UnreadDot
+            projectId={event.projectId}
+            itemId={event._id}
+            count={changes}
+          />
         </View>
         <Text muted size={13}>
           {formatTime(event)}

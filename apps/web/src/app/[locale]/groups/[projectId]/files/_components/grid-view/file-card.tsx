@@ -4,7 +4,7 @@ import { CalendarFold } from "lucide-react";
 import Image from "next/image";
 import NextLink from "next/link";
 import type { File } from "@/app/_data/file";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { Link } from "@/i18n/navigation";
 import {
   useMarkNotificationsSeen,
@@ -56,7 +56,11 @@ export default function FileCard({ file }: { file: File }) {
           >
             {file.name}
           </NextLink>
-          <NewItemLabel count={uploads.length} />
+          <UnreadDot
+            projectId={file.projectId}
+            itemId={file.id}
+            count={uploads.length}
+          />
           {isOwner && (
             <span className="flex shrink-0 items-center gap-2">
               <EditFileButton file={file} />

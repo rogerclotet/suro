@@ -75,11 +75,8 @@ export default function ProjectTabs() {
   const liveProjects = useQuery(api.projects.listMine);
   const unread = useUnreadNotifications();
   // A tab press always opens its section; the rows inside mark what changed.
-  function badge(section: NotificationSection | "home") {
-    const count = unreadCount(unread, projectId, section);
-    return count
-      ? String(Math.min(count, 99)) + (count > 99 ? "+" : "")
-      : undefined;
+  function hasUnread(section: NotificationSection | "home") {
+    return unreadCount(unread, projectId, section) > 0;
   }
 
   const isMember = projects?.some((p) => p._id === projectId);
@@ -132,26 +129,22 @@ export default function ProjectTabs() {
       >
         <Trigger name="home">
           <Label>{tNav("home")}</Label>
-          <Badge hidden={badge("home") === undefined}>{badge("home")}</Badge>
+          <Badge hidden={!hasUnread("home")} />
           <Icon sf="house" md="home" />
         </Trigger>
         <Trigger name="lists">
           <Label>{tNav("lists")}</Label>
-          <Badge hidden={badge("lists") === undefined}>{badge("lists")}</Badge>
+          <Badge hidden={!hasUnread("lists")} />
           <Icon sf="checklist" md="checklist" />
         </Trigger>
         <Trigger name="calendar">
           <Label>{tNav("calendar")}</Label>
-          <Badge hidden={badge("calendar") === undefined}>
-            {badge("calendar")}
-          </Badge>
+          <Badge hidden={!hasUnread("calendar")} />
           <Icon sf="calendar" md="calendar_month" />
         </Trigger>
         <Trigger name="expenses">
           <Label>{tNav("expenses")}</Label>
-          <Badge hidden={badge("expenses") === undefined}>
-            {badge("expenses")}
-          </Badge>
+          <Badge hidden={!hasUnread("expenses")} />
           <Icon sf="creditcard" md="payments" />
         </Trigger>
       </Tabs>

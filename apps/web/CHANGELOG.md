@@ -6,6 +6,20 @@ important changes and fixes, not an exhaustive history.
 Each version lists its changes per language (`ca`, `es`, `en`). Every change is tagged
 with a type: `feature`, `fix`, or `improvement`.
 
+## [1.41.0] — 2026-12-28
+
+### ca
+
+- [improvement] Els punts de novetat desapareixen quan veus cada element. Les notificacions del mòbil ara indiquen on s’ha compartit un fitxer i donen més detalls de les tasques i les despeses.
+
+### es
+
+- [improvement] Los puntos de novedad desaparecen al ver cada elemento. Las notificaciones del móvil ahora indican dónde se ha compartido un archivo y dan más detalles de las tareas y los gastos.
+
+### en
+
+- [improvement] Unread dots fade as you see each item. Mobile notifications now tell you where files were shared and include more detail about tasks and expenses.
+
 ## [1.40.1] — 2026-12-28
 
 ### ca

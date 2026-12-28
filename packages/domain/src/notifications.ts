@@ -131,3 +131,33 @@ export function notificationDetails<Id extends string>(
     .flatMap((receipt) => receipt.details ?? [])
     .filter((entry) => !entry.gone);
 }
+
+/** Only acknowledge the actual row, never tasks or transactions on its parent. */
+export function visibleReceiptIds<Id extends string>(
+  receipts: readonly UnreadReceipts<Id>[],
+  projectId: string,
+  itemId: string,
+  snapshot?: readonly string[],
+): Id[] {
+  return receipts.flatMap((section) => {
+    if (section.projectId !== projectId) return [];
+    const details = section.details ?? [];
+    const direct = section.targets
+      .filter((target) => target.id === itemId && !target.gone)
+      .flatMap((target) => target.ids)
+      .filter((id) => !details.some((detail) => detail.id === id));
+    const rows = details
+      .filter(
+        (detail) =>
+          detail.itemId === itemId &&
+          !detail.gone &&
+          (detail.reason === "file" || detail.reason === "spending"),
+      )
+      .map((detail) => detail.id);
+    return [...direct, ...rows].filter(
+      (id) => !snapshot || snapshot.includes(id),
+    );
+  });
+}
+
+export const SEEN_DELAY_MS = 1000;
