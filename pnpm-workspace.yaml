@@ -45,12 +45,17 @@ overrides:
   "shell-quote@<1.11.0": ">=1.11.0"
   # compression memory-leak DoS — GHSA-vc2v-76pw-4v95 (via @expo/cli dev server).
   "compression@<1.8.2": "^1.8.2"
+  # cross-spawn Windows batch file command injection — GHSA-ghv9-86vm-4v8m.
+  # Windows argument injection via backslashes — GHSA-m6qr-m48x-3xhh.
+  # Windows command injection via non-program names — GHSA-w3gc-668g-rf8f.
+  "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1"
   # source-map-js event-loop DoS — GHSA-68fv-2mgg-jv7q (via jsdom's css-tree).
   "source-map-js@<1.2.2": "^1.2.2"
   # vite dev-server file disclosure / XSS — GHSA-587h-7wmj-h5pm,
   # GHSA-698v-4r3x-3vcv, GHSA-r825-w8mm-5pxw, GHSA-rq7h-c2jc-7f22,
   # GHSA-9jrq-w75r-8gcw (via vitest, test tooling only).
-  "vite@>=8.0.0 <8.1.6": "^8.1.6"
+  # Network-exposed Vite dev server RCE — GHSA-p4f5-76q4-ffq7.
+  "vite@>=8.0.0 <8.3.7": "^8.3.7"
   # The rest are eas-cli's own pinned dependencies (build/submit tooling, never
   # shipped in an app or the web server). Semver-compatible patch pins only:
   # joi ReDoS / prototype pollution — GHSA-6h2x-m376-mqjq, GHSA-wr44-6hxh-3jwq.
