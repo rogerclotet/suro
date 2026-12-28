@@ -1,1 +1,1 @@
-• We’ve improved the security of the sign-in codes you receive by email.
+• Unread dots fade as you see each item. Mobile notifications now tell you where files were shared and include more detail about tasks and expenses.

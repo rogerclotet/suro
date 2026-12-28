@@ -11,7 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { Link } from "@/i18n/navigation";
 import {
   useNotificationDetails,
@@ -52,7 +52,7 @@ export default function PotPreview({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <span className="min-w-0 truncate">{pot.name}</span>
-            <NewItemLabel count={changes} />
+            <UnreadDot projectId={projectId} itemId={pot.id} count={changes} />
           </CardTitle>
           {spendings > 0 && (
             <p className="text-sm font-semibold text-primary">

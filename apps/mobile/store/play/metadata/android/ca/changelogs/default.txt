@@ -1,1 +1,1 @@
-• Hem millorat la seguretat dels codis que reps per correu electrònic per iniciar la sessió.
+• Els punts de novetat desapareixen quan veus cada element. Les notificacions del mòbil ara indiquen on s’ha compartit un fitxer i donen més detalls de les tasques i les despeses.

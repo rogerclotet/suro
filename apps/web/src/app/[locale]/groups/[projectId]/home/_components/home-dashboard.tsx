@@ -306,7 +306,11 @@ function EventCard({
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
           <span className="truncate font-semibold">{event.name}</span>
-          <UnreadDot count={changes} />
+          <UnreadDot
+            projectId={event.projectId}
+            itemId={event.id}
+            count={changes}
+          />
         </div>
         <div className="truncate text-[13px] text-muted-foreground">{when}</div>
       </div>

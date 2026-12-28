@@ -9,7 +9,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/touch-tooltip";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { Link } from "@/i18n/navigation";
 import {
   useMarkNotificationsSeen,
@@ -76,7 +76,11 @@ export default function FileListItem({ file }: { file: File }) {
             <span className="truncate">{file.name}</span>
           </NextLink>
 
-          <NewItemLabel count={uploads.length} />
+          <UnreadDot
+            projectId={file.projectId}
+            itemId={file.id}
+            count={uploads.length}
+          />
           {file.uploadedBy.id === session?.data?.user.id && (
             <>
               <EditFileButton file={file} />

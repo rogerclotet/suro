@@ -4,6 +4,7 @@ import {
   notificationDetails,
   type UnreadReceipts,
   unreadItemCount,
+  visibleReceiptIds,
   visitedReceiptIds,
 } from "./notifications";
 
@@ -115,4 +116,38 @@ it("keeps exact task updates unread when opening their list, and templates out o
   expect(
     notificationDetails([section], "group", "lists").map((entry) => entry.id),
   ).toEqual(["new-task"]);
+});
+
+it("only sees the rows shown, excluding later updates and actionable details", () => {
+  expect(
+    visibleReceiptIds(receipts, "group", "groceries", ["groceries-1"]),
+  ).toEqual(["groceries-1"]);
+  expect(visibleReceiptIds(receipts, "group", "deleted-list")).toEqual([]);
+  const details = (
+    ["file", "spending", "assigned", "due", "drawn", "invited"] as const
+  ).map((reason) => ({
+    id: reason,
+    itemId: `${reason}-row`,
+    reason,
+    gone: false,
+  }));
+  const section = {
+    projectId: "group",
+    section: "lists",
+    ids: ["parent", ...details.map((d) => d.id)],
+    details,
+    targets: [
+      {
+        id: "list",
+        gone: false,
+        ids: ["parent", "assigned", "due", "spending"],
+      },
+    ],
+  };
+  expect(visibleReceiptIds([section], "group", "list")).toEqual(["parent"]);
+  for (const { reason, itemId } of details)
+    expect(visibleReceiptIds([section], "group", itemId)).toEqual(
+      reason === "file" || reason === "spending" ? [reason] : [],
+    );
+  expect(visibleReceiptIds([section], "other", "file-row")).toEqual([]);
 });

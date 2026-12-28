@@ -372,7 +372,7 @@ describe("due reminders", () => {
     expect(body[0]).toMatchObject({
       to: "ExpoToken[alice]",
       title: "Family",
-      body: "Task due: Trash",
+      body: "Task due: Trash · Chores · Jan 1, 1970, 12:00 AM UTC",
       channelId: "tasks",
     });
     const row = await t.run((ctx) => ctx.db.get(item));

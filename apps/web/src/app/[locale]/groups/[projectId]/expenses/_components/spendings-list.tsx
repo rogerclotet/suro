@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import type { Spending } from "@/app/_data/spending";
 import { Button } from "@/components/ui/button";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import {
   useMarkNotificationsSeen,
   useNotificationDetails,
@@ -33,23 +33,27 @@ export default function SpendingsList({
 
   return (
     <div className="space-y-3">
+      <ul className="list-disc space-y-2 pl-6">
+        {spendings.map((spending) => (
+          <li key={spending.id}>
+            <UnreadDot
+              projectId={projectId}
+              itemId={spending.id}
+              count={newItems.has(spending.id) ? 1 : 0}
+            />{" "}
+            <SpendingLine spending={spending} />
+          </li>
+        ))}
+      </ul>
       {pending.length > 0 && (
         <Button
           size="sm"
-          variant="outline"
+          variant="ghost"
           onClick={() => void markSeen(pending.map((entry) => entry.id))}
         >
           {t("markAllSeen")}
         </Button>
       )}
-      <ul className="list-disc space-y-2 pl-6">
-        {spendings.map((spending) => (
-          <li key={spending.id}>
-            <NewItemLabel count={newItems.has(spending.id) ? 1 : 0} />{" "}
-            <SpendingLine spending={spending} />
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

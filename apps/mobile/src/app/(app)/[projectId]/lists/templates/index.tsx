@@ -7,7 +7,7 @@ import { LayoutTemplate } from "lucide-react-native";
 import { useState } from "react";
 import { FlatList, Pressable, View } from "react-native";
 import { headerCreateAction } from "@/components/header-badges";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { useTranslations } from "@/i18n";
 import { useUnreadItemCount } from "@/lib/notifications";
 import { usePersistentQuery } from "@/lib/offline";
@@ -150,7 +150,11 @@ function TemplateRow({
           >
             {template.name}
           </Text>
-          <NewItemLabel count={changes} />
+          <UnreadDot
+            projectId={template.projectId}
+            itemId={template._id}
+            count={changes}
+          />
         </View>
         <Text muted size={13} numberOfLines={1} style={{ marginTop: 2 }}>
           {subtitle}

@@ -65,19 +65,20 @@ export default function Files() {
           onScroll={fab.onScroll}
           scrollEventThrottle={16}
         >
-          {ids.length > 0 && (
-            <Button
-              title={tn("markAllSeen")}
-              variant="ghost"
-              onPress={() => void markSeen(ids)}
-            />
-          )}
           {files.length === 0 && !pending ? (
             <View style={{ paddingVertical: 24, alignItems: "center" }}>
               <Text muted>{tFiles("empty")}</Text>
             </View>
           ) : (
             <FileGallery files={files} pending={pending} />
+          )}
+
+          {ids.length > 0 && (
+            <Button
+              title={tn("markAllSeen")}
+              variant="ghost"
+              onPress={() => void markSeen(ids)}
+            />
           )}
         </ScrollView>
       )}

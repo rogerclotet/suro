@@ -38,7 +38,7 @@ export function useNotificationDetails(
   return notificationDetails(useUnreadNotifications(), projectId, section);
 }
 
-export function useMarkNotificationsSeen(projectId: string) {
+export function useMarkNotificationsSeen(projectId: string, silent = false) {
   const update = useMutation(api.notifications.markRead);
   const t = useTranslations("notifications");
   return useCallback(
@@ -48,10 +48,10 @@ export function useMarkNotificationsSeen(projectId: string) {
         await update({ projectId: projectId as Id<"projects">, ids });
       } catch (error) {
         console.error("[notifications] markRead failed", error);
-        toast.error(t("seenFailed"));
+        if (!silent) toast.error(t("seenFailed"));
       }
     },
-    [projectId, t, update],
+    [projectId, t, update, silent],
   );
 }
 

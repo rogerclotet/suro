@@ -65,6 +65,13 @@ const SheetCountContext = createContext<{
   release: () => void;
 }>({ anyOpen: false, acquire: () => {}, release: () => {} });
 
+/** Rows behind a modal sheet must stay unread. */
+export function useUncoveredBySheet() {
+  const { anyOpen } = useContext(SheetCountContext);
+  const presented = useContext(SheetPresentationContext);
+  return presented ?? !anyOpen;
+}
+
 export function SheetHost({ children }: { children: ReactNode }) {
   const [openCount, setOpenCount] = useState(0);
   const acquire = useCallback(() => setOpenCount((c) => c + 1), []);

@@ -36,7 +36,7 @@ export default function FilesView({ projectId }: { projectId: string }) {
           />
         )}
         {files !== undefined && ids.length > 0 && (
-          <Button variant="outline" onClick={() => void markSeen(ids)}>
+          <Button variant="ghost" size="sm" onClick={() => void markSeen(ids)}>
             {tn("markAllSeen")}
           </Button>
         )}

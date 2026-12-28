@@ -1,7 +1,7 @@
 {
   "configVersion": 0,
   "apple": {
-    "version": "1.40.1",
+    "version": "1.41.0",
     "copyright": "2026 Roger Clotet",
     "categories": ["PRODUCTIVITY", "LIFESTYLE"],
     "advisory": {
@@ -53,7 +53,7 @@
           "trip",
           "roommate"
         ],
-        "releaseNotes": "• We’ve improved the security of the sign-in codes you receive by email.",
+        "releaseNotes": "• Unread dots fade as you see each item. Mobile notifications now tell you where files were shared and include more detail about tasks and expenses.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/en/privacy"
@@ -73,7 +73,7 @@
           "hogar",
           "notas"
         ],
-        "releaseNotes": "• Hemos mejorado la seguridad de los códigos que recibes por correo electrónico para iniciar sesión.",
+        "releaseNotes": "• Los puntos de novedad desaparecen al ver cada elemento. Las notificaciones del móvil ahora indican dónde se ha compartido un archivo y dan más detalles de las tareas y los gastos.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/es/privacidad"
@@ -93,7 +93,7 @@
           "llar",
           "notes"
         ],
-        "releaseNotes": "• Hem millorat la seguretat dels codis que reps per correu electrònic per iniciar la sessió.",
+        "releaseNotes": "• Els punts de novetat desapareixen quan veus cada element. Les notificacions del mòbil ara indiquen on s’ha compartit un fitxer i donen més detalls de les tasques i les despeses.",
         "marketingUrl": "https://suroapp.cat",
         "supportUrl": "https://suroapp.cat",
         "privacyPolicyUrl": "https://suroapp.cat/ca/privacitat"

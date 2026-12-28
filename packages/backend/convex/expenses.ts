@@ -534,8 +534,12 @@ export const createSpending = mutation({
         ? "spending_created_with_description"
         : "spending_created",
       bodyParams: cleanDescription
-        ? { amount: (amount / 100).toFixed(2), description: cleanDescription }
-        : { amount: (amount / 100).toFixed(2) },
+        ? {
+            potName: pot.name,
+            amount: (amount / 100).toFixed(2),
+            description: cleanDescription,
+          }
+        : { potName: pot.name, amount: (amount / 100).toFixed(2) },
       target: { kind: "expenses", potId, spendingId },
     });
     await track(ctx, userId, "spending_created", {

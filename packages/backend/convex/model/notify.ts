@@ -13,6 +13,7 @@ type Activity = {
   projectId: Id<"projects">;
   bodyKey: string;
   eventTimes?: EventTimes;
+  pushTarget?: NotificationTarget;
   bodyParams: Record<string, string>;
   target: NotificationTarget;
 };
@@ -52,7 +53,7 @@ export async function notifyUsers(
       bodyKey,
       bodyParams,
       eventTimes: activity.eventTimes,
-      path: notificationPath(projectId, target),
+      path: notificationPath(projectId, activity.pushTarget ?? target),
     });
   }
 }
@@ -65,10 +66,29 @@ export async function notifyProject(
     .query("projectMembers")
     .withIndex("by_project", (q) => q.eq("projectId", activity.projectId))
     .collect();
+  const actor =
+    activity.target.kind === "lists" || activity.target.kind === "notes"
+      ? (await ctx.db.get(activity.actorId))?.name?.trim()
+      : undefined;
   await notifyUsers(ctx, {
     ...activity,
+    bodyParams: actor ? { ...activity.bodyParams, actor } : activity.bodyParams,
     userIds: members
       .filter((member) => member.userId !== activity.actorId)
       .map((member) => member.userId),
   });
+}
+
+export function taskPushParams(
+  name: string,
+  listName: string,
+  { dueAt, dueAllDay }: { dueAt?: number; dueAllDay?: boolean },
+): Record<string, string> {
+  return {
+    name,
+    listName,
+    ...(dueAt === undefined
+      ? {}
+      : { dueAt: String(dueAt), dueAllDay: String(!!dueAllDay) }),
+  };
 }

@@ -7,7 +7,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { Avatar } from "@/components/avatar";
 import { sectionHeaderBadges } from "@/components/header-badges";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { useTranslations } from "@/i18n";
 import { formatMoney } from "@/lib/money";
 import {
@@ -187,7 +187,7 @@ function PotCard({
         >
           {pot.name}
         </Text>
-        <NewItemLabel count={changes} />
+        <UnreadDot projectId={projectId} itemId={pot._id} count={changes} />
       </View>
       {spendings > 0 && (
         <Text size={13} weight="700" style={{ color: t.primary }}>

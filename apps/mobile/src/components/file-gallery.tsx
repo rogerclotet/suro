@@ -19,7 +19,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { useTranslations } from "@/i18n";
 import { isImage, isPdf, readableSize } from "@/lib/files";
 import {
@@ -193,6 +193,7 @@ function GalleryTile({
   onPress: () => void;
   onActions: () => void;
 }) {
+  const projectId = useProjectId();
   return (
     <View style={{ width: size }}>
       <Pressable
@@ -245,7 +246,7 @@ function GalleryTile({
       <Text size={12} weight="700" numberOfLines={1} style={{ marginTop: 6 }}>
         {file.name}
       </Text>
-      <NewItemLabel count={newCount} />
+      <UnreadDot projectId={projectId} itemId={file._id} count={newCount} />
       <Text muted size={11} numberOfLines={1}>
         {readableSize(file.size)}
       </Text>

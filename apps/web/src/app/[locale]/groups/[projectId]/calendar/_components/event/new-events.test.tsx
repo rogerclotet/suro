@@ -71,7 +71,7 @@ it("keeps the session's full event batch and acknowledges only that batch", () =
     </NextIntlClientProvider>
   );
   const view = render(calendarReview);
-  fireEvent.click(screen.getByRole("button", { name: "New events (2)" }));
+  fireEvent.click(screen.getByRole("button", { name: "New events" }));
   const dialog = screen.getByRole("dialog");
   expect(within(dialog).getByText("Summer trip")).toBeTruthy();
   expect(within(dialog).getByText("Dinner")).toBeTruthy();

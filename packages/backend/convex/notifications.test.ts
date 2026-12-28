@@ -545,3 +545,41 @@ describe("unread activity", () => {
     expect(await ctx.outsider.query(api.notifications.unread)).toEqual([]);
   });
 });
+
+it.each(["event", "list"])(
+  "opens the %s from a file push and keeps the file receipt",
+  async (kind) => {
+    const parent =
+      kind === "event"
+        ? { eventId: await newEvent("Dinner", Date.UTC(2027, 6, 9, 17)) }
+        : { listId: await newList("Dinner") };
+    await ctx.t.finishAllScheduledFunctions(vi.runAllTimers);
+    await ctx.bob.mutation(api.pushTokens.register, { token: "phone" });
+    const storageId = await ctx.t.run((c) =>
+      c.storage.store(new Blob(["hello"])),
+    );
+    const fileId = await ctx.alice.mutation(api.files.saveFile, {
+      projectId: ctx.ids.group,
+      storageId,
+      name: "Menu.png",
+      type: "image/png",
+      size: 5,
+      ...parent,
+    });
+    await ctx.t.finishAllScheduledFunctions(vi.runAllTimers);
+    const call = vi
+      .mocked(fetch)
+      .mock.calls.find(([url]) => String(url).includes("exp.host"));
+    const [message] = JSON.parse(String(call?.[1]?.body));
+    expect(message.body).toContain("Menu.png");
+    expect(message.body).toContain("Dinner");
+    expect(message.channelId).toBe("files");
+    expect(message.data.path).toBe(
+      `/${ctx.ids.group}/${parent.eventId ? `calendar/${parent.eventId}` : `lists/${parent.listId}`}`,
+    );
+    const sections = await ctx.bob.query(api.notifications.unread, {});
+    expect(
+      sections.find((s) => s.section === "files")?.details?.[0]?.itemId,
+    ).toBe(fileId);
+  },
+);

@@ -90,12 +90,41 @@ export function localizeNotification(
   key: string,
   params: Record<string, string>,
   locale: string,
+  timeZone?: string,
 ): string {
-  const template = MESSAGES[key]?.[normalizeLocale(locale)];
+  const language = normalizeLocale(locale);
+  const template = MESSAGES[key]?.[language];
   if (template === undefined) {
     return params.name ?? params.description ?? params.userName ?? "";
   }
-  return template.replace(/\{(\w+)\}/g, (_, name) => params[name] ?? "");
+  if (key === "file_uploaded" && params.parentName) {
+    return {
+      en: `${params.name} added to ${params.parentName}`,
+      ca: `S’ha afegit ${params.name} a ${params.parentName}`,
+      es: `Se ha añadido ${params.name} a ${params.parentName}`,
+    }[language];
+  }
+  const body = template.replace(/\{(\w+)\}/g, (_, name) => params[name] ?? "");
+  if (params.actor && (key === "note_created" || key === "list_created"))
+    return `${params.actor} · ${body}`;
+  if (params.potName && key.startsWith("spending_created"))
+    return `${body} · ${params.potName}`;
+  if (key !== "task_assigned" && key !== "task_due") return body;
+  const parts = [body, params.listName];
+  if (params.dueAt) {
+    const allDay = params.dueAllDay === "true";
+    const zone = allDay ? "UTC" : validZone(timeZone);
+    const date = new Date(Number(params.dueAt));
+    if (Number.isFinite(date.getTime())) {
+      const due = new Intl.DateTimeFormat(language, {
+        timeZone: zone ?? "UTC",
+        dateStyle: "medium",
+        timeStyle: allDay ? undefined : "short",
+      }).format(date);
+      parts.push(`${due}${zone ? "" : " UTC"}`);
+    }
+  }
+  return parts.filter(Boolean).join(" · ");
 }
 
 const EVENT_COPY = {
@@ -113,16 +142,7 @@ export function eventNotification(
 ) {
   const language = normalizeLocale(locale);
   const copy = EVENT_COPY[language];
-  // A legacy token or an unsupported device zone must not spoil the whole batch.
-  let zone: string | undefined;
-  if (timeZone && !event.allDay) {
-    try {
-      zone = new Intl.DateTimeFormat(language, { timeZone }).resolvedOptions()
-        .timeZone;
-    } catch {
-      // Label the UTC fallback explicitly so it can't be mistaken for local time.
-    }
-  }
+  const zone = event.allDay ? "UTC" : validZone(timeZone);
   const schedule = formatEventSchedule(
     event,
     language,
@@ -133,4 +153,14 @@ export function eventNotification(
     title: `${copy.title} · ${group}`,
     body: `${name}\n${schedule}${!event.allDay && !zone ? " UTC" : ""}`,
   };
+}
+
+function validZone(timeZone?: string) {
+  if (!timeZone) return undefined;
+  try {
+    return new Intl.DateTimeFormat("en", { timeZone }).resolvedOptions()
+      .timeZone;
+  } catch {
+    return undefined;
+  }
 }

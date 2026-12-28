@@ -10,7 +10,7 @@ import {
   headerBackAction,
   headerCreateAction,
 } from "@/components/header-badges";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { useTranslations } from "@/i18n";
 import { useTimeAgo } from "@/lib/datetime";
 import { notePreview } from "@/lib/note-content";
@@ -202,7 +202,7 @@ function NoteCard({
         >
           {note.name}
         </Text>
-        <NewItemLabel count={changes} />
+        <UnreadDot projectId={projectId} itemId={note._id} count={changes} />
       </View>
       {preview ? (
         <Text

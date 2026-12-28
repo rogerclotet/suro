@@ -3,7 +3,7 @@ import { completionPatch } from "domain/tasks";
 import { mutation } from "./_generated/server";
 import { track } from "./model/analytics";
 import { ensureCategorySuggestion } from "./model/categories";
-import { notifyUsers } from "./model/notify";
+import { notifyUsers, taskPushParams } from "./model/notify";
 import {
   assertProjectMembership,
   requireItemAccess,
@@ -63,7 +63,7 @@ export const create = mutation({
         userIds: [args.assigneeId],
         projectId: list.projectId,
         bodyKey: "task_assigned",
-        bodyParams: { name },
+        bodyParams: taskPushParams(name, list.name, args),
         target: {
           kind: "lists",
           listId: list._id,
@@ -155,7 +155,7 @@ export const update = mutation({
         userIds: [args.assigneeId],
         projectId: list.projectId,
         bodyKey: "task_assigned",
-        bodyParams: { name },
+        bodyParams: taskPushParams(name, list.name, args),
         target: {
           kind: "lists",
           listId: list._id,

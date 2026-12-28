@@ -5,7 +5,7 @@ import { CalendarFold } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { List, ListPreviewData } from "@/app/_data/list";
 import { Skeleton } from "@/components/ui/skeleton";
-import { NewItemLabel } from "@/components/unread-badge";
+import { UnreadDot } from "@/components/unread-badge";
 import { Link } from "@/i18n/navigation";
 import { eventTimes } from "@/lib/event-day";
 import {
@@ -63,7 +63,11 @@ export function ListPreviewRow({ list }: { list: ListPreviewData }) {
           >
             {list.name}
           </span>
-          <NewItemLabel count={changes} />
+          <UnreadDot
+            projectId={list.projectId}
+            itemId={list.id}
+            count={changes}
+          />
         </div>
 
         {taskUpdates > 0 && (
